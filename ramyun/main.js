@@ -67,9 +67,11 @@
       if (loadingEl) loadingEl.classList.toggle('show', !exact);
       if (!im) return;
       const cw = canvas.width, ch = canvas.height;
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, cw, ch);
       const imgA = im.naturalWidth / im.naturalHeight, cA = cw / ch;
-      if (i >= 270) {
-        // splash sequence frames are baked on pure black: fit them so the full bowl and blast stay visible with breathing room (black melts into the page)
+      if ((i >= 96 && i <= 190) || i >= 270) {
+        // steam + splash frames sit on pure black: fit them so nothing crops and the black melts into the page
         const s = Math.min(cw / im.naturalWidth, ch / im.naturalHeight);
         const w = im.naturalWidth * s, h = im.naturalHeight * s;
         ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
@@ -266,8 +268,10 @@
     }
   }), { threshold: 0.2 });
   const menuCards = $('#menuCards');
-  $$('.menu-card').forEach(c => { c.style.opacity = 0; c.style.transform = 'translateY(60px)'; });
-  cardsIO.observe(menuCards);
+  if (menuCards) {
+    $$('.menu-card').forEach(c => { c.style.opacity = 0; c.style.transform = 'translateY(60px)'; });
+    cardsIO.observe(menuCards);
+  }
 
   /* ---------- ingredients grid reveal ---------- */
   const ingIO = new IntersectionObserver(es => es.forEach(e => {
@@ -380,4 +384,87 @@
     const done = $('#orderDone');
     done.hidden = false;
   });
+})();
+
+// ===== MENU GRID/LIST VIEW =====
+(() => {
+  const $ = (s, c) => (c || document).querySelector(s);
+  const $$ = (s, c) => [...(c || document).querySelectorAll(s)];
+  const grid = $('#menuGrid'), full = $('#menuFull'), viewBar = $('#menuView'), chips = $('.menu-chips');
+  if (!grid || !full) return;
+  const PHOTOS = {
+    'Korean Spicy Ramen': 'assets/img/ig/ap03-crop.jpg',
+    'Drunken Korean Spicy Ramen': 'assets/img/g3-chashu.jpg',
+    'Kimchi Ramen': 'assets/img/ig/09.jpg',
+    'Butter Shoyu Tare Ramen': 'assets/img/g8-tare.jpg',
+    'Miso Ramen': 'assets/img/bowl-tonkotsu.jpg',
+    'Spicy Miso Ramen': 'assets/img/bowl-spicy.jpg',
+    'Cheese Miso Ramen': 'assets/img/ig/07.jpg',
+    'Makhani Ramen': 'assets/img/g7-broth.jpg',
+    'Chili Garlic Ramen': 'assets/img/g5-chili.jpg',
+    'Sichuan Ramen': 'assets/img/ing-5.jpg',
+    'Thai Ramen': 'assets/img/craft-broth.jpg',
+    'Red Curry Ramen': 'assets/img/g4-scallion.jpg',
+    'Seoul Cheese Pull Maggie': 'assets/img/g6-noodles.jpg',
+    'Korean Street Style Maggie': 'assets/img/g2-egg.jpg',
+    'Steam Momo': 'assets/img/ig/ap02.jpg',
+    'Fried Momo': 'assets/img/ig/ap02.jpg',
+    'Tibetan Thukpa Soup': 'assets/img/craft-noodles.jpg',
+    'Kit Kat Shake': 'assets/img/ig/ap01.jpg',
+    'Oreo Shake': 'assets/img/ig/ap04.jpg',
+    'Iced Matcha Latte': 'assets/img/ig/10.jpg',
+  };
+  const GLYPHS = { 'm-korean': '韓', 'm-japanese': '日', 'm-indo': '印', 'm-chinese': '中', 'm-thai': '泰', 'm-maggie': '麺', 'm-bao': '包', 'm-curries': '飯', 'm-corndog': '棒', 'm-soup': '汁', 'm-momo': '餃', 'm-dumpling': '点', 'm-shakes': '乳', 'm-coffee': '珈', 'm-matcha': '茶', 'm-extras': '＋' };
+  const CATS = { 'm-korean': 'KOREAN', 'm-japanese': 'JAPANESE', 'm-indo': 'INDO', 'm-chinese': 'CHINESE', 'm-thai': 'THAI', 'm-maggie': 'MAGGIE', 'm-bao': 'OPEN BAO', 'm-curries': 'THAI CURRIES', 'm-corndog': 'CORNDOG', 'm-soup': 'SOUP', 'm-momo': 'MOMO', 'm-dumpling': 'DUMPLINGS', 'm-shakes': 'SHAKES', 'm-coffee': 'COLD COFFEE', 'm-matcha': 'MATCHA', 'm-extras': 'EXTRAS' };
+  const frag = document.createDocumentFragment();
+  full.querySelectorAll('.mcat').forEach(cat => {
+    const id = cat.id;
+    cat.querySelectorAll('.mlist li').forEach(li => {
+      const name = li.querySelector('.mname')?.textContent.trim();
+      if (!name) return;
+      const price = li.querySelector('.mprice')?.textContent.trim() || '';
+      const t = document.createElement('button');
+      t.className = 'mtile' + (PHOTOS[name] ? '' : ' noimg');
+      t.dataset.cat = id;
+      const flag = li.classList.contains('star') ? '★' : (li.classList.contains('hot') ? '🔥' : '');
+      t.innerHTML = (PHOTOS[name]
+        ? `<span class="mtile-img"><img src="${PHOTOS[name]}" alt="${name}" loading="lazy"></span>`
+        : `<span class="mtile-glyph">${GLYPHS[id] || '品'}</span>`)
+        + `<span class="mtile-cat mono">${CATS[id] || ''}</span>`
+        + (price ? `<span class="mtile-price mono">${price}</span>` : '')
+        + `<span class="mtile-name">${name}</span>`
+        + (flag ? `<span class="mtile-flag">${flag}</span>` : '');
+      t.addEventListener('click', () => {
+        setView('list');
+        requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      });
+      frag.appendChild(t);
+    });
+  });
+  grid.appendChild(frag);
+  const tiles = $$('.mtile', grid);
+  tiles.forEach(t => { t.style.opacity = 0; t.style.transform = 'translateY(24px)'; });
+  const tileIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      $$('.mtile', e.target).forEach((t, i) => setTimeout(() => {
+        t.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s';
+        t.style.transform = 'none'; t.style.opacity = 1;
+      }, Math.min(i, 24) * 40));
+      tileIO.unobserve(e.target);
+    }
+  }), { threshold: 0.08 });
+  tileIO.observe(grid);
+  function setView(v) {
+    const isGrid = v === 'grid';
+    grid.hidden = !isGrid;
+    full.hidden = isGrid;
+    if (chips) chips.hidden = isGrid;
+    viewBar.querySelectorAll('.mv-btn').forEach(b => {
+      const on = b.dataset.view === v;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on);
+    });
+  }
+  viewBar.querySelectorAll('.mv-btn').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+  setView('grid');
 })();

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Gochi+Hand&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 
@@ -177,42 +177,18 @@
     <h2 class="menu-title scrub-title">THE <span class="outline">MENU</span></h2>
     <p class="menu-real mono">THE REAL RAMYUN MENU — EVERY NAME &amp; PRICE AS PRINTED</p>
   </header>
-  <div class="menu-cards" id="menuCards">
-    <article class="menu-card">
-      <div class="menu-img"><img src="assets/img/bowl-tonkotsu.jpg" alt="Korean Spicy Ramen bowl" loading="lazy"></div>
-      <div class="menu-body">
-        <p class="mono menu-no">★ Nº 01 — HOUSE FAVOURITE</p>
-        <h3>KOREAN SPICY RAMEN</h3>
-        <p class="menu-desc">The one Vizag queues for. Slow broth, gochujang fire, noodles pulled thin and firm.</p>
-        <table class="mono menu-spec">
-          <tr><td>RICHNESS</td><td>●●●○○</td></tr>
-          <tr><td>HEAT</td><td>●●●●○</td></tr>
-          <tr><td>NOODLE</td><td>THIN · FIRM</td></tr>
-        </table>
-        <div class="menu-foot"><span class="menu-price mono">₹ 249</span><button class="btn-ghost mono" data-bowl="Korean Spicy">ADD TO ORDER</button></div>
-      </div>
-    </article>
-    <article class="menu-card">
-      <div class="menu-img"><img src="assets/img/bowl-spicy.jpg" alt="Cheese Miso Ramen bowl" loading="lazy"></div>
-      <div class="menu-body">
-        <p class="mono menu-no">★ Nº 02 — CHEESE PULL</p>
-        <h3>CHEESE MISO RAMEN</h3>
-        <p class="menu-desc">Miso tare under a real cheese pull. Rich, salty, built for the camera.</p>
-        <table class="mono menu-spec">
-          <tr><td>RICHNESS</td><td>●●●●○</td></tr>
-          <tr><td>HEAT</td><td>●○○○○</td></tr>
-          <tr><td>NOODLE</td><td>THIN · FIRM</td></tr>
-        </table>
-        <div class="menu-foot"><span class="menu-price mono">₹ 339</span><button class="btn-ghost mono" data-bowl="Cheese Miso">ADD TO ORDER</button></div>
-      </div>
-    </article>
+  <div class="menu-view mono" id="menuView" role="tablist" aria-label="Menu view">
+    <button class="mv-btn active" data-view="grid" role="tab" aria-selected="true">▦ GRID</button>
+    <button class="mv-btn" data-view="list" role="tab" aria-selected="false">☰ FULL LIST</button>
+    <span class="mv-hint">★ HOUSE FAVOURITE · 🔥 EXTRA HOT · TAP A TILE FOR THE FULL LIST</span>
   </div>
+  <div class="menu-grid" id="menuGrid"></div>
 
-  <nav class="menu-chips mono" aria-label="Menu categories">
+  <nav class="menu-chips mono" aria-label="Menu categories" hidden>
     <a href="#m-korean">Korean</a><a href="#m-japanese">Japanese</a><a href="#m-indo">Indo</a><a href="#m-chinese">Chinese</a><a href="#m-thai">Thai</a><a href="#m-maggie">Maggie</a><a href="#m-bao">Open Bao</a><a href="#m-curries">Thai Curries</a><a href="#m-corndog">Corndog</a><a href="#m-soup">Soup</a><a href="#m-momo">Momo</a><a href="#m-dumpling">Dumplings</a><a href="#m-shakes">Shakes</a><a href="#m-coffee">Cold Coffee</a><a href="#m-matcha">Matcha</a><a href="#m-extras">Extras</a>
   </nav>
 
-  <div class="menu-full">
+  <div class="menu-full" id="menuFull" hidden>
     <section class="mcat" id="m-korean">
       <h3 class="mcat-head"><span>KOREAN FUSION RAMEN</span></h3>
       <ul class="mlist">
@@ -576,6 +552,6 @@
 </a>
 </main>
 
-<script src="main.js?v=20" defer></script>
+<script src="main.js?v=21" defer></script>
 </body>
 </html>
