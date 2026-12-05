@@ -55,9 +55,25 @@
       const im = images[i];
       if (!im || !im.complete || !im.naturalWidth) return;
       const cw = canvas.width, ch = canvas.height;
-      const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
-      const w = im.naturalWidth * s, h = im.naturalHeight * s;
-      ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+      const imgA = im.naturalWidth / im.naturalHeight, cA = cw / ch;
+      if (cA > imgA * 1.02) {
+        // wide/short viewport: fit full frame height - no top/bottom crop; soft blurred backdrop fills the sides
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.save();
+        ctx.filter = 'blur(48px) brightness(0.55)';
+        const bs = Math.max(cw / im.naturalWidth, ch / im.naturalHeight) * 1.06;
+        const bw = im.naturalWidth * bs, bh = im.naturalHeight * bs;
+        ctx.drawImage(im, (cw - bw) / 2, (ch - bh) / 2, bw, bh);
+        ctx.restore();
+        const s = Math.min(cw / im.naturalWidth, ch / im.naturalHeight);
+        const w = im.naturalWidth * s, h = im.naturalHeight * s;
+        ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+      } else {
+        const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+        const w = im.naturalWidth * s, h = im.naturalHeight * s;
+        ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+      }
     }
     function size() {
       const dpr = Math.min(devicePixelRatio || 1, 2);
