@@ -109,7 +109,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .layer { position: absolute; will-change: transform, opacity; }
 
 /* ---------- hero sequence layers ---------- */
-.hero-stage { height: 560vh; }
+.hero-stage { height: 1150vh; }
+.hero-stage .stage-pin { background: #000; }
 .l-title { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .hero-kicker { color: var(--ink); opacity: .75; margin-bottom: 3vh; }
 .hero-jp {
@@ -172,13 +173,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes tick { to { transform: translateX(-50%); } }
 
 /* ---------- steam stage ---------- */
-.steam-stage { height: 300vh; }
+
 .l-steam { left: 6vw; bottom: 14vh; }
 .steam-head { font-size: clamp(52px, 9vw, 140px); line-height: .95; text-shadow: 0 8px 60px rgba(0,0,0,.6); }
 .steam-sub { color: rgba(239,232,220,.6); margin-top: 2vh; }
 
 /* ---------- explode stage ---------- */
-.explode-stage { height: 420vh; }
+
 .explode-hud { left: 28px; bottom: 26px; color: rgba(239,232,220,.65); z-index: 5; }
 .explode-hud .jp { color: var(--amber); }
 
@@ -187,7 +188,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; background: #000;
 }
-.explode-stage .stage-pin { background: #000; }
+
 
 /* ============================================================
    BUILD YOUR RAMEN
@@ -387,3 +388,30 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .order-grid { grid-template-columns: 1fr; }
   .bowl-opts { grid-template-columns: 1fr; }
 }
+
+/* ---------- merged hero: video wrapper scaling + skip + chop layer ---------- */
+.hero-vid { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform, filter, opacity; }
+.l-chop { left: 6vw; bottom: 14vh; }
+.hero-skip {
+  position: absolute; right: 28px; bottom: 26px; z-index: 6;
+  background: none; border: 1px solid rgba(239,232,220,.35); color: rgba(239,232,220,.75);
+  padding: 10px 16px; font-size: 11px; letter-spacing: .18em; cursor: pointer;
+  transition: border-color .25s, color .25s;
+}
+.hero-skip:hover { border-color: var(--amber); color: var(--amber); }
+
+/* ---------- preloader ---------- */
+body.is-loading { overflow: hidden; }
+.preloader {
+  position: fixed; inset: 0; z-index: 200; background: #0a0807;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .8s ease, visibility .8s;
+}
+.preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-inner { text-align: center; }
+.loader-kick { color: rgba(239,232,220,.5); letter-spacing: .3em; font-size: 11px; margin-bottom: 3vh; }
+.loader-brand { font-size: clamp(52px, 9vw, 120px); line-height: 1; color: var(--ink); font-weight: 700; }
+.loader-brand span { color: var(--amber); }
+.loader-rail { width: min(420px, 70vw); height: 1px; background: rgba(239,232,220,.15); margin: 4vh auto 2vh; }
+.loader-rail span { display: block; height: 100%; width: 0; background: var(--amber); transition: width .25s; }
+.loader-pct { color: rgba(239,232,220,.6); letter-spacing: .2em; font-size: 12px; }

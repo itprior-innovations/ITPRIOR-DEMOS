@@ -35,17 +35,19 @@
   }
 
   /* ---------- frame-sequence scrub engine ---------- */
-  function makeScrub(canvasId, base, mobBase, count, reverse) {
+  function makeScrub(canvasId, base, mobBase, count, reverse, onProgress) {
     const canvas = document.getElementById(canvasId);
     const ctx = canvas.getContext('2d');
     const images = new Array(count + 1);
     let current = 1, target = 1;
     const path = i => (isMobile ? mobBase : base) + 'frame_' + String(i).padStart(4, '0') + '.webp';
+    let loadedCount = 0;
     function load(i) {
       if (i < 1 || i > count || images[i]) return;
       const im = new Image();
       im.src = path(i);
-      im.onload = () => { if (Math.round(current) === i) draw(); };
+      im.onload = () => { loadedCount++; if (onProgress) onProgress(loadedCount / count); if (Math.round(current) === i) draw(); };
+      im.onerror = () => { loadedCount++; if (onProgress) onProgress(loadedCount / count); };
       images[i] = im;
     }
     function draw() {
@@ -58,10 +60,9 @@
       ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
     }
     function size() {
-      const r = canvas.parentElement.getBoundingClientRect();
       const dpr = Math.min(devicePixelRatio || 1, 2);
-      canvas.width = r.width * dpr;
-      canvas.height = r.height * dpr;
+      canvas.width = canvas.parentElement.clientWidth * dpr;
+      canvas.height = canvas.parentElement.clientHeight * dpr;
       draw();
     }
     addEventListener('resize', size);
@@ -79,22 +80,38 @@
         if (Math.abs(target - current) < 0.05) current = target;
         draw();
       },
-      frame() { return clamp(Math.round(current), 1, count); }
+      frame() { return clamp(Math.round(current), 1, count); },
+      loadAll() { for (let i = 1; i <= count; i++) load(i); }
     };
   }
 
-  const chef = makeScrub('chefCanvas', 'assets/frames/chef/', 'assets/frames/chef-mobile/', 95, false);
-  const steam = makeScrub('steamCanvas', 'assets/frames/steam/', 'assets/frames/steam-mobile/', 95, false);
-  /* ---------- THE SPLASH: Veo explode clip, scrubbed by scroll ---------- */
-  const exField = $('#exField');
-  const exVideo = $('#exVideo');
-  let exDur = 0;
-  exVideo.addEventListener('loadedmetadata', () => { exDur = exVideo.duration; });
-  if (exVideo.readyState >= 1) exDur = exVideo.duration;
-  const EX_HOLD_T = 4.2; // suspension peak inside the clip; hold here, then dissolve out
+  /* ---------- preloader: load the whole hero sequence behind the loader ---------- */
+  const preloader = $('#preloader'), loaderBar = $('#loaderBar'), loaderPct = $('#loaderPct');
+  document.body.classList.add('is-loading');
+  let revealed = false;
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    preloader.classList.add('done');
+    document.body.classList.remove('is-loading');
+  }
+  function onHeroProgress(r) {
+    loaderBar.style.width = (r * 100).toFixed(0) + '%';
+    loaderPct.textContent = Math.round(r * 100) + '%';
+    if (r >= 0.99) setTimeout(reveal, 350);
+  }
+  setTimeout(reveal, 45000); // safety: never trap the visitor
 
+  const HERO_FRAMES = 347; // chef 95 + steam 95 + chopsticks lift 79 + explode 78
+  const hero = makeScrub('heroCanvas', 'assets/frames/hero/', 'assets/frames/hero-mobile/', HERO_FRAMES, false, onHeroProgress);
+  hero.loadAll();
+  /* ---------- THE SPLASH: Veo explode clip, scrubbed by scroll ---------- */
   /* ---------- element handles ---------- */
-  const heroStage = $('#hero'), steamStage = $('#steam'), explodeStage = $('#explode');
+  const heroStage = $('#hero');
+  const heroVidWrap = $('#heroVidWrap'), lChop = $('#lChop'), heroSkip = $('#heroSkip');
+  heroSkip.addEventListener('click', () => {
+    window.scrollTo({ top: heroStage.offsetTop + heroStage.offsetHeight - innerHeight + 2, behavior: 'smooth' });
+  });
   const lTitle = $('#lTitle'), lColL = $('#lColL'), lColR = $('#lColR'),
         lFoot = $('#lFoot'), lTicker = $('#lTicker'),
         lSpec = $('#lSpec'), lWorlds = $('#lWorlds'), lFlags = $('#lFlags'),
@@ -123,64 +140,60 @@
 
   /* ---------- main loop ---------- */
   function frame() {
-    // STAGE 1: hero sequence
+    // HERO: one continuous scrub - chef -> steam -> chopsticks lift -> explode
+    // frames: chef 1-95 (p 0-.273) | steam 96-190 (.273-.546) | chop 191-270 (.546-.776) | explode 271-348 (.776-1)
     let r = heroStage.getBoundingClientRect();
     if (r.bottom > 0 && r.top < innerHeight) {
       const p = prog(heroStage);
-      chef.setProgress(p);
+      hero.setProgress(p);
 
-      const tTitle = seg(p, 0.02, 0.16);
+      const tTitle = seg(p, 0.005, 0.044);
       lTitle.style.opacity = 1 - easeOut(tTitle);
       lTitle.style.transform = `translateX(${-14 * easeOut(tTitle)}vw)`;
-      const tCols = seg(p, 0.0, 0.12);
+      const tCols = seg(p, 0.0, 0.033);
       lColL.style.opacity = lColR.style.opacity = 1 - tCols;
-      lFoot.style.opacity = 1 - seg(p, 0.0, 0.1);
-      lTicker.style.opacity = 1 - seg(p, 0.86, 0.98);
+      lFoot.style.opacity = 1 - seg(p, 0.0, 0.027);
 
-      slide(lSpec, seg(p, 0.18, 0.36), -34, 0);
-      tempEl.textContent = Math.round(52 + 40 * easeOut(seg(p, 0.22, 0.48))) + '°C';
+      slide(lSpec, seg(p, 0.049, 0.098), -34, 0);
+      tempEl.textContent = Math.round(52 + 40 * easeOut(seg(p, 0.06, 0.131))) + '°C';
       specRows.forEach((tr, i) => {
-        const t = seg(p, 0.30 + i * 0.028, 0.38 + i * 0.028);
+        const t = seg(p, 0.082 + i * 0.0076, 0.104 + i * 0.0076);
         tr.style.opacity = t;
         tr.style.transform = `translateX(${-16 * (1 - easeOut(t))}px)`;
       });
 
       worldsWords.forEach((w, i) => {
-        slide(w, seg(p, 0.40 + i * 0.055, 0.52 + i * 0.055), 22, 0);
+        slide(w, seg(p, 0.109 + i * 0.015, 0.142 + i * 0.015), 22, 0);
       });
-      slide(lFlags, seg(p, 0.62, 0.74), 12, 0);
+      slide(lFlags, seg(p, 0.169, 0.202), 12, 0);
       lFlags.style.display = 'flex';
-      slide(worldsSub, seg(p, 0.68, 0.82), 8, 0);
-    }
-    chef.step();
+      slide(worldsSub, seg(p, 0.186, 0.224), 8, 0);
 
-    // STAGE 2: steam
-    r = steamStage.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight) {
-      const p = prog(steamStage);
-      steam.setProgress(p);
-      slide(lSteam, seg(p, 0.12, 0.4), 0, 26);
-    }
-    steam.step();
+      // steam + chopsticks labels ride their footage segments (steam hands off to chop)
+      slide(lSteam, seg(p, 0.30, 0.36), 0, 26);
+      slide(lChop, seg(p, 0.60, 0.66), 0, 26);
 
-    // STAGE 3: THE SPLASH - bowl explode, items fly out and hang suspended
-    r = explodeStage.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight) {
-      const p = prog(explodeStage);
-      // scroll scrubs the clip from 0 to the suspension peak, then holds
-      if (exDur > 0) {
-        const target = Math.min(p / 0.78, 1) * EX_HOLD_T;
-        if (Math.abs(exVideo.currentTime - target) > 0.05) {
-          try { exVideo.currentTime = target; } catch (e) {}
-        }
-      }
-      // exit: blur-dissolve into the next section
-      const tx = seg(p, 0.8, 0.97);
-      exField.style.filter = tx > 0 ? `blur(${26 * tx}px)` : '';
-      exField.style.opacity = 1 - tx;
-      exField.style.transform = tx > 0 ? `scale(${1 + 0.12 * tx})` : '';
-      exHud.style.opacity = 1 - seg(p, 0.8, 0.9);
+      // the blow shrinks into view: wrapper scales down as the explode approaches
+      const shrink = 1 - (isMobile ? 0.34 : 0.28) * seg(p, 0.70, 0.82);
+      // exit: blur-dissolve into the menu section
+      const tx = seg(p, 0.94, 0.995);
+      heroVidWrap.style.filter = tx > 0 ? `blur(${26 * tx}px)` : '';
+      heroVidWrap.style.opacity = 1 - tx;
+      heroVidWrap.style.transform = `scale(${shrink * (1 + 0.12 * tx)})`;
+
+      // HUDs + persistent overlays fade with the dissolve
+      const hudOut = 1 - seg(p, 0.93, 0.97);
+      exHud.style.opacity = seg(p, 0.78, 0.82) * hudOut;
+      lSteam.style.opacity *= (1 - seg(p, 0.55, 0.60));
+      lChop.style.opacity *= (1 - seg(p, 0.72, 0.78));
+      const persistOut = 1 - seg(p, 0.94, 0.99);
+      lSpec.style.opacity *= (1 - seg(p, 0.28, 0.34)) * seg(p, 0.74, 0.80) * persistOut;
+      lWorlds.style.opacity *= persistOut;
+      lTicker.style.opacity = persistOut;
+      heroSkip.style.opacity = 1 - seg(p, 0.88, 0.93);
+      heroSkip.style.pointerEvents = p > 0.88 ? 'none' : 'auto';
     }
+    hero.step();
 
     // SIMMER stage
     r = simmerStage.getBoundingClientRect();

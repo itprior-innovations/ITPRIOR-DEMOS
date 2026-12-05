@@ -32,14 +32,25 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="progress-rail" aria-hidden="true"><span id="progressBar"></span></div>
 
+<div class="preloader" id="preloader" role="status" aria-label="Loading">
+  <div class="loader-inner">
+    <p class="mono loader-kick">RAMEN ATELIER — EST. 1962 · YOKOHAMA</p>
+    <h2 class="loader-brand">旨味<span>拉麺</span></h2>
+    <div class="loader-rail" aria-hidden="true"><span id="loaderBar"></span></div>
+    <p class="mono loader-pct" id="loaderPct">0%</p>
+  </div>
+</div>
+
 <main id="top">
 
-<!-- ============ STAGE 1: HERO SEQUENCE (chef footage scrub + sliding type) ============ -->
+<!-- ============ HERO: one continuous scrub - chef, steam, chopsticks lift, explode ============ -->
 <section class="stage hero-stage" id="hero">
   <div class="stage-pin">
-    <canvas id="chefCanvas" class="stage-canvas"></canvas>
-    <div class="shade"></div>
-    <div class="glow glow-bowl" aria-hidden="true"></div>
+    <div class="hero-vid" id="heroVidWrap">
+      <canvas id="heroCanvas" class="stage-canvas"></canvas>
+      <div class="shade"></div>
+      <div class="glow glow-bowl" aria-hidden="true"></div>
+    </div>
 
     <div class="layer l-title" id="lTitle">
       <p class="mono hero-kicker">仕様書 — SPEC SHEET Nº 001 &nbsp;/&nbsp; EST. 1962 · YOKOHAMA</p>
@@ -95,30 +106,18 @@
         <span>TONKOTSU 豚骨 &nbsp;·&nbsp; SHOYU 醤油 &nbsp;·&nbsp; SPICY MISO 辛味噌 &nbsp;·&nbsp; HAND-PULLED NOODLES &nbsp;·&nbsp; 18-HOUR SIMMER &nbsp;·&nbsp; OPEN DAILY 11:30–23:00 &nbsp;·&nbsp;</span><span>TONKOTSU 豚骨 &nbsp;·&nbsp; SHOYU 醤油 &nbsp;·&nbsp; SPICY MISO 辛味噌 &nbsp;·&nbsp; HAND-PULLED NOODLES &nbsp;·&nbsp; 18-HOUR SIMMER &nbsp;·&nbsp; OPEN DAILY 11:30–23:00 &nbsp;·&nbsp;</span>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ STAGE 2: THE STEAM (noodle-lift footage scrub) ============ -->
-<section class="stage steam-stage" id="steam">
-  <div class="stage-pin">
-    <canvas id="steamCanvas" class="stage-canvas"></canvas>
-    <div class="shade shade-steam"></div>
-    <div class="glow glow-steam" aria-hidden="true"></div>
     <div class="layer l-steam" id="lSteam">
       <p class="mono sec-num light">03. <span class="jp">湯気の世界</span></p>
       <h2 class="steam-head">THE STEAM</h2>
       <p class="steam-sub mono">湿度 78% — STEAM READS THE ROOM</p>
     </div>
-  </div>
-</section>
-
-<!-- ============ STAGE 3: THE SPLASH (bowl explode, layered suspension) ============ -->
-<section class="stage explode-stage" id="explode">
-  <div class="stage-pin">
-    <div class="ex-field" id="exField">
-      <video class="ex-video" id="exVideo" src="assets/video/explode.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+    <div class="layer l-chop" id="lChop">
+      <p class="mono sec-num light">04. <span class="jp">箸上げ</span></p>
+      <h2 class="steam-head">THE LIFT</h2>
+      <p class="steam-sub mono">箸 — CHOPSTICKS, 27 CM OF PATIENCE</p>
     </div>
-    <p class="mono explode-hud layer" id="lExplode">// 02 <span class="jp">深める</span> — THE SPLASH</p>
+    <p class="mono explode-hud layer" id="lExplode">// 05 <span class="jp">深める</span> — THE SPLASH</p>
+    <button class="hero-skip mono layer" id="heroSkip" type="button">SKIP THE SHOW &darr;</button>
   </div>
 </section>
 
