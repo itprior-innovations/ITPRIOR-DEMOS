@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Gochi+Hand&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
 
@@ -180,13 +180,14 @@
   <div class="menu-view mono" id="menuView" role="tablist" aria-label="Menu view">
     <button class="mv-btn active" data-view="grid" role="tab" aria-selected="true">▦ GRID</button>
     <button class="mv-btn" data-view="list" role="tab" aria-selected="false">☰ FULL LIST</button>
-    <span class="mv-hint">★ HOUSE FAVOURITE · 🔥 EXTRA HOT · TAP A TILE FOR THE FULL LIST</span>
+    <span class="mv-hint">★ HOUSE FAVOURITE · 🔥 EXTRA HOT · TAP A CATEGORY TO FILTER · TAP A TILE FOR ITS LIST</span>
   </div>
+  <nav class="menu-chips mono" aria-label="Menu categories">
+    <a href="#all" data-cat="all" class="on">ALL</a><a href="#m-korean" data-cat="m-korean">Korean</a><a href="#m-japanese" data-cat="m-japanese">Japanese</a><a href="#m-indo" data-cat="m-indo">Indo</a><a href="#m-chinese" data-cat="m-chinese">Chinese</a><a href="#m-thai" data-cat="m-thai">Thai</a><a href="#m-maggie" data-cat="m-maggie">Maggie</a><a href="#m-bao" data-cat="m-bao">Open Bao</a><a href="#m-curries" data-cat="m-curries">Thai Curries</a><a href="#m-corndog" data-cat="m-corndog">Corndog</a><a href="#m-soup" data-cat="m-soup">Soup</a><a href="#m-momo" data-cat="m-momo">Momo</a><a href="#m-dumpling" data-cat="m-dumpling">Dumplings</a><a href="#m-shakes" data-cat="m-shakes">Shakes</a><a href="#m-coffee" data-cat="m-coffee">Cold Coffee</a><a href="#m-matcha" data-cat="m-matcha">Matcha</a><a href="#m-extras" data-cat="m-extras">Extras</a>
+  </nav>
+
   <div class="menu-grid" id="menuGrid"></div>
 
-  <nav class="menu-chips mono" aria-label="Menu categories" hidden>
-    <a href="#m-korean">Korean</a><a href="#m-japanese">Japanese</a><a href="#m-indo">Indo</a><a href="#m-chinese">Chinese</a><a href="#m-thai">Thai</a><a href="#m-maggie">Maggie</a><a href="#m-bao">Open Bao</a><a href="#m-curries">Thai Curries</a><a href="#m-corndog">Corndog</a><a href="#m-soup">Soup</a><a href="#m-momo">Momo</a><a href="#m-dumpling">Dumplings</a><a href="#m-shakes">Shakes</a><a href="#m-coffee">Cold Coffee</a><a href="#m-matcha">Matcha</a><a href="#m-extras">Extras</a>
-  </nav>
 
   <div class="menu-full" id="menuFull" hidden>
     <section class="mcat" id="m-korean">
@@ -552,6 +553,6 @@
 </a>
 </main>
 
-<script src="main.js?v=21" defer></script>
+<script src="main.js?v=22" defer></script>
 </body>
 </html>

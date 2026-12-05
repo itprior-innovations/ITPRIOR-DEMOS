@@ -41,7 +41,8 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const path = i => (isMobile ? mobBase : base) + 'frame_' + String(i).padStart(4, '0') + '.webp';
+    const FV = '?v=22';
+    const path = i => (isMobile ? mobBase : base) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
       if (i < 1 || i > count || images[i]) return;
@@ -70,8 +71,9 @@
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, cw, ch);
       const imgA = im.naturalWidth / im.naturalHeight, cA = cw / ch;
-      if ((i >= 96 && i <= 190) || i >= 270) {
-        // steam + splash frames sit on pure black: fit them so nothing crops and the black melts into the page
+      const steamBlack = i >= 96 && i <= 190;
+      if (i >= 270 || (steamBlack && cA < 1.4)) {
+        // splash frames (baked on black) always fit; the pure-black steam clip fits on portrait
         const s = Math.min(cw / im.naturalWidth, ch / im.naturalHeight);
         const w = im.naturalWidth * s, h = im.naturalHeight * s;
         ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
@@ -436,7 +438,8 @@
         + (flag ? `<span class="mtile-flag">${flag}</span>` : '');
       t.addEventListener('click', () => {
         setView('list');
-        requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        selectCat(id);
+        requestAnimationFrame(() => viewBar.scrollIntoView({ behavior: 'smooth', block: 'start' }));
       });
       frag.appendChild(t);
     });
@@ -454,17 +457,34 @@
     }
   }), { threshold: 0.08 });
   tileIO.observe(grid);
+  let curCat = 'all';
+  function selectCat(id) {
+    curCat = id;
+    chips.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.cat === id));
+    // grid: filter tiles
+    $$('.mtile', grid).forEach(t => t.classList.toggle('filtered-out', id !== 'all' && t.dataset.cat !== id));
+    // list: show only the chosen category
+    full.querySelectorAll('.mcat').forEach(c => c.classList.toggle('on', c.id === id));
+  }
   function setView(v) {
     const isGrid = v === 'grid';
     grid.hidden = !isGrid;
     full.hidden = isGrid;
-    if (chips) chips.hidden = isGrid;
     viewBar.querySelectorAll('.mv-btn').forEach(b => {
       const on = b.dataset.view === v;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on);
     });
+    if (!isGrid && (curCat === 'all')) selectCat('m-korean');
   }
   viewBar.querySelectorAll('.mv-btn').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+  chips.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.dataset.cat;
+    if (id === 'all') { setView('grid'); selectCat('all'); return; }
+    if (grid.hidden) { selectCat(id); }
+    else { selectCat(id); }
+  }));
+  selectCat('all');
   setView('grid');
 })();

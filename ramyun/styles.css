@@ -522,3 +522,14 @@ body.is-loading { overflow: hidden; }
   .mtile-name { font-size: 10px; }
   .mv-hint { display: none; }
 }
+
+/* ===== MENU category filter + single-category list ===== */
+.menu-chips a.on { background: var(--amber); border-color: var(--amber); color: #000; }
+.menu-full { display: block; }
+.mcat { display: none; }
+.mcat.on { display: block; max-width: 1150px; }
+@media (min-width: 900px) {
+  .mcat.on .mlist { columns: 2; column-gap: 64px; }
+  .mcat.on .mlist li { break-inside: avoid; }
+}
+.mtile.filtered-out { display: none; }
