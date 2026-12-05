@@ -12,15 +12,14 @@
 </head>
 <body>
 
-<!-- ============ FIXED CHROME ============ -->
 <header class="site-head" id="siteHead">
   <a class="brand" href="#top" aria-label="Umami home">
     <span class="brand-jp">旨味</span><span class="brand-en">UMAMI</span>
     <span class="brand-sub mono">SLOW-SIMMERED</span>
   </a>
   <nav class="site-nav mono" aria-label="Sections">
-    <a href="#broth">01. The Broth</a>
-    <a href="#dive">02. The Dive</a>
+    <a href="#hero">01. The Broth</a>
+    <a href="#explode">02. The Dive</a>
     <a href="#steam">03. The Steam</a>
     <a href="#simmer">04. The Simmer</a>
     <a href="#craft">05. The Craft</a>
@@ -35,255 +34,287 @@
 
 <main id="top">
 
-  <!-- ============ 01 HERO ============ -->
-  <section class="hero" id="broth">
-    <div class="hero-media">
-      <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg">
-        <source src="assets/video/hero.mp4" type="video/mp4">
-      </video>
-      <div class="hero-shade"></div>
-    </div>
+<!-- ============ STAGE 1: HERO SEQUENCE (chef footage scrub + sliding type) ============ -->
+<section class="stage hero-stage" id="hero">
+  <div class="stage-pin">
+    <canvas id="chefCanvas" class="stage-canvas"></canvas>
+    <div class="shade"></div>
+    <div class="glow glow-bowl" aria-hidden="true"></div>
 
-    <div class="hero-type">
+    <div class="layer l-title" id="lTitle">
       <p class="mono hero-kicker">仕様書 — SPEC SHEET Nº 001 &nbsp;/&nbsp; EST. 1962 · YOKOHAMA</p>
       <h1 class="hero-jp">旨味<span>拉麺</span></h1>
-      <p class="hero-en">UMAMI</p>
+      <p class="hero-en">UMAMI <em>// RAMEN</em></p>
       <p class="hero-tag">Broth first. Everything else follows.</p>
     </div>
 
-    <aside class="hero-col hero-col-l mono" aria-hidden="true">
-      <span>SERVE TEMP&nbsp;&nbsp;92°C</span>
-      <span>SIMMER&nbsp;&nbsp;18 HRS</span>
-      <span>NOODLE&nbsp;&nbsp;1.8 MM</span>
+    <aside class="hero-col hero-col-l mono layer" id="lColL" aria-hidden="true">
+      <span>SERVE TEMP&nbsp;&nbsp;92°C</span><span>SIMMER&nbsp;&nbsp;18 HRS</span><span>NOODLE&nbsp;&nbsp;1.8 MM</span>
     </aside>
-    <aside class="hero-col hero-col-r mono" aria-hidden="true">
-      <span>TARE&nbsp;&nbsp;SHOYU</span>
-      <span>BOWL&nbsp;&nbsp;700 ML</span>
-      <span>ORIGIN&nbsp;&nbsp;YOKOHAMA</span>
+    <aside class="hero-col hero-col-r mono layer" id="lColR" aria-hidden="true">
+      <span>TARE&nbsp;&nbsp;SHOYU</span><span>BOWL&nbsp;&nbsp;700 ML</span><span>ORIGIN&nbsp;&nbsp;YOKOHAMA</span>
     </aside>
 
-    <div class="hero-foot mono">
+    <div class="layer l-spec" id="lSpec">
+      <p class="mono sec-num">仕様書 // 02 <span class="jp">深める</span></p>
+      <h2 class="spec-title">SPECIFICATIONS<br><span class="dim">— THE DIVE</span></h2>
+      <p class="spec-temp"><span class="mono spec-temp-label">SIMMER TEMP</span><br><strong id="tempCount">52°C</strong></p>
+      <table class="spec-table mono" id="specTable">
+        <tr><td>BROTH</td><td>TONKOTSU</td></tr>
+        <tr><td>SIMMER</td><td>18 HOURS</td></tr>
+        <tr><td>NOODLE</td><td>1.8 MM CUT</td></tr>
+        <tr><td>TARE</td><td>SHOYU</td></tr>
+        <tr><td>SERVED</td><td>92 °C</td></tr>
+        <tr><td>BOWL</td><td>700 ML</td></tr>
+        <tr><td>ORIGIN</td><td>YOKOHAMA</td></tr>
+      </table>
+    </div>
+
+    <div class="layer l-worlds" id="lWorlds">
+      <h2 class="worlds-head">
+        <span class="w">BORN</span>
+        <span class="w">FROM</span>
+        <span class="w outline">TWO</span>
+        <span class="w">WORLDS</span>
+      </h2>
+      <div class="flags" id="lFlags" aria-hidden="true">
+        <span class="flag flag-cn" title="China"></span>
+        <span class="flag flag-jp" title="Japan"></span>
+      </div>
+      <p class="worlds-sub">Noodles born in Lanzhou. Broth raised in Yokohama.<br>One bowl, two apprenticeships.</p>
+    </div>
+
+    <div class="hero-foot mono layer" id="lFoot">
       <span>SCROLL TO DIVE</span>
       <span class="hero-line" aria-hidden="true"></span>
       <span>01 / 07 — THE BROTH</span>
     </div>
 
-    <div class="ticker mono" aria-hidden="true">
+    <div class="ticker mono layer" id="lTicker" aria-hidden="true">
       <div class="ticker-track">
         <span>TONKOTSU 豚骨 &nbsp;·&nbsp; SHOYU 醤油 &nbsp;·&nbsp; SPICY MISO 辛味噌 &nbsp;·&nbsp; HAND-PULLED NOODLES &nbsp;·&nbsp; 18-HOUR SIMMER &nbsp;·&nbsp; OPEN DAILY 11:30–23:00 &nbsp;·&nbsp;</span><span>TONKOTSU 豚骨 &nbsp;·&nbsp; SHOYU 醤油 &nbsp;·&nbsp; SPICY MISO 辛味噌 &nbsp;·&nbsp; HAND-PULLED NOODLES &nbsp;·&nbsp; 18-HOUR SIMMER &nbsp;·&nbsp; OPEN DAILY 11:30–23:00 &nbsp;·&nbsp;</span>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ 03 THE STEAM ============ -->
-  <section class="steam" id="steam">
-    <div class="steam-media">
-      <video id="steamVideo" muted loop playsinline preload="metadata" poster="assets/video/steam-poster.jpg">
-        <source src="assets/video/steam.mp4" type="video/mp4">
-      </video>
-      <div class="steam-shade"></div>
+<!-- ============ STAGE 2: THE STEAM (noodle-lift footage scrub) ============ -->
+<section class="stage steam-stage" id="steam">
+  <div class="stage-pin">
+    <canvas id="steamCanvas" class="stage-canvas"></canvas>
+    <div class="shade shade-steam"></div>
+    <div class="glow glow-steam" aria-hidden="true"></div>
+    <div class="layer l-steam" id="lSteam">
+      <p class="mono sec-num light">03. <span class="jp">湯気の世界</span></p>
+      <h2 class="steam-head">THE STEAM</h2>
+      <p class="steam-sub mono">湿度 78% — STEAM READS THE ROOM</p>
     </div>
-    <div class="steam-copy">
-      <p class="mono sec-num">03. <span class="jp">湯気の世界</span> — THE STEAM</p>
-      <h2 class="steam-head">
-        <span>BORN</span><span>FROM</span><span class="outline">TWO</span><span>WORLDS</span>
-      </h2>
-      <div class="flags" aria-hidden="true">
-        <span class="flag flag-cn" title="China"></span>
-        <span class="flag flag-jp" title="Japan"></span>
-      </div>
-      <p class="steam-sub">Noodles born in Lanzhou. Broth raised in Yokohama.<br>One bowl, two apprenticeships.</p>
-    </div>
-    <p class="mono steam-side" aria-hidden="true">湿度 78% — STEAM READS THE ROOM</p>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ 02 THE DIVE — SPEC SHEET + SCRUB ============ -->
-  <section class="dive" id="dive">
-    <div class="dive-stage" id="diveStage">
-      <div class="dive-grid">
-        <div class="spec">
-          <p class="mono sec-num">仕様書 // 02 <span class="jp">深める</span></p>
-          <h2 class="spec-title">SPECIFICATIONS<br><span class="dim">— THE DIVE</span></h2>
-          <p class="spec-temp"><span class="mono spec-temp-label">SIMMER TEMP</span><br><strong>92°C</strong></p>
-          <p class="spec-note">Pork bones and aromatics, simmered eighteen hours at a steady 92°C until the broth turns silk-rich, then ladled over fresh noodles to order.</p>
-          <table class="spec-table mono">
-            <tr><td>BROTH</td><td>TONKOTSU</td></tr>
-            <tr><td>SIMMER</td><td>18 HOURS</td></tr>
-            <tr><td>NOODLE</td><td>1.8 MM CUT</td></tr>
-            <tr><td>TARE</td><td>SHOYU</td></tr>
-            <tr><td>SERVED</td><td>92 °C</td></tr>
-            <tr><td>BOWL</td><td>700 ML</td></tr>
-            <tr><td>ORIGIN</td><td>YOKOHAMA</td></tr>
-          </table>
-        </div>
-        <div class="dive-canvas-wrap">
-          <canvas id="diveCanvas"></canvas>
-          <div class="dive-hud mono" aria-hidden="true">
-            <span id="diveHudL">ASSEMBLY — 組み立て</span>
-            <span id="diveHudR">FRAME 000/150</span>
-          </div>
-        </div>
-      </div>
-      <div class="ruler mono" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span></div>
-    </div>
-  </section>
+<!-- ============ STAGE 3: BOWL EXPLODE (assembly frames, reversed) ============ -->
+<section class="stage explode-stage" id="explode">
+  <div class="stage-pin">
+    <canvas id="explodeCanvas" class="stage-canvas"></canvas>
+    <div class="shade"></div>
+    <div class="glow glow-bowl" aria-hidden="true"></div>
+    <p class="mono explode-hud layer" id="lExplode">// 02 <span class="jp">深める</span> — THE SPLASH &nbsp;&nbsp;<span id="explodeFrame">000/150</span></p>
+  </div>
+</section>
 
-  <!-- ============ 04 THE SIMMER ============ -->
-  <section class="simmer" id="simmer">
-    <div class="simmer-stage">
-      <video id="simmerVideo" muted loop playsinline preload="metadata" poster="assets/video/simmer-poster.jpg">
-        <source src="assets/video/simmer.mp4" type="video/mp4">
-      </video>
-      <div class="simmer-shade"></div>
-      <div class="simmer-ui">
-        <p class="mono sec-num light">// 04. <span class="jp">煮込み</span> &nbsp;THE SIMMER — 18 HOURS</p>
-        <div class="simmer-stat" id="simmerStat">
-          <strong id="simmerBig">9H</strong>
-          <span class="mono" id="simmerCap">BONES UNDER ROLLING HEAT</span>
-        </div>
-        <p class="mono simmer-cue">SCROLL TO SIMMER</p>
-      </div>
-      <p class="simmer-vert" aria-hidden="true">72°</p>
-    </div>
-  </section>
-
-  <!-- ============ MENU / BOWLS ============ -->
-  <section class="menu" id="menu">
-    <header class="menu-head">
-      <p class="mono sec-num">品書き — THE BOWLS</p>
-      <h2 class="menu-title">CHOOSE YOUR<br><span class="outline">BOWL</span></h2>
-    </header>
-    <div class="menu-cards">
-      <article class="menu-card">
-        <div class="menu-img"><img src="assets/img/bowl-tonkotsu.jpg" alt="Tonkotsu ramen bowl" loading="lazy"></div>
-        <div class="menu-body">
-          <p class="mono menu-no">Nº 15 — 豚骨</p>
-          <h3>TONKOTSU RAMEN</h3>
-          <p class="menu-desc">18-hour pork broth, silk-rich and opaque. Thin noodles, chashu, ajitama, black garlic oil.</p>
-          <table class="mono menu-spec">
-            <tr><td>RICHNESS</td><td>●●●●○</td></tr>
-            <tr><td>HEAT</td><td>NONE</td></tr>
-            <tr><td>NOODLE</td><td>THIN · FIRM</td></tr>
-          </table>
-          <div class="menu-foot"><span class="menu-price mono">₹ 420</span><button class="btn-ghost mono" data-bowl="Tonkotsu">ADD TO ORDER</button></div>
-        </div>
-      </article>
-      <article class="menu-card">
-        <div class="menu-img"><img src="assets/img/bowl-spicy.jpg" alt="Spicy miso ramen bowl" loading="lazy"></div>
-        <div class="menu-body">
-          <p class="mono menu-no">Nº 16 — 辛味噌</p>
-          <h3>SPICY MISO RAMEN</h3>
-          <p class="menu-desc">Miso tare over the same bone broth, chilli oil bloom, sesame, charred corn, extra scallion.</p>
-          <table class="mono menu-spec">
-            <tr><td>RICHNESS</td><td>●●●○○</td></tr>
-            <tr><td>HEAT</td><td>●●●○○</td></tr>
-            <tr><td>NOODLE</td><td>THIN · FIRM</td></tr>
-          </table>
-          <div class="menu-foot"><span class="menu-price mono">₹ 450</span><button class="btn-ghost mono" data-bowl="Spicy Miso">ADD TO ORDER</button></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ 05/06 THE CRAFT — HORIZONTAL CARDS ============ -->
-  <section class="craft" id="craft">
-    <div class="craft-stage" id="craftStage">
-      <p class="mono sec-num light craft-num">// 06. <span class="jp">匠の技</span> — THE CRAFT</p>
-      <div class="craft-track" id="craftTrack">
-        <article class="craft-card">
-          <img src="assets/img/craft-noodles.jpg" alt="Hand-pulled noodles" loading="lazy">
-          <div class="craft-body">
-            <p class="mono craft-no">01 — 麺</p>
-            <h3>HAND-PULLED NOODLES</h3>
-            <p>Wheat dough rested and pulled to a 1.8 mm gauge, swung to the boil the second it is ordered. Fresh every morning, never from a bag.</p>
-          </div>
-        </article>
-        <article class="craft-card">
-          <img src="assets/img/craft-chashu.jpg" alt="Chashu pork" loading="lazy">
-          <div class="craft-body">
-            <p class="mono craft-no">02 — 叉焼</p>
-            <h3>CHASHU PORK</h3>
-            <p>Pork belly rolled tight, braised twelve hours in shoyu and mirin, then seared over open flame seconds before it meets the bowl.</p>
-          </div>
-        </article>
-        <article class="craft-card">
-          <img src="assets/img/craft-broth.jpg" alt="Bone broth" loading="lazy">
-          <div class="craft-body">
-            <p class="mono craft-no">03 — 骨スープ</p>
-            <h3>BONE BROTH</h3>
-            <p>Femur and trotter, hard boil then a long quiet simmer. Skimmed by hand every forty minutes for eighteen hours straight.</p>
-          </div>
-        </article>
-      </div>
-      <p class="mono craft-cue">SCROLL TO BROWSE —</p>
-    </div>
-  </section>
-
-  <!-- ============ 06 THE STORY ============ -->
-  <section class="story" id="story">
-    <p class="mono sec-num">06. <span class="jp">物語</span> — THE STORY</p>
-    <div class="story-cols">
-      <p>Street carts spread ramen across Japan. Every city wrote its own broth — Sapporo miso, Hakata tonkotsu, Tokyo shoyu.</p>
-      <p>A century on, nothing here is watered down. Slow broth, fresh noodle, served the moment it is ready. That is the whole story.</p>
-    </div>
-  </section>
-
-  <!-- ============ 07 ORDER ============ -->
-  <section class="order" id="order">
-    <div class="order-head">
-      <p class="mono sec-num">07. ご注文 — ORDER</p>
-      <h2 class="order-title"><span class="order-jp">ご注文</span><span class="order-jp2">らーめん</span><span class="order-en">ORDER YOUR RAMEN</span></h2>
-    </div>
-
-    <div class="order-grid">
-      <div class="order-form">
-        <p class="mono fld-label">01 — BOWL</p>
-        <div class="bowl-opts mono" id="bowlOpts" role="radiogroup" aria-label="Bowl">
-          <button class="bowl-opt is-on" data-price="420" role="radio" aria-checked="true"><span>TONKOTSU</span><em>₹ 420</em></button>
-          <button class="bowl-opt" data-price="450" role="radio" aria-checked="false"><span>SPICY MISO</span><em>₹ 450</em></button>
-          <button class="bowl-opt" data-price="380" role="radio" aria-checked="false"><span>SHOYU</span><em>₹ 380</em></button>
-        </div>
-
-        <p class="mono fld-label">02 — DATE</p>
-        <div class="date-opts mono" id="dateOpts"></div>
-
-        <p class="mono fld-label">03 — PARTY SIZE</p>
-        <div class="guests mono">
-          <button id="guestMinus" aria-label="Fewer guests">−</button>
-          <span id="guestCount">2 GUESTS</span>
-          <button id="guestPlus" aria-label="More guests">+</button>
-        </div>
-
-        <p class="mono fld-label">04 — CONTACT <span class="dim">(DEMO ONLY)</span></p>
-        <input class="fld mono" id="orderContact" type="text" inputmode="email" placeholder="EMAIL OR PHONE" autocomplete="off">
-
-        <button class="btn-solid mono" id="placeOrder">PLACE YOUR ORDER — <span id="orderTotal">₹ 840</span></button>
-        <p class="mono order-fine">DEMO SITE — NOTHING IS SENT OR CHARGED. NO ACCOUNT REQUIRED.</p>
-        <p class="order-done mono" id="orderDone" hidden>✓ ORDER NOTED — THIS IS A DESIGN DEMO, NO REAL ORDER WAS PLACED.</p>
-      </div>
-
-      <div class="order-side">
-        <table class="mono spec-table light">
-          <tr><td>BROTH</td><td>TONKOTSU · 18H</td></tr>
-          <tr><td>SERVED</td><td>92 °C</td></tr>
-          <tr><td>ENERGY</td><td>610 KCAL</td></tr>
-          <tr><td>PROTEIN</td><td>28 G</td></tr>
-          <tr><td>NOODLE</td><td>1.8 MM · 140 G</td></tr>
-          <tr><td>PREP</td><td>7 MIN</td></tr>
+<!-- ============ BUILD YOUR RAMEN ============ -->
+<section class="menu" id="menu">
+  <header class="menu-head">
+    <p class="mono sec-num">// 02. <span class="jp">品書き</span></p>
+    <h2 class="menu-title scrub-title">BUILD YOUR<br><span class="outline">RAMEN</span></h2>
+  </header>
+  <div class="menu-cards" id="menuCards">
+    <article class="menu-card">
+      <div class="menu-img"><img src="assets/img/bowl-tonkotsu.jpg" alt="Tonkotsu ramen bowl" loading="lazy"></div>
+      <div class="menu-body">
+        <p class="mono menu-no">Nº 15 — 豚骨</p>
+        <h3>TONKOTSU RAMEN</h3>
+        <p class="menu-desc">18-hour pork broth, silk-rich and opaque. Thin noodles, chashu, ajitama, black garlic oil.</p>
+        <table class="mono menu-spec">
+          <tr><td>RICHNESS</td><td>●●●●○</td></tr>
+          <tr><td>HEAT</td><td>NONE</td></tr>
+          <tr><td>NOODLE</td><td>THIN · FIRM</td></tr>
         </table>
-        <div class="order-img"><img src="assets/img/order-side.jpg" alt="" loading="lazy"></div>
+        <div class="menu-foot"><span class="menu-price mono">₹ 420</span><button class="btn-ghost mono" data-bowl="Tonkotsu">ADD TO ORDER</button></div>
       </div>
-    </div>
-  </section>
+    </article>
+    <article class="menu-card">
+      <div class="menu-img"><img src="assets/img/bowl-spicy.jpg" alt="Spicy miso ramen bowl" loading="lazy"></div>
+      <div class="menu-body">
+        <p class="mono menu-no">Nº 16 — 辛味噌</p>
+        <h3>SPICY MISO RAMEN</h3>
+        <p class="menu-desc">Miso tare over the same bone broth, chilli oil bloom, sesame, charred corn, extra scallion.</p>
+        <table class="mono menu-spec">
+          <tr><td>RICHNESS</td><td>●●●○○</td></tr>
+          <tr><td>HEAT</td><td>●●●○○</td></tr>
+          <tr><td>NOODLE</td><td>THIN · FIRM</td></tr>
+        </table>
+        <div class="menu-foot"><span class="menu-price mono">₹ 450</span><button class="btn-ghost mono" data-bowl="Spicy Miso">ADD TO ORDER</button></div>
+      </div>
+    </article>
+  </div>
+</section>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="site-foot mono">
-    <div class="foot-brand"><span class="brand-jp">旨味</span> UMAMI <span class="dim">SLOW-SIMMERED</span></div>
-    <nav class="foot-links">
-      <a href="#menu">MENU</a><a href="#story">STORY</a><a href="#order">ORDER</a><a href="#top">TOP</a>
-    </nav>
-    <p class="foot-note">● OPEN DAILY 11:30–23:00 — CONCEPT DEMO · FICTIONAL BRAND · NO REAL RESTAURANT</p>
-  </footer>
+<!-- ============ STATS BAND (scroll counters) ============ -->
+<section class="stats" id="stats">
+  <div class="stats-row">
+    <div class="stat"><strong class="stat-num" data-to="18" data-suffix="H">0H</strong><span class="mono">HOURS SIMMERED</span></div>
+    <div class="stat"><strong class="stat-num" data-to="92" data-suffix="°">0°</strong><span class="mono">CELSIUS SERVED</span></div>
+    <div class="stat"><strong class="stat-num" data-to="45" data-suffix="S">0S</strong><span class="mono">SECONDS TO TABLE</span></div>
+    <div class="stat"><strong class="stat-num" data-to="9" data-suffix="">0</strong><span class="mono">INGREDIENTS</span></div>
+  </div>
+</section>
+
+<!-- ============ 04 THE SIMMER ============ -->
+<section class="stage simmer-stage" id="simmer">
+  <div class="stage-pin">
+    <video id="simmerVideo" muted loop playsinline preload="metadata" poster="assets/video/simmer-poster.jpg">
+      <source src="assets/video/simmer.mp4" type="video/mp4">
+    </video>
+    <div class="shade"></div>
+    <div class="glow glow-pot" aria-hidden="true"></div>
+    <div class="layer l-tare" id="lTare">
+      <p class="mono sec-num light">// 04. <span class="jp">煮込み</span> — 18 HOURS</p>
+      <h2 class="tare-head">THE TARE<br>IS <span class="outline">BUILT</span></h2>
+      <p class="tare-sub">Skimmed by hand every forty minutes. Watched the whole eighteen hours.</p>
+    </div>
+    <p class="simmer-vert" id="simmerVert">72</p>
+    <p class="mono simmer-cue">SCROLL TO SIMMER</p>
+  </div>
+</section>
+
+<!-- ============ NINE INGREDIENTS ============ -->
+<section class="ingredients" id="ingredients">
+  <header class="ing-head">
+    <p class="mono sec-num">手選素材 <span class="jp">九種類</span></p>
+    <h2 class="ing-title">NINE <span class="outline">INGREDIENTS</span></h2>
+  </header>
+  <div class="ing-grid" id="ingGrid">
+    <figure><img src="assets/img/ing-1.jpg" alt="Nori" loading="lazy"><figcaption class="mono">海苔 NORI</figcaption></figure>
+    <figure><img src="assets/img/ing-2.jpg" alt="Ajitama egg" loading="lazy"><figcaption class="mono">味玉 EGG</figcaption></figure>
+    <figure><img src="assets/img/ing-3.jpg" alt="Chashu" loading="lazy"><figcaption class="mono">叉焼 CHASHU</figcaption></figure>
+    <figure><img src="assets/img/ing-4.jpg" alt="Scallion" loading="lazy"><figcaption class="mono">葱 SCALLION</figcaption></figure>
+    <figure><img src="assets/img/ing-5.jpg" alt="Chilli oil" loading="lazy"><figcaption class="mono">辣油 CHILLI OIL</figcaption></figure>
+    <figure><img src="assets/img/ing-6.jpg" alt="Noodles" loading="lazy"><figcaption class="mono">麺 NOODLES</figcaption></figure>
+    <figure><img src="assets/img/ing-7.jpg" alt="Broth" loading="lazy"><figcaption class="mono">出汁 BROTH</figcaption></figure>
+    <figure><img src="assets/img/ing-8.jpg" alt="Tare" loading="lazy"><figcaption class="mono">タレ TARE</figcaption></figure>
+    <figure><img src="assets/img/ing-9.jpg" alt="Steam" loading="lazy"><figcaption class="mono">湯気 STEAM</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ 06 THE CRAFT ============ -->
+<section class="craft" id="craft">
+  <div class="craft-stage" id="craftStage">
+    <p class="mono sec-num light craft-num">// 06. <span class="jp">匠の技</span> — THE CRAFT</p>
+    <div class="craft-track" id="craftTrack">
+      <article class="craft-card">
+        <img src="assets/img/craft-noodles.jpg" alt="Hand-pulled noodles" loading="lazy">
+        <div class="craft-body">
+          <p class="mono craft-no">01 — 麺</p>
+          <h3>HAND-PULLED NOODLES</h3>
+          <p>Wheat dough rested and pulled to a 1.8 mm gauge, swung to the boil the second it is ordered. Fresh every morning, never from a bag.</p>
+        </div>
+      </article>
+      <article class="craft-card">
+        <img src="assets/img/craft-chashu.jpg" alt="Chashu pork" loading="lazy">
+        <div class="craft-body">
+          <p class="mono craft-no">02 — 叉焼</p>
+          <h3>CHASHU PORK</h3>
+          <p>Pork belly rolled tight, braised twelve hours in shoyu and mirin, then seared over open flame seconds before it meets the bowl.</p>
+        </div>
+      </article>
+      <article class="craft-card">
+        <img src="assets/img/craft-broth.jpg" alt="Bone broth" loading="lazy">
+        <div class="craft-body">
+          <p class="mono craft-no">03 — 骨スープ</p>
+          <h3>BONE BROTH</h3>
+          <p>Femur and trotter, hard boil then a long quiet simmer. Skimmed by hand every forty minutes for eighteen hours straight.</p>
+        </div>
+      </article>
+    </div>
+    <p class="mono craft-cue">SCROLL TO BROWSE —</p>
+  </div>
+</section>
+
+<!-- ============ 07 THE STORY ============ -->
+<section class="story" id="story">
+  <p class="mono sec-num">// 07. THE STORY</p>
+  <h2 class="story-jp scrub-title">物語</h2>
+  <div class="flags story-flags" aria-hidden="true">
+    <span class="flag flag-cn" title="China"></span>
+    <span class="flag flag-jp" title="Japan"></span>
+  </div>
+  <div class="story-cols">
+    <p>Street carts spread ramen across Japan. Every city wrote its own broth — Sapporo miso, Hakata tonkotsu, Tokyo shoyu.</p>
+    <p>A century on, nothing here is watered down. Slow broth, fresh noodle, served the moment it is ready. That is the whole story.</p>
+  </div>
+  <div class="story-strip" id="storyStrip">
+    <img src="assets/img/strip-1.jpg" alt="" loading="lazy">
+    <img src="assets/img/strip-2.jpg" alt="" loading="lazy">
+    <img src="assets/img/strip-3.jpg" alt="" loading="lazy">
+  </div>
+</section>
+
+<!-- ============ ORDER ============ -->
+<section class="order" id="order">
+  <div class="order-head">
+    <p class="mono sec-num">07. ご注文 — ORDER</p>
+    <h2 class="order-title"><span class="order-jp scrub-title-jp">ご注文</span><span class="order-jp2 scrub-title-jp">らーめん</span><span class="order-en">ORDER YOUR RAMEN</span></h2>
+  </div>
+
+  <div class="order-grid">
+    <div class="order-form">
+      <p class="mono fld-label">01 — BOWL</p>
+      <div class="bowl-opts mono" id="bowlOpts" role="radiogroup" aria-label="Bowl">
+        <button class="bowl-opt is-on" data-price="420" role="radio" aria-checked="true"><span>TONKOTSU</span><em>₹ 420</em></button>
+        <button class="bowl-opt" data-price="450" role="radio" aria-checked="false"><span>SPICY MISO</span><em>₹ 450</em></button>
+        <button class="bowl-opt" data-price="380" role="radio" aria-checked="false"><span>SHOYU</span><em>₹ 380</em></button>
+      </div>
+
+      <p class="mono fld-label">02 — DATE</p>
+      <div class="date-opts mono" id="dateOpts"></div>
+
+      <p class="mono fld-label">03 — PARTY SIZE</p>
+      <div class="guests mono">
+        <button id="guestMinus" aria-label="Fewer guests">−</button>
+        <span id="guestCount">2 GUESTS</span>
+        <button id="guestPlus" aria-label="More guests">+</button>
+      </div>
+
+      <p class="mono fld-label">04 — CONTACT <span class="dim">(DEMO ONLY)</span></p>
+      <input class="fld mono" id="orderContact" type="text" inputmode="email" placeholder="EMAIL OR PHONE" autocomplete="off">
+
+      <button class="btn-solid mono" id="placeOrder">PLACE YOUR ORDER — <span id="orderTotal">₹ 840</span></button>
+      <p class="mono order-fine">DEMO SITE — NOTHING IS SENT OR CHARGED. NO ACCOUNT REQUIRED.</p>
+      <p class="order-done mono" id="orderDone" hidden>✓ ORDER NOTED — THIS IS A DESIGN DEMO, NO REAL ORDER WAS PLACED.</p>
+    </div>
+
+    <div class="order-side">
+      <table class="mono spec-table light">
+        <tr><td>BROTH</td><td>TONKOTSU · 18H</td></tr>
+        <tr><td>SERVED</td><td>92 °C</td></tr>
+        <tr><td>ENERGY</td><td>610 KCAL</td></tr>
+        <tr><td>PROTEIN</td><td>28 G</td></tr>
+        <tr><td>NOODLE</td><td>1.8 MM · 140 G</td></tr>
+        <tr><td>PREP</td><td>7 MIN</td></tr>
+      </table>
+      <div class="order-img"><img src="assets/img/order-side.jpg" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot mono">
+  <div class="foot-brand"><span class="brand-jp">旨味</span> UMAMI <span class="dim">SLOW-SIMMERED</span></div>
+  <nav class="foot-links">
+    <a href="#menu">MENU</a><a href="#story">STORY</a><a href="#order">ORDER</a><a href="#top">TOP</a>
+  </nav>
+  <p class="foot-note">● OPEN DAILY 11:30–23:00 — CONCEPT DEMO · FICTIONAL BRAND · NO REAL RESTAURANT</p>
+</footer>
 
 </main>
 

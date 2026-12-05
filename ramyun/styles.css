@@ -10,6 +10,7 @@
   --dim: #8f857a;
   --amber: #e0892e;
   --amber-soft: rgba(224, 137, 46, .16);
+  --amber-glow: rgba(224, 137, 46, .28);
   --line: rgba(239, 232, 220, .14);
   --font-display: 'Anton', sans-serif;
   --font-jp: 'Noto Serif JP', serif;
@@ -67,42 +68,95 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .site-nav a:hover { color: var(--amber); }
 .nav-toggle { display: none; font-size: 11px; color: var(--ink); border: 1px solid var(--line); padding: 8px 14px; }
 
-/* ---------- section number label ---------- */
 .sec-num { color: var(--amber); font-size: 11px; }
 .sec-num .jp { color: var(--ink); font-size: 13px; letter-spacing: .2em; }
 .sec-num.light { color: var(--ink); opacity: .85; }
+.outline { color: transparent; -webkit-text-stroke: 2px var(--amber); }
 
 /* ============================================================
-   01 HERO
+   PINNED STAGES — scroll-scrubbed footage + sliding layers
    ============================================================ */
-.hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
-.hero-media, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-media video { object-fit: cover; }
-.hero-shade {
-  position: absolute; inset: 0;
+.stage { position: relative; }
+.stage-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage-pin video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shade {
+  position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(10,8,7,.55) 0%, rgba(10,8,7,.15) 35%, rgba(10,8,7,.25) 65%, rgba(10,8,7,.9) 100%),
-    radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(10,8,7,.55) 100%);
+    linear-gradient(180deg, rgba(10,8,7,.6) 0%, rgba(10,8,7,.12) 35%, rgba(10,8,7,.22) 65%, rgba(10,8,7,.88) 100%),
+    radial-gradient(120% 90% at 50% 42%, transparent 38%, rgba(10,8,7,.6) 100%);
 }
-.hero-type { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.shade-steam { background: linear-gradient(90deg, rgba(10,8,7,.85) 0%, rgba(10,8,7,.3) 55%, rgba(10,8,7,.55) 100%); }
+
+/* warm amber glows */
+.glow { position: absolute; pointer-events: none; mix-blend-mode: screen; }
+.glow-bowl {
+  left: 50%; top: 58%; width: 70vmin; height: 46vmin; transform: translate(-50%,-50%);
+  background: radial-gradient(50% 50% at 50% 50%, var(--amber-glow), transparent 70%);
+  filter: blur(30px); opacity: .8;
+}
+.glow-steam {
+  right: 8%; top: 40%; width: 50vmin; height: 50vmin;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(224,137,46,.2), transparent 70%);
+  filter: blur(40px);
+}
+.glow-pot {
+  left: 50%; top: 62%; width: 90vmin; height: 50vmin; transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(224,120,40,.32), transparent 70%);
+  filter: blur(36px);
+}
+
+.layer { position: absolute; will-change: transform, opacity; }
+
+/* ---------- hero sequence layers ---------- */
+.hero-stage { height: 560vh; }
+.l-title { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .hero-kicker { color: var(--ink); opacity: .75; margin-bottom: 3vh; }
 .hero-jp {
   font-family: var(--font-jp); font-weight: 900;
-  font-size: clamp(72px, 16vw, 220px); line-height: .95;
-  text-shadow: 0 6px 60px rgba(0,0,0,.6);
+  font-size: clamp(72px, 15vw, 210px); line-height: .95;
+  text-shadow: 0 6px 60px rgba(0,0,0,.65), 0 0 90px rgba(224,137,46,.25);
 }
 .hero-jp span { color: var(--amber); }
-.hero-en { font-size: clamp(28px, 5vw, 64px); letter-spacing: .55em; margin: 2vh 0 0 .55em; opacity: .92; }
+.hero-en { font-size: clamp(24px, 4vw, 56px); letter-spacing: .5em; margin: 2vh 0 0 .5em; opacity: .92; }
+.hero-en em { font-style: normal; color: var(--dim); font-size: .5em; letter-spacing: .3em; }
 .hero-tag { font-family: var(--font-jp); font-weight: 500; font-size: 14px; letter-spacing: .3em; margin-top: 2.5vh; color: var(--dim); }
 .hero-col {
-  position: absolute; top: 50%; transform: translateY(-50%);
+  top: 50%; transform: translateY(-50%);
   display: flex; flex-direction: column; gap: 5vh;
   writing-mode: vertical-rl; font-size: 10px; color: rgba(239,232,220,.6);
 }
 .hero-col-l { left: 26px; }
 .hero-col-r { right: 26px; }
+
+.l-spec {
+  left: 5vw; top: 50%; transform: translateY(-50%);
+  width: min(400px, 86vw);
+}
+.spec-title { font-size: clamp(26px, 3vw, 44px); line-height: 1.05; margin: 1.4vh 0 2.5vh; }
+.spec-temp strong {
+  font-size: clamp(60px, 7.5vw, 118px); color: var(--amber); line-height: 1;
+  text-shadow: 0 0 60px rgba(224,137,46,.45);
+}
+.spec-temp-label { color: var(--dim); font-size: 10px; }
+.spec-table { width: 100%; border-collapse: collapse; font-size: 10px; margin-top: 2.5vh; }
+.spec-table td { border-top: 1px solid var(--line); padding: 8px 2px; color: var(--dim); }
+.spec-table td:last-child { text-align: right; color: var(--ink); }
+.spec-table tr { transition: none; }
+
+.l-worlds { right: 5vw; top: 50%; transform: translateY(-50%); text-align: right; max-width: 600px; }
+.worlds-head { font-size: clamp(46px, 7.5vw, 118px); line-height: .92; display: flex; flex-direction: column; }
+.worlds-head .w { display: block; will-change: transform, opacity; }
+.flags { display: flex; gap: 14px; justify-content: flex-end; margin: 3vh 0; }
+.flag { width: 46px; height: 30px; border: 1px solid var(--line); box-shadow: 0 4px 20px rgba(0,0,0,.5); }
+.flag-cn { background: #de2910; position: relative; }
+.flag-cn::before { content: "★"; position: absolute; top: 2px; left: 5px; color: #ffde00; font-size: 12px; }
+.flag-jp { background: #f4f1ea; position: relative; }
+.flag-jp::before { content: ""; position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #bc002d; }
+.worlds-sub { font-family: var(--font-jp); font-weight: 500; font-size: 15px; letter-spacing: .12em; line-height: 2; color: var(--ink); opacity: .85; }
+
 .hero-foot {
-  position: absolute; left: 28px; right: 28px; bottom: 52px;
+  left: 28px; right: 28px; bottom: 52px;
   display: flex; align-items: center; gap: 16px; color: var(--dim);
 }
 .hero-line { flex: 1; height: 1px; background: var(--line); position: relative; overflow: hidden; }
@@ -110,95 +164,35 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes cue { 0% { left: -60px; } 100% { left: 100%; } }
 
 .ticker {
-  position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden;
+  left: 0; right: 0; bottom: 0; overflow: hidden;
   border-top: 1px solid var(--line); background: rgba(10,8,7,.7); backdrop-filter: blur(6px);
 }
 .ticker-track { display: flex; white-space: nowrap; width: max-content; animation: tick 28s linear infinite; }
 .ticker-track span { padding: 10px 0; color: var(--dim); }
 @keyframes tick { to { transform: translateX(-50%); } }
 
-/* ============================================================
-   03 THE STEAM
-   ============================================================ */
-.steam { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
-.steam-media, .steam-media video { position: absolute; inset: 0; width: 100%; height: 100%; }
-.steam-media video { object-fit: cover; }
-.steam-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,8,7,.82) 0%, rgba(10,8,7,.25) 55%, rgba(10,8,7,.6) 100%); }
-.steam-copy { position: absolute; right: 6vw; top: 50%; transform: translateY(-50%); text-align: right; max-width: 640px; }
-.steam-head { font-size: clamp(44px, 7.5vw, 120px); line-height: .92; display: flex; flex-direction: column; }
-.steam-head .outline { color: transparent; -webkit-text-stroke: 2px var(--amber); }
-.steam-head span { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
-.steam.in .steam-head span { opacity: 1; transform: none; }
-.steam.in .steam-head span:nth-child(2) { transition-delay: .1s; }
-.steam.in .steam-head span:nth-child(3) { transition-delay: .2s; }
-.steam.in .steam-head span:nth-child(4) { transition-delay: .3s; }
-.flags { display: flex; gap: 14px; justify-content: flex-end; margin: 3vh 0; }
-.flag { width: 46px; height: 30px; border: 1px solid var(--line); box-shadow: 0 4px 20px rgba(0,0,0,.5); }
-.flag-cn { background: #de2910; position: relative; }
-.flag-cn::before { content: "★"; position: absolute; top: 2px; left: 5px; color: #ffde00; font-size: 12px; }
-.flag-jp { background: #f4f1ea; position: relative; }
-.flag-jp::before { content: ""; position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #bc002d; }
-.steam-sub { font-family: var(--font-jp); font-weight: 500; font-size: 15px; letter-spacing: .12em; line-height: 2; color: var(--ink); opacity: .85; }
-.steam-side { position: absolute; left: 26px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; color: rgba(239,232,220,.5); }
+/* ---------- steam stage ---------- */
+.steam-stage { height: 300vh; }
+.l-steam { left: 6vw; bottom: 14vh; }
+.steam-head { font-size: clamp(52px, 9vw, 140px); line-height: .95; text-shadow: 0 8px 60px rgba(0,0,0,.6); }
+.steam-sub { color: rgba(239,232,220,.6); margin-top: 2vh; }
+
+/* ---------- explode stage ---------- */
+.explode-stage { height: 380vh; }
+.explode-hud { left: 28px; bottom: 26px; color: rgba(239,232,220,.65); }
+.explode-hud .jp { color: var(--amber); }
 
 /* ============================================================
-   02 THE DIVE — spec sheet + scroll-scrubbed bowl assembly
+   BUILD YOUR RAMEN
    ============================================================ */
-.dive { position: relative; height: 420vh; background: var(--bg2); }
-.dive-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; }
-.dive-grid { flex: 1; display: grid; grid-template-columns: minmax(340px, 42%) 1fr; min-height: 0; }
-.spec { padding: calc(var(--head-h) + 4vh) 4vw 4vh; border-right: 1px solid var(--line); overflow: hidden; }
-.spec-title { font-size: clamp(28px, 3.4vw, 52px); line-height: 1.05; margin: 1.6vh 0 3vh; }
-.spec-temp strong { font-size: clamp(56px, 7vw, 110px); color: var(--amber); line-height: 1; }
-.spec-temp-label { color: var(--dim); font-size: 10px; }
-.spec-note { font-family: var(--font-jp); font-weight: 500; font-size: 13px; line-height: 1.9; letter-spacing: .06em; color: var(--dim); margin: 2.5vh 0; max-width: 44ch; }
-.spec-table { width: 100%; border-collapse: collapse; font-size: 10px; }
-.spec-table td { border-top: 1px solid var(--line); padding: 8px 2px; color: var(--dim); }
-.spec-table td:last-child { text-align: right; color: var(--ink); }
-.spec-table.light td { color: var(--ink); }
-.spec-table.light td:first-child { color: var(--dim); }
-
-.dive-canvas-wrap { position: relative; background: radial-gradient(90% 90% at 50% 55%, #1a1512 0%, #0a0807 75%); }
-#diveCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.dive-hud { position: absolute; left: 18px; right: 18px; bottom: 14px; display: flex; justify-content: space-between; color: rgba(239,232,220,.55); }
-.ruler { display: flex; justify-content: space-between; padding: 8px 20px 10px; border-top: 1px solid var(--line); color: var(--dim); font-size: 9px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10%); }
-
-/* ============================================================
-   04 THE SIMMER — video + giant ghost stats
-   ============================================================ */
-.simmer { position: relative; height: 320vh; }
-.simmer-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.simmer-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.simmer-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,7,.75), rgba(10,8,7,.25) 40%, rgba(10,8,7,.85)); }
-.simmer-ui { position: absolute; inset: 0; padding: calc(var(--head-h) + 3vh) 28px 5vh; display: flex; flex-direction: column; }
-.simmer-stat { margin: auto; text-align: center; }
-.simmer-stat strong {
-  display: block; font-size: clamp(120px, 26vw, 340px); line-height: .9;
-  color: transparent; -webkit-text-stroke: 2px rgba(239,232,220,.85);
-  transition: opacity .45s ease, transform .45s ease;
-}
-.simmer-stat strong.swap { opacity: 0; transform: scale(.96); }
-.simmer-stat .mono { color: var(--amber); margin-top: 1vh; display: inline-block; }
-.simmer-cue { text-align: center; color: var(--dim); }
-.simmer-vert {
-  position: absolute; right: 2.5vw; top: 50%; transform: translateY(-50%);
-  font-size: clamp(70px, 10vw, 150px); color: transparent;
-  -webkit-text-stroke: 1.5px rgba(224,137,46,.5); writing-mode: vertical-rl;
-}
-
-/* ============================================================
-   MENU
-   ============================================================ */
-.menu { padding: 14vh 28px 10vh; background: var(--bg); }
+.menu { padding: 16vh 28px 12vh; background: var(--bg); position: relative; }
 .menu-head { margin-bottom: 6vh; }
-.menu-title { font-size: clamp(40px, 6vw, 96px); line-height: .95; margin-top: 1.5vh; }
-.menu-title .outline { color: transparent; -webkit-text-stroke: 2px var(--amber); }
+.menu-title { font-size: clamp(42px, 6.5vw, 100px); line-height: .95; margin-top: 1.5vh; }
 .menu-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; max-width: 1200px; }
-.menu-card { background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .3s; }
-.menu-card:hover { transform: translateY(-6px); border-color: rgba(224,137,46,.5); }
+.menu-card { background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; will-change: transform, opacity; }
+.menu-card:hover { border-color: rgba(224,137,46,.5); }
 .menu-img { aspect-ratio: 4/3; overflow: hidden; }
-.menu-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.05) contrast(1.05); transition: transform .8s ease; }
-.menu-card:hover .menu-img img { transform: scale(1.05); }
+.menu-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.05) contrast(1.05); }
 .menu-body { padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .menu-no { color: var(--amber); }
 .menu-body h3 { font-size: 26px; letter-spacing: .04em; }
@@ -213,7 +207,56 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn-ghost.added { background: var(--amber); border-color: var(--amber); color: #000; }
 
 /* ============================================================
-   06 THE CRAFT — horizontal scroll cards
+   STATS BAND — scroll-driven counters
+   ============================================================ */
+.stats { height: 220vh; position: relative; background: var(--bg2); }
+.stats-row {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(24px, 6vw, 110px); flex-wrap: wrap; padding: 0 4vw;
+}
+.stat { text-align: center; }
+.stat-num {
+  display: block; font-size: clamp(70px, 11vw, 170px); line-height: 1;
+  color: transparent; -webkit-text-stroke: 2px var(--amber);
+  text-shadow: 0 0 80px rgba(224,137,46,.2);
+}
+.stat .mono { color: var(--dim); margin-top: 1.4vh; display: inline-block; }
+
+/* ============================================================
+   04 SIMMER / TARE
+   ============================================================ */
+.simmer-stage { height: 380vh; }
+.l-tare { left: 6vw; top: 50%; transform: translateY(-50%); max-width: 560px; }
+.tare-head { font-size: clamp(44px, 7vw, 110px); line-height: .95; margin: 1.5vh 0 2.5vh; text-shadow: 0 8px 60px rgba(0,0,0,.6); }
+.tare-sub { font-family: var(--font-jp); font-weight: 500; font-size: 14px; letter-spacing: .1em; line-height: 2; color: var(--ink); opacity: .85; max-width: 40ch; }
+.simmer-vert {
+  position: absolute; right: 2.5vw; top: 50%; transform: translateY(-50%);
+  font-size: clamp(90px, 13vw, 200px); color: transparent;
+  -webkit-text-stroke: 1.5px rgba(224,137,46,.55); writing-mode: vertical-rl;
+  text-shadow: 0 0 60px rgba(224,137,46,.2);
+}
+.simmer-cue { position: absolute; bottom: 4vh; left: 50%; transform: translateX(-50%); color: var(--dim); }
+
+/* ============================================================
+   NINE INGREDIENTS
+   ============================================================ */
+.ingredients { padding: 16vh 28px; background: var(--bg); }
+.ing-head { text-align: center; margin-bottom: 6vh; }
+.ing-title { font-size: clamp(40px, 6vw, 92px); margin-top: 1.5vh; }
+.ing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  max-width: 1000px; margin: 0 auto;
+}
+.ing-grid figure { position: relative; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--line); will-change: transform, opacity; }
+.ing-grid img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.05); }
+.ing-grid figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 10px;
+  background: linear-gradient(transparent, rgba(10,8,7,.85)); color: var(--ink); font-size: 9px;
+}
+
+/* ============================================================
+   06 CRAFT — horizontal scroll cards
    ============================================================ */
 .craft { position: relative; height: 320vh; background: var(--bg2); }
 .craft-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
@@ -231,24 +274,31 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .craft-cue { position: absolute; bottom: 4vh; left: 50%; transform: translateX(-50%); color: var(--dim); }
 
 /* ============================================================
-   STORY
+   07 STORY
    ============================================================ */
 .story { padding: 16vh 28px; max-width: 1200px; margin: 0 auto; }
-.story-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; margin-top: 5vh; }
+.story-jp {
+  font-family: var(--font-jp); font-weight: 900; font-size: clamp(90px, 16vw, 240px);
+  line-height: 1; margin: 2vh 0; text-shadow: 0 0 90px rgba(224,137,46,.18);
+}
+.story-flags { justify-content: flex-start; margin-bottom: 5vh; }
+.story-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; }
 .story-cols p {
-  font-family: var(--font-jp); font-weight: 500; font-size: clamp(16px, 1.6vw, 20px);
+  font-family: var(--font-jp); font-weight: 500; font-size: clamp(15px, 1.6vw, 19px);
   line-height: 2.1; letter-spacing: .04em; color: var(--ink); opacity: .9;
   border-top: 1px solid var(--line); padding-top: 3vh;
 }
+.story-strip { display: flex; gap: 12px; margin-top: 7vh; overflow: hidden; }
+.story-strip img { flex: 0 0 42%; height: 200px; object-fit: cover; border: 1px solid var(--line); will-change: transform; }
 
 /* ============================================================
-   07 ORDER
+   ORDER
    ============================================================ */
 .order { padding: 14vh 28px 10vh; background: linear-gradient(180deg, var(--bg) 0%, #0d0a06 100%); }
 .order-head { text-align: center; margin-bottom: 8vh; }
 .order-title { display: flex; flex-direction: column; align-items: center; margin-top: 2vh; }
-.order-jp { font-family: var(--font-jp); font-weight: 900; font-size: clamp(48px, 8vw, 110px); line-height: 1.1; }
-.order-jp2 { font-family: var(--font-jp); font-weight: 900; font-size: clamp(48px, 8vw, 110px); line-height: 1.1; color: var(--amber); }
+.order-jp, .order-jp2 { font-family: var(--font-jp); font-weight: 900; font-size: clamp(48px, 8vw, 110px); line-height: 1.1; display: block; }
+.order-jp2 { color: var(--amber); text-shadow: 0 0 70px rgba(224,137,46,.35); }
 .order-en { font-size: clamp(16px, 2.4vw, 30px); letter-spacing: .5em; margin-top: 1.5vh; color: var(--dim); }
 .order-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4vw; max-width: 1150px; margin: 0 auto; }
 .fld-label { color: var(--dim); margin: 3.2vh 0 1.2vh; }
@@ -273,12 +323,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn-solid {
   width: 100%; margin-top: 3.5vh; background: var(--amber); color: #000;
   padding: 18px; font-size: 13px; transition: filter .25s, transform .15s;
+  box-shadow: 0 0 50px rgba(224,137,46,.3);
 }
 .btn-solid:hover { filter: brightness(1.1); }
 .btn-solid:active { transform: scale(.99); }
 .order-fine { color: var(--dim); margin-top: 1.6vh; font-size: 9px; text-align: center; }
 .order-done { margin-top: 1.6vh; color: var(--amber); text-align: center; }
 .order-side { display: flex; flex-direction: column; gap: 24px; }
+.spec-table.light td { color: var(--ink); }
+.spec-table.light td:first-child { color: var(--dim); }
 .order-img { border: 1px solid var(--line); overflow: hidden; }
 .order-img img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -307,20 +360,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
   .site-head.nav-open .site-nav a { padding: 14px 28px; border-top: 1px solid var(--line); font-size: 12px; }
   .hero-col { display: none; }
-  .steam-copy { right: 6vw; left: 6vw; }
-  .dive { height: 380vh; }
-  .dive-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 44vh; }
-  .dive-canvas-wrap { order: -1; }
-  .spec { border-right: 0; border-top: 1px solid var(--line); padding: 2vh 6vw 2vh; }
-  .spec-note { display: none; }
-  .spec-title { font-size: 24px; margin: 1vh 0 1.5vh; }
-  .spec-temp strong { font-size: 46px; }
-  .spec-table td { padding: 4px 2px; font-size: 9px; }
-  .spec-table tr:last-child { display: none; }
+  .l-spec { left: 6vw; right: 6vw; width: auto; }
+  .spec-title { font-size: 24px; }
+  .spec-temp strong { font-size: 52px; }
+  .spec-table td { padding: 5px 2px; font-size: 9px; }
+  .l-worlds { right: 6vw; left: 6vw; }
+  .worlds-head { font-size: clamp(44px, 13vw, 80px); }
+  .l-steam { left: 6vw; bottom: 10vh; }
+  .stats { height: 200vh; }
+  .stats-row { gap: 20px 40px; }
+  .stat-num { font-size: clamp(56px, 18vw, 90px); }
+  .simmer-vert { display: none; }
+  .ing-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ing-grid figcaption { font-size: 7px; }
   .craft-track { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
   .craft-card { scroll-snap-align: center; height: min(60vh, 520px); }
   .story-cols { grid-template-columns: 1fr; }
+  .story-strip img { height: 130px; }
   .order-grid { grid-template-columns: 1fr; }
   .bowl-opts { grid-template-columns: 1fr; }
-  .simmer-vert { display: none; }
 }
