@@ -174,7 +174,7 @@
       slide(lChop, seg(p, 0.60, 0.66), 0, 26);
 
       // the blow shrinks into view: wrapper scales down as the explode approaches
-      const shrink = 1 - (isMobile ? 0.34 : 0.28) * seg(p, 0.70, 0.82);
+      const shrink = 1 - 0.2 * seg(p, 0.70, 0.82);
       // exit: blur-dissolve into the menu section
       const tx = seg(p, 0.94, 0.995);
       heroVidWrap.style.filter = tx > 0 ? `blur(${26 * tx}px)` : '';
@@ -187,8 +187,8 @@
       lSteam.style.opacity *= (1 - seg(p, 0.55, 0.60));
       lChop.style.opacity *= (1 - seg(p, 0.72, 0.78));
       const persistOut = 1 - seg(p, 0.94, 0.99);
-      lSpec.style.opacity *= (1 - seg(p, 0.28, 0.34)) * seg(p, 0.74, 0.80) * persistOut;
-      lWorlds.style.opacity *= persistOut;
+      lSpec.style.opacity *= clamp(1 - seg(p, 0.28, 0.34) + seg(p, 0.74, 0.80), 0, 1) * persistOut;
+      lWorlds.style.opacity = persistOut;
       lTicker.style.opacity = persistOut;
       heroSkip.style.opacity = 1 - seg(p, 0.88, 0.93);
       heroSkip.style.pointerEvents = p > 0.88 ? 'none' : 'auto';
