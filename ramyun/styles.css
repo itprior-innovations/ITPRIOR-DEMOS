@@ -37,7 +37,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- grain + progress ---------- */
 .grain {
-  position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: .07;
+  position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: .09; mix-blend-mode: soft-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 7s steps(8) infinite;
 }
@@ -544,3 +544,5 @@ body.is-loading { overflow: hidden; }
   .l-steam { left: 6vw; right: 6vw; bottom: 9vh; }
   .steam-head { font-size: clamp(44px, 14vw, 64px); }
 }
+
+@media (max-width: 900px) { .grain { display: none; } }
