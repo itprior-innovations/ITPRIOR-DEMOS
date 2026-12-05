@@ -148,10 +148,7 @@
   /* ---------- THE SPLASH: Veo explode clip, scrubbed by scroll ---------- */
   /* ---------- element handles ---------- */
   const heroStage = $('#hero');
-  const heroVidWrap = $('#heroVidWrap'), lChop = $('#lChop'), heroSkip = $('#heroSkip');
-  heroSkip.addEventListener('click', () => {
-    window.scrollTo({ top: heroStage.offsetTop + heroStage.offsetHeight - innerHeight + 2, behavior: 'smooth' });
-  });
+  const heroVidWrap = $('#heroVidWrap'), lChop = $('#lChop');
   const lTitle = $('#lTitle'), lColL = $('#lColL'), lColR = $('#lColR'),
         lFoot = $('#lFoot'), lTicker = $('#lTicker'),
         lSpec = $('#lSpec'), lWorlds = $('#lWorlds'), lFlags = $('#lFlags'),
@@ -230,8 +227,6 @@
       lSpec.style.opacity *= clamp(1 - seg(p, 0.28, 0.34) + (isMobile ? 0 : seg(p, 0.74, 0.80)), 0, 1) * persistOut;
       lWorlds.style.opacity = (isMobile ? (1 - seg(p, 0.68, 0.76)) : 1) * persistOut;
       lTicker.style.opacity = persistOut;
-      heroSkip.style.opacity = 1 - seg(p, 0.88, 0.93);
-      heroSkip.style.pointerEvents = p > 0.88 ? 'none' : 'auto';
     }
     hero.step();
 

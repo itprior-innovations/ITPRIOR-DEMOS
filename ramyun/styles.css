@@ -467,7 +467,7 @@ body.is-loading { overflow: hidden; }
 
 /* ---------- WhatsApp float ---------- */
 .wa-float {
-  position: fixed; right: 20px; bottom: 96px; z-index: 90;
+  position: fixed; right: 20px; bottom: 20px; z-index: 90;
   display: flex; align-items: center; gap: 0;
   background: #25d366; color: #fff; border-radius: 999px;
   width: 56px; height: 56px; justify-content: center;
@@ -485,7 +485,7 @@ body.is-loading { overflow: hidden; }
 .wa-tip { font-size: 10px; letter-spacing: .12em; max-width: 0; opacity: 0; transition: max-width .35s, opacity .3s, margin .35s; }
 .wa-float:hover .wa-tip { max-width: 160px; opacity: 1; margin-left: 8px; }
 @media (max-width: 640px) {
-  .wa-float { right: 14px; bottom: 88px; width: 52px; height: 52px; }
+  .wa-float { right: 14px; bottom: 14px; width: 52px; height: 52px; }
   .wa-float:hover { width: 52px; }
   .wa-float:hover .wa-tip { max-width: 0; opacity: 0; margin-left: 0; }
 }
