@@ -41,7 +41,7 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=24';
+    const FV = '?v=29';
     const path = i => (isMobile ? mobBase : base) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
@@ -85,12 +85,12 @@
         ctx.drawImage(im, x0, y0, w, h);
         if (steamBlack) {
           // feather the frame edges into the page black so no box edge is ever visible
-          const f = Math.max(24, h * 0.22);
+          const f = Math.max(32, h * 0.38);
           let g = ctx.createLinearGradient(0, y0, 0, y0 + f); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = g; ctx.fillRect(x0, y0, w, f);
           g = ctx.createLinearGradient(0, y0 + h, 0, y0 + h - f); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = g; ctx.fillRect(x0, y0 + h - f, w, f);
-          const fx = Math.max(16, w * 0.06);
+          const fx = Math.max(28, w * 0.2);
           g = ctx.createLinearGradient(x0, 0, x0 + fx, 0); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = g; ctx.fillRect(x0, y0, fx, h);
           g = ctx.createLinearGradient(x0 + w, 0, x0 + w - fx, 0); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -125,15 +125,32 @@
         draw();
       },
       frame() { return clamp(Math.round(current), 1, count); },
-      loadAll() { for (let i = 1; i <= count; i++) load(i); }
+      loadAll() {
+        const first = Math.min(count, 108);
+        for (let i = 1; i <= first; i++) load(i);
+        let n = first + 1;
+        const pump = () => { for (let k = 0; k < 6 && n <= count; k++) load(n++); if (n <= count) setTimeout(pump, 140); };
+        setTimeout(pump, 2500);
+      }
     };
   }
 
-  /* ---------- WhatsApp float: placeholder number, swap in one line when the client sends it ---------- */
-  const WHATSAPP_NUMBER = '910000000000'; // PLACEHOLDER — replace with the business WhatsApp number (country code + digits only)
+  /* ---------- WhatsApp float: demo-only, no number. When the client confirms theirs, set WHATSAPP_NUMBER and it opens wa.me ---------- */
+  const WHATSAPP_NUMBER = ''; // empty = demo mode, nothing opens
   const waFloat = document.getElementById('waFloat');
   if (waFloat) {
-    waFloat.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi Ramyun! I would like to place an order.');
+    const note = document.createElement('div');
+    note.className = 'wa-demo mono';
+    note.setAttribute('role', 'status');
+    note.textContent = 'DEMO ONLY \u2014 WHATSAPP ORDERING GOES LIVE WITH THE CLIENT\u2019S NUMBER';
+    document.body.appendChild(note);
+    let tm;
+    waFloat.removeAttribute('target');
+    waFloat.addEventListener('click', e => {
+      if (WHATSAPP_NUMBER) { waFloat.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi Ramyun! I would like to place an order.'); return; }
+      e.preventDefault();
+      note.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => note.classList.remove('on'), 3200);
+    });
   }
 
   /* ---------- stale anchors (#explode / #steam from older builds): strip, never bypass the loader ---------- */
@@ -157,7 +174,7 @@
     loaderBar.style.width = (r * 100).toFixed(0) + '%';
     loaderPct.textContent = Math.round(r * 100) + '%';
     if (heroFramePct) heroFramePct.textContent = Math.round(r * 100) + '%';
-    if (r >= 0.99) setTimeout(reveal, 350);
+    if (r >= 0.3) setTimeout(reveal, 350); // chef segment in, rest streams behind
     // slow connections: enter once half the sequence is in; the rest streams behind the fallback frames
     if (r >= 0.5) setTimeout(() => { if (lastRatio >= 0.5) reveal(); }, 20000);
     lastRatio = r;
@@ -190,10 +207,15 @@
 
   /* ---------- simmer ---------- */
   const simmerStage = $('#simmer'), lTare = $('#lTare'), simmerVert = $('#simmerVert');
-  const simmerVideo = $('#simmerVideo');
-  new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { simmerVideo.play().catch(() => {}); } else { simmerVideo.pause(); }
-  }), { threshold: 0.15 }).observe(simmerVideo);
+  const simmerMedia = $('#simmerMedia');
+  const simVids = $$('.sim-vid');
+  const simActive = () => simVids.find(v => getComputedStyle(v).display !== 'none');
+  if (simmerMedia && simVids.length) new IntersectionObserver(es => es.forEach(e => {
+    const v = simActive();
+    simVids.forEach(x => { if (x !== v) x.pause(); });
+    if (!v) return;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.preload = 'auto'; v.play().catch(()=>{}); } else v.pause();
+  }), { threshold: 0.1 }).observe(simmerMedia);
 
   /* ---------- stats counters ---------- */
   const statsSec = $('#stats'), statNums = $$('.stat-num');
@@ -223,18 +245,18 @@
       });
 
       worldsWords.forEach((w, i) => {
-        slide(w, seg(p, 0.109 + i * 0.015, 0.142 + i * 0.015), 22, 0);
+        slide(w, seg(p, 0.109 + i * 0.015, 0.142 + i * 0.015), 4, 0);
       });
-      slide(lFlags, seg(p, 0.169, 0.202), 12, 0);
+      slide(lFlags, seg(p, 0.169, 0.202), 3, 0);
       lFlags.style.display = 'flex';
-      slide(worldsSub, seg(p, 0.186, 0.224), 8, 0);
+      slide(worldsSub, seg(p, 0.186, 0.224), 3, 0);
 
       // steam + chopsticks labels ride their footage segments (steam hands off to chop)
       slide(lSteam, seg(p, 0.30, 0.36), 0, 26);
       slide(lChop, seg(p, 0.60, 0.66), 0, 26);
 
       // the blow shrinks into view: wrapper scales down as the explode approaches
-      const shrink = 1 - 0.2 * seg(p, 0.70, 0.82);
+      const shrink = isMobile ? 1 : 1 - 0.2 * seg(p, 0.80, 0.92);
       // exit: blur-dissolve into the menu section
       const tx = seg(p, 0.94, 0.995);
       heroVidWrap.style.filter = tx > 0 ? `blur(${26 * tx}px)` : '';
@@ -247,8 +269,8 @@
       lSteam.style.opacity *= (1 - seg(p, 0.55, 0.60));
       lChop.style.opacity *= (1 - seg(p, 0.72, 0.78));
       const persistOut = 1 - seg(p, 0.94, 0.99);
-      lSpec.style.opacity *= clamp(1 - seg(p, 0.28, 0.34) + (isMobile ? 0 : seg(p, 0.74, 0.80)), 0, 1) * persistOut;
-      lWorlds.style.opacity = (isMobile ? (1 - seg(p, 0.68, 0.76)) : 1) * persistOut;
+      lSpec.style.opacity *= clamp((isMobile ? 1 - seg(p, 0.098, 0.108) : 1 - seg(p, 0.28, 0.34) + seg(p, 0.74, 0.80)), 0, 1) * persistOut;
+      lWorlds.style.opacity = (1 - seg(p, isMobile ? 0.235 : 0.245, isMobile ? 0.275 : 0.285)) * persistOut;
       lTicker.style.opacity = persistOut;
     }
     hero.step();
@@ -258,6 +280,7 @@
     if (r.bottom > 0 && r.top < innerHeight) {
       const p = prog(simmerStage);
       slide(lTare, seg(p, 0.04, 0.3), -30, 0);
+      simmerMedia.style.setProperty('--sp', p.toFixed(3));
       simmerVert.textContent = Math.round(easeOut(p) * 98);
       simmerVert.style.opacity = 0.35 + 0.65 * p;
     }
@@ -414,6 +437,53 @@
   const grid = $('#menuGrid'), full = $('#menuFull'), viewBar = $('#menuView'), chips = $('.menu-chips');
   if (!grid || !full) return;
   const PHOTOS = {
+    'Blueberry Matcha Latte': 'assets/img/gen/blueberry_matcha_latte.webp',
+    'Ginger Matcha Fizz': 'assets/img/gen/ginger_matcha_fizz.webp',
+    'Mango Matcha Latte': 'assets/img/gen/mango_matcha_latte.webp',
+    'Raspberry Matcha Latte': 'assets/img/gen/raspberry_matcha_latte.webp',
+    'Strawberry Matcha Latte': 'assets/img/gen/strawberry_matcha_latte.webp',
+    'Coconut Strawberry Matcha Cloud': 'assets/img/gen/coconut_strawberry_matcha_cloud.webp',
+    'Matcha Cranberry Tonic': 'assets/img/gen/matcha_cranberry_tonic.webp',
+    'Coconut Mango Matcha Cloud': 'assets/img/gen/coconut_mango_matcha_cloud.webp',
+    'Coconut Matcha': 'assets/img/gen/coconut_matcha.webp',
+    'Caramel Cold Coffee': 'assets/img/gen/caramel_cold_coffee.webp',
+    'Hazelnut Cold Coffee': 'assets/img/gen/hazelnut_cold_coffee.webp',
+    '2 Dumplings': 'assets/img/gen/2_dumplings.webp',
+    '4 Dumplings': 'assets/img/gen/4_dumplings.webp',
+    'Blueberry Shake': 'assets/img/gen/blueberry_shake.webp',
+    'Brownie Overloaded': 'assets/img/gen/brownie_overloaded.webp',
+    'Chilli Garlic Momo': 'assets/img/gen/chilli_garlic_momo.webp',
+    'Chocolate Shake': 'assets/img/gen/chocolate_shake.webp',
+    'Classic Cold Coffee': 'assets/img/gen/classic_cold_coffee.webp',
+    'Kurkure Momo': 'assets/img/gen/kurkure_momo.webp',
+    'Nutella Shake': 'assets/img/gen/nutella_shake.webp',
+    'Schezwan Momo': 'assets/img/gen/schezwan_momo.webp',
+    'Strawberry Shake': 'assets/img/gen/strawberry_shake.webp',
+    'Thai Green Curry Combo': 'assets/img/gen/thai_green_curry_combo.webp',
+    'Thai Red Curry Combo': 'assets/img/gen/thai_red_curry_combo.webp',
+    'Thai Yellow Curry Combo': 'assets/img/gen/thai_yellow_curry_combo.webp',
+    'Chilli Garlic Maggie': 'assets/img/gen/chilli_garlic_maggie.webp',
+    'Makhani Cheese Maggie': 'assets/img/gen/makhani_cheese_maggie.webp',
+    'Cheesy Chicken Bao': 'assets/img/gen/cheesy_chicken_bao.webp',
+    'Cheesy Tofu Bao': 'assets/img/gen/cheesy_tofu_bao.webp',
+    'Dumplings Soup': 'assets/img/gen/dumplings_soup.webp',
+    'Mozzarella Korean Corndog': 'assets/img/gen/mozzarella_korean_corndog.webp',
+    'Spicy Chicken Bao': 'assets/img/gen/spicy_chicken_bao.webp',
+    'Spicy Prawns Bao': 'assets/img/gen/spicy_prawns_bao.webp',
+    'Basil Bomb Ramen': 'assets/img/gen/basil_bomb_ramen.webp',
+    'Butter Garlic Maggie': 'assets/img/gen/butter_garlic_maggie.webp',
+    'Cheesy Veg Bao': 'assets/img/gen/cheesy_veg_bao.webp',
+    'Classic Maggie': 'assets/img/gen/classic_maggie.webp',
+    'Schezwan Maggie': 'assets/img/gen/schezwan_maggie.webp',
+    'Spicy Veg Bao': 'assets/img/gen/spicy_veg_bao.webp',
+    'Butter Korean Spicy Ramen': 'assets/img/gen/butter_korean_spicy_ramen.webp',
+    'Cheese Korean Spicy Ramen': 'assets/img/gen/cheese_korean_spicy_ramen.webp',
+    'Cheese Kimchi Ramen': 'assets/img/gen/cheese_kimchi_ramen.webp',
+    'Butter Miso Ramen': 'assets/img/gen/butter_miso_ramen.webp',
+    'Cheddar Makhani Ramen': 'assets/img/gen/cheddar_makhani_ramen.webp',
+    'Soya Garlic Ramen': 'assets/img/gen/soya_garlic_ramen.webp',
+    'Chili Bean Ramen': 'assets/img/gen/chili_bean_ramen.webp',
+    'Spicy Thai Ramen': 'assets/img/gen/spicy_thai_ramen.webp',
     'Korean Spicy Ramen': 'assets/img/ig/ap03-crop.jpg',
     'Drunken Korean Spicy Ramen': 'assets/img/g3-chashu.jpg',
     'Kimchi Ramen': 'assets/img/ig/09.jpg',
