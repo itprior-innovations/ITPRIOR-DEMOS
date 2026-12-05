@@ -467,7 +467,7 @@ body.is-loading { overflow: hidden; }
 
 /* ---------- WhatsApp float ---------- */
 .wa-float {
-  position: fixed; right: 20px; bottom: 20px; z-index: 90;
+  position: fixed; right: 20px; bottom: 96px; z-index: 90;
   display: flex; align-items: center; gap: 0;
   background: #25d366; color: #fff; border-radius: 999px;
   width: 56px; height: 56px; justify-content: center;
@@ -489,3 +489,9 @@ body.is-loading { overflow: hidden; }
   .wa-float:hover { width: 52px; }
   .wa-float:hover .wa-tip { max-width: 0; opacity: 0; margin-left: 0; }
 }
+
+/* ---------- vector logo ---------- */
+.brand-logo { display: inline-flex; width: 34px; height: 34px; }
+.brand-logo svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
+.loader-logo { display: block; width: 118px; height: 118px; margin: 0 auto 20px; }
+.foot-logo { width: 26px; height: 26px; vertical-align: -7px; margin-right: 8px; }
