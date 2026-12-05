@@ -187,8 +187,8 @@
       lSteam.style.opacity *= (1 - seg(p, 0.55, 0.60));
       lChop.style.opacity *= (1 - seg(p, 0.72, 0.78));
       const persistOut = 1 - seg(p, 0.94, 0.99);
-      lSpec.style.opacity *= clamp(1 - seg(p, 0.28, 0.34) + seg(p, 0.74, 0.80), 0, 1) * persistOut;
-      lWorlds.style.opacity = persistOut;
+      lSpec.style.opacity *= clamp(1 - seg(p, 0.28, 0.34) + (isMobile ? 0 : seg(p, 0.74, 0.80)), 0, 1) * persistOut;
+      lWorlds.style.opacity = (isMobile ? (1 - seg(p, 0.68, 0.76)) : 1) * persistOut;
       lTicker.style.opacity = persistOut;
       heroSkip.style.opacity = 1 - seg(p, 0.88, 0.93);
       heroSkip.style.pointerEvents = p > 0.88 ? 'none' : 'auto';
