@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UMAMI らーめん — Slow-Simmered Ramen</title>
-<meta name="description" content="Concept demo: a cinematic ramen house. Fictional brand, built as a design study.">
+<title>RAMYUN by Just Thai — Fusion Ramen · Siripuram, Visakhapatnam</title>
+<link rel="icon" type="image/png" href="assets/img/ramyun-logo.png">
+<meta name="description" content="Concept demo for Ramyun by Just Thai — five-cuisine fusion ramen at Dutt Island, Siripuram, Visakhapatnam. Real menu, demo orders only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
@@ -13,18 +14,18 @@
 <body>
 
 <header class="site-head" id="siteHead">
-  <a class="brand" href="#top" aria-label="Umami home">
-    <span class="brand-jp">旨味</span><span class="brand-en">UMAMI</span>
-    <span class="brand-sub mono">SLOW-SIMMERED</span>
+  <a class="brand" href="#top" aria-label="Ramyun home">
+    <img class="brand-logo" src="assets/img/ramyun-logo.png" alt="Ramyun logo">
+    <span class="brand-en">RAMYUN</span>
+    <span class="brand-sub mono">BY JUST THAI</span>
   </a>
   <nav class="site-nav mono" aria-label="Sections">
     <a href="#hero">01. The Broth</a>
-    <a href="#explode">02. The Dive</a>
-    <a href="#steam">03. The Steam</a>
-    <a href="#simmer">04. The Simmer</a>
-    <a href="#craft">05. The Craft</a>
-    <a href="#story">06. The Story</a>
-    <a href="#order">07. Order</a>
+    <a href="#menu">02. The Menu</a>
+    <a href="#simmer">03. The Simmer</a>
+    <a href="#craft">04. The Craft</a>
+    <a href="#story">05. The Story</a>
+    <a href="#order">06. Order</a>
   </nav>
   <button class="nav-toggle mono" id="navToggle" aria-label="Menu" aria-expanded="false">MENU</button>
 </header>
@@ -34,8 +35,9 @@
 
 <div class="preloader" id="preloader" role="status" aria-label="Loading">
   <div class="loader-inner">
-    <p class="mono loader-kick">RAMEN ATELIER — EST. 1962 · YOKOHAMA</p>
-    <h2 class="loader-brand">旨味<span>拉麺</span></h2>
+    <img class="loader-logo" src="assets/img/ramyun-logo.png" alt="">
+    <p class="mono loader-kick">FUSION RAMEN — SIRIPURAM · VIZAG</p>
+    <h2 class="loader-brand">RAM<span>YUN</span></h2>
     <div class="loader-rail" aria-hidden="true"><span id="loaderBar"></span></div>
     <p class="mono loader-pct" id="loaderPct">0%</p>
   </div>
@@ -54,9 +56,9 @@
     </div>
 
     <div class="layer l-title" id="lTitle">
-      <p class="mono hero-kicker">仕様書 — SPEC SHEET Nº 001 &nbsp;/&nbsp; EST. 1962 · YOKOHAMA</p>
-      <h1 class="hero-jp">旨味<span>拉麺</span></h1>
-      <p class="hero-en">UMAMI <em>// RAMEN</em></p>
+      <p class="mono hero-kicker">仕様書 — SPEC SHEET Nº 001 &nbsp;/&nbsp; FUSION RAMEN · SIRIPURAM, VIZAG</p>
+      <h1 class="hero-jp hero-brand">RAM<span>YUN</span></h1>
+      <p class="hero-en">BY JUST THAI <em>// FIVE CUISINES, ONE BOWL</em></p>
       <p class="hero-tag">Broth first. Everything else follows.</p>
     </div>
 
@@ -64,7 +66,7 @@
       <span>SERVE TEMP&nbsp;&nbsp;92°C</span><span>SIMMER&nbsp;&nbsp;18 HRS</span><span>NOODLE&nbsp;&nbsp;1.8 MM</span>
     </aside>
     <aside class="hero-col hero-col-r mono layer" id="lColR" aria-hidden="true">
-      <span>TARE&nbsp;&nbsp;SHOYU</span><span>BOWL&nbsp;&nbsp;700 ML</span><span>ORIGIN&nbsp;&nbsp;YOKOHAMA</span>
+      <span>TARE&nbsp;&nbsp;GOCHUJANG</span><span>BOWL&nbsp;&nbsp;700 ML</span><span>ORIGIN&nbsp;&nbsp;SIRIPURAM · VIZAG</span>
     </aside>
 
     <div class="layer l-spec" id="lSpec">
@@ -72,13 +74,13 @@
       <h2 class="spec-title">SPECIFICATIONS<br><span class="dim">— THE DIVE</span></h2>
       <p class="spec-temp"><span class="mono spec-temp-label">SIMMER TEMP</span><br><strong id="tempCount">52°C</strong></p>
       <table class="spec-table mono" id="specTable">
-        <tr><td>BROTH</td><td>TONKOTSU</td></tr>
+        <tr><td>BROTH</td><td>KOREAN SPICY</td></tr>
         <tr><td>SIMMER</td><td>18 HOURS</td></tr>
         <tr><td>NOODLE</td><td>1.8 MM CUT</td></tr>
-        <tr><td>TARE</td><td>SHOYU</td></tr>
+        <tr><td>TARE</td><td>GOCHUJANG</td></tr>
         <tr><td>SERVED</td><td>92 °C</td></tr>
         <tr><td>BOWL</td><td>700 ML</td></tr>
-        <tr><td>ORIGIN</td><td>YOKOHAMA</td></tr>
+        <tr><td>ORIGIN</td><td>SIRIPURAM, VIZAG</td></tr>
       </table>
     </div>
 
@@ -86,14 +88,17 @@
       <h2 class="worlds-head">
         <span class="w">BORN</span>
         <span class="w">FROM</span>
-        <span class="w outline">TWO</span>
+        <span class="w outline">FIVE</span>
         <span class="w">WORLDS</span>
       </h2>
       <div class="flags" id="lFlags" aria-hidden="true">
-        <span class="flag flag-cn" title="China"></span>
+        <span class="flag flag-kr" title="Korea"></span>
         <span class="flag flag-jp" title="Japan"></span>
+        <span class="flag flag-in" title="India"></span>
+        <span class="flag flag-cn" title="China"></span>
+        <span class="flag flag-th" title="Thailand"></span>
       </div>
-      <p class="worlds-sub">Noodles born in Lanzhou. Broth raised in Yokohama.<br>One bowl, two apprenticeships.</p>
+      <p class="worlds-sub">Korean fire. Japanese craft. Indo comfort. Chinese wok. Thai soul.<br>One bowl. Zero rules.</p>
     </div>
 
     <div class="hero-foot mono layer" id="lFoot">
@@ -104,7 +109,7 @@
 
     <div class="ticker mono layer" id="lTicker" aria-hidden="true">
       <div class="ticker-track">
-        <span>TONKOTSU 豚骨 &nbsp;·&nbsp; SHOYU 醤油 &nbsp;·&nbsp; SPICY MISO 辛味噌 &nbsp;·&nbsp; HAND-PULLED NOODLES &nbsp;·&nbsp; 18-HOUR SIMMER &nbsp;·&nbsp; OPEN DAILY 11:30–23:00 &nbsp;·&nbsp;</span><span>TONKOTSU 豚骨 &nbsp;·&nbsp; SHOYU 醤油 &nbsp;·&nbsp; SPICY MISO 辛味噌 &nbsp;·&nbsp; HAND-PULLED NOODLES &nbsp;·&nbsp; 18-HOUR SIMMER &nbsp;·&nbsp; OPEN DAILY 11:30–23:00 &nbsp;·&nbsp;</span>
+        <span>KOREAN SPICY 辛 &nbsp;·&nbsp; KIMCHI RAMEN &nbsp;·&nbsp; CHEESE MISO &nbsp;·&nbsp; SEOUL CHEESE PULL MAGGIE &nbsp;·&nbsp; OPEN BAO &nbsp;·&nbsp; MOMOS &nbsp;·&nbsp; MATCHA &nbsp;·&nbsp; BUY 1 GET 1 FREE WEDNESDAY &nbsp;·&nbsp; HAPPY HOURS 4–6 PM: BUY 2 GET 1 FREE &nbsp;·&nbsp;</span><span>KOREAN SPICY 辛 &nbsp;·&nbsp; KIMCHI RAMEN &nbsp;·&nbsp; CHEESE MISO &nbsp;·&nbsp; SEOUL CHEESE PULL MAGGIE &nbsp;·&nbsp; OPEN BAO &nbsp;·&nbsp; MOMOS &nbsp;·&nbsp; MATCHA &nbsp;·&nbsp; BUY 1 GET 1 FREE WEDNESDAY &nbsp;·&nbsp; HAPPY HOURS 4–6 PM: BUY 2 GET 1 FREE &nbsp;·&nbsp;</span>
       </div>
     </div>
     <div class="layer l-steam" id="lSteam">
@@ -126,47 +131,224 @@
 <section class="menu" id="menu">
   <header class="menu-head">
     <p class="mono sec-num">// 02. <span class="jp">品書き</span></p>
-    <h2 class="menu-title scrub-title">BUILD YOUR<br><span class="outline">RAMEN</span></h2>
+    <h2 class="menu-title scrub-title">THE <span class="outline">MENU</span></h2>
+    <p class="menu-real mono">THE REAL RAMYUN MENU — EVERY NAME &amp; PRICE AS PRINTED</p>
   </header>
   <div class="menu-cards" id="menuCards">
     <article class="menu-card">
-      <div class="menu-img"><img src="assets/img/bowl-tonkotsu.jpg" alt="Tonkotsu ramen bowl" loading="lazy"></div>
+      <div class="menu-img"><img src="assets/img/bowl-tonkotsu.jpg" alt="Korean Spicy Ramen bowl" loading="lazy"></div>
       <div class="menu-body">
-        <p class="mono menu-no">Nº 15 — 豚骨</p>
-        <h3>TONKOTSU RAMEN</h3>
-        <p class="menu-desc">18-hour pork broth, silk-rich and opaque. Thin noodles, chashu, ajitama, black garlic oil.</p>
+        <p class="mono menu-no">★ Nº 01 — HOUSE FAVOURITE</p>
+        <h3>KOREAN SPICY RAMEN</h3>
+        <p class="menu-desc">The one Madhya Pradesh queues for. Slow broth, gochujang fire, noodles pulled thin and firm.</p>
         <table class="mono menu-spec">
-          <tr><td>RICHNESS</td><td>●●●●○</td></tr>
-          <tr><td>HEAT</td><td>NONE</td></tr>
+          <tr><td>RICHNESS</td><td>●●●○○</td></tr>
+          <tr><td>HEAT</td><td>●●●●○</td></tr>
           <tr><td>NOODLE</td><td>THIN · FIRM</td></tr>
         </table>
-        <div class="menu-foot"><span class="menu-price mono">₹ 420</span><button class="btn-ghost mono" data-bowl="Tonkotsu">ADD TO ORDER</button></div>
+        <div class="menu-foot"><span class="menu-price mono">₹ 249</span><button class="btn-ghost mono" data-bowl="Korean Spicy">ADD TO ORDER</button></div>
       </div>
     </article>
     <article class="menu-card">
-      <div class="menu-img"><img src="assets/img/bowl-spicy.jpg" alt="Spicy miso ramen bowl" loading="lazy"></div>
+      <div class="menu-img"><img src="assets/img/bowl-spicy.jpg" alt="Cheese Miso Ramen bowl" loading="lazy"></div>
       <div class="menu-body">
-        <p class="mono menu-no">Nº 16 — 辛味噌</p>
-        <h3>SPICY MISO RAMEN</h3>
-        <p class="menu-desc">Miso tare over the same bone broth, chilli oil bloom, sesame, charred corn, extra scallion.</p>
+        <p class="mono menu-no">★ Nº 02 — CHEESE PULL</p>
+        <h3>CHEESE MISO RAMEN</h3>
+        <p class="menu-desc">Miso tare under a real cheese pull. Rich, salty, built for the camera.</p>
         <table class="mono menu-spec">
-          <tr><td>RICHNESS</td><td>●●●○○</td></tr>
-          <tr><td>HEAT</td><td>●●●○○</td></tr>
+          <tr><td>RICHNESS</td><td>●●●●○</td></tr>
+          <tr><td>HEAT</td><td>●○○○○</td></tr>
           <tr><td>NOODLE</td><td>THIN · FIRM</td></tr>
         </table>
-        <div class="menu-foot"><span class="menu-price mono">₹ 450</span><button class="btn-ghost mono" data-bowl="Spicy Miso">ADD TO ORDER</button></div>
+        <div class="menu-foot"><span class="menu-price mono">₹ 339</span><button class="btn-ghost mono" data-bowl="Cheese Miso">ADD TO ORDER</button></div>
       </div>
     </article>
+  </div>
+
+  <nav class="menu-chips mono" aria-label="Menu categories">
+    <a href="#m-korean">Korean</a><a href="#m-japanese">Japanese</a><a href="#m-indo">Indo</a><a href="#m-chinese">Chinese</a><a href="#m-thai">Thai</a><a href="#m-maggie">Maggie</a><a href="#m-bao">Open Bao</a><a href="#m-curries">Thai Curries</a><a href="#m-corndog">Corndog</a><a href="#m-soup">Soup</a><a href="#m-momo">Momo</a><a href="#m-dumpling">Dumplings</a><a href="#m-shakes">Shakes</a><a href="#m-coffee">Cold Coffee</a><a href="#m-matcha">Matcha</a><a href="#m-extras">Extras</a>
+  </nav>
+
+  <div class="menu-full">
+    <section class="mcat" id="m-korean">
+      <h3 class="mcat-head"><span>KOREAN FUSION RAMEN</span></h3>
+      <ul class="mlist">
+        <li class="star"><span class="mname">Korean Spicy Ramen</span><span class="mdots"></span><span class="mprice">₹249</span></li>
+        <li><span class="mname">Drunken Korean Spicy Ramen</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+        <li><span class="mname">Butter Korean Spicy Ramen</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+        <li class="star"><span class="mname">Kimchi Ramen</span><span class="mdots"></span><span class="mprice">₹349</span></li>
+        <li><span class="mname">Cheese Korean Spicy Ramen</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+        <li><span class="mname">Cheese Kimchi Ramen</span><span class="mdots"></span><span class="mprice">₹399</span></li>
+      </ul>
+      <p class="mnote mono">RAMEN ADD-ONS — Egg ₹49 · Chicken ₹49 · Fish ₹59 · Prawns ₹99 · Crab ₹99 · Udon noodles ₹39 · Buckwheat noodles ₹49</p>
+    </section>
+
+    <section class="mcat" id="m-japanese">
+      <h3 class="mcat-head"><span>JAPANESE FUSION RAMEN</span></h3>
+      <ul class="mlist">
+        <li><span class="mname">Butter Shoyu Tare Ramen</span><span class="mdots"></span><span class="mprice">₹249</span></li>
+        <li><span class="mname">Miso Ramen</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+        <li><span class="mname">Spicy Miso Ramen</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+        <li><span class="mname">Butter Miso Ramen</span><span class="mdots"></span><span class="mprice">₹329</span></li>
+        <li class="star"><span class="mname">Cheese Miso Ramen</span><span class="mdots"></span><span class="mprice">₹339</span></li>
+      </ul>
+    </section>
+
+    <section class="mcat" id="m-indo">
+      <h3 class="mcat-head"><span>INDO FUSION RAMEN</span></h3>
+      <ul class="mlist">
+        <li><span class="mname">Makhani Ramen</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+        <li class="star"><span class="mname">Cheddar Makhani Ramen</span><span class="mdots"></span><span class="mprice">₹349</span></li>
+      </ul>
+    </section>
+
+    <section class="mcat" id="m-chinese">
+      <h3 class="mcat-head"><span>CHINESE FUSION RAMEN</span></h3>
+      <ul class="mlist">
+        <li class="star"><span class="mname">Chili Garlic Ramen</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+        <li><span class="mname">Soya Garlic Ramen</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+        <li class="hot"><span class="mname">Sichuan Ramen</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+        <li class="hot"><span class="mname">Chili Bean Ramen</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+      </ul>
+    </section>
+
+    <section class="mcat" id="m-thai">
+      <h3 class="mcat-head"><span>THAI FUSION RAMEN</span></h3>
+      <ul class="mlist">
+        <li><span class="mname">Thai Ramen</span><span class="mdots"></span><span class="mprice">₹349</span></li>
+        <li><span class="mname">Spicy Thai Ramen</span><span class="mdots"></span><span class="mprice">₹349</span></li>
+        <li><span class="mname">Basil Bomb Ramen</span><span class="mdots"></span><span class="mprice">₹349</span></li>
+        <li class="star"><span class="mname">Red Curry Ramen</span><span class="mdots"></span><span class="mprice">₹349</span></li>
+      </ul>
+    </section>
+
+    <section class="mcat" id="m-maggie">
+      <h3 class="mcat-head"><span>MAGGIE</span></h3>
+      <ul class="mlist">
+        <li><span class="mname">Classic Maggie</span><span class="mdots"></span><span class="mprice">₹79</span></li>
+        <li><span class="mname">Butter Garlic Maggie</span><span class="mdots"></span><span class="mprice">₹99</span></li>
+        <li><span class="mname">Schezwan Maggie</span><span class="mdots"></span><span class="mprice">₹109</span></li>
+        <li><span class="mname">Chilli Garlic Maggie</span><span class="mdots"></span><span class="mprice">₹109</span></li>
+        <li><span class="mname">Korean Street Style Maggie</span><span class="mdots"></span><span class="mprice">₹179</span></li>
+        <li class="star"><span class="mname">Seoul Cheese Pull Maggie</span><span class="mdots"></span><span class="mprice">₹179</span></li>
+        <li><span class="mname">Makhani Cheese Maggie</span><span class="mdots"></span><span class="mprice">₹179</span></li>
+      </ul>
+      <p class="mnote mono">MAGGIE ADD-ONS — Chicken ₹49 · Prawns ₹99 · Crab ₹99</p>
+    </section>
+
+    <section class="mcat" id="m-bao">
+      <h3 class="mcat-head"><span>OPEN BAO</span></h3>
+      <ul class="mlist">
+        <li><span class="mname">Spicy Veg Bao</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+        <li class="star"><span class="mname">Cheesy Veg Bao</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+        <li><span class="mname">Cheesy Tofu Bao</span><span class="mdots"></span><span class="mprice">₹299</span></li>
+        <li><span class="mname">Spicy Chicken Bao</span><span class="mdots"></span><span class="mprice">₹359</span></li>
+        <li><span class="mname">Cheesy Chicken Bao</span><span class="mdots"></span><span class="mprice">₹339</span></li>
+        <li><span class="mname">Spicy Prawns Bao</span><span class="mdots"></span><span class="mprice">₹379</span></li>
+      </ul>
+    </section>
+
+    <section class="mcat" id="m-curries">
+      <h3 class="mcat-head"><span>THAI CURRIES &amp; JASMINE RICE</span></h3>
+      <ul class="mlist">
+        <li class="star plain"><span class="mname">Thai Red Curry Combo</span></li>
+        <li class="star plain"><span class="mname">Thai Green Curry Combo</span></li>
+        <li class="plain"><span class="mname">Thai Yellow Curry Combo</span></li>
+      </ul>
+      <p class="mnote mono">COMBO PRICES — Veg ₹379 · Chicken ₹399 · Prawns (6 pcs) ₹359 · Crab ₹399</p>
+    </section>
+
+    <section class="mcat" id="m-corndog">
+      <h3 class="mcat-head"><span>KOREAN CORNDOG</span></h3>
+      <ul class="mlist">
+        <li class="star"><span class="mname">Mozzarella Korean Corndog</span><span class="mdots"></span><span class="mprice">₹199</span></li>
+      </ul>
+    </section>
+
+    <section class="mcat" id="m-soup">
+      <h3 class="mcat-head"><span>SOUP</span></h3>
+      <ul class="mlist">
+        <li><span class="mname">Tibetan Thukpa Soup</span><span class="mdots"></span><span class="mprice">₹229 / ₹249</span></li>
+        <li><span class="mname">Dumplings Soup</span><span class="mdots"></span><span class="mprice">₹229 / ₹249</span></li>
+      </ul>
+      <p class="mnote mono">VEG / CHICKEN</p>
+    </section>
+
+    <section class="mcat" id="m-momo">
+      <h3 class="mcat-head"><span>MOMO MENU</span></h3>
+      <ul class="mlist">
+        <li><span class="mname">Steam Momo</span><span class="mdots"></span><span class="mprice">₹99 / ₹109</span></li>
+        <li><span class="mname">Fried Momo</span><span class="mdots"></span><span class="mprice">₹139 / ₹149</span></li>
+        <li><span class="mname">Chilli Garlic Momo</span><span class="mdots"></span><span class="mprice">₹159 / ₹169</span></li>
+        <li><span class="mname">Schezwan Momo</span><span class="mdots"></span><span class="mprice">₹159 / ₹169</span></li>
+        <li><span class="mname">Kurkure Momo</span><span class="mdots"></span><span class="mprice">₹169 / ₹179</span></li>
+      </ul>
+      <p class="mnote mono">VEG / CHICKEN — ALL PLATES CONTAIN 6 PIECES</p>
+    </section>
+
+    <section class="mcat" id="m-dumpling">
+      <h3 class="mcat-head"><span>DUMPLING ADD-ONS</span></h3>
+      <ul class="mlist">
+        <li><span class="mname">2 Dumplings</span><span class="mdots"></span><span class="mprice">₹40</span></li>
+        <li><span class="mname">4 Dumplings</span><span class="mdots"></span><span class="mprice">₹60</span></li>
+      </ul>
+    </section>
+
+    <section class="mcat" id="m-shakes">
+      <h3 class="mcat-head"><span>SHAKES</span></h3>
+      <ul class="mlist">
+        <li><span class="mname">Kit Kat Shake</span><span class="mdots"></span><span class="mprice">₹149</span></li>
+        <li><span class="mname">Oreo Shake</span><span class="mdots"></span><span class="mprice">₹149</span></li>
+        <li><span class="mname">Chocolate Shake</span><span class="mdots"></span><span class="mprice">₹145</span></li>
+        <li><span class="mname">Blueberry Shake</span><span class="mdots"></span><span class="mprice">₹149</span></li>
+        <li><span class="mname">Strawberry Shake</span><span class="mdots"></span><span class="mprice">₹145</span></li>
+        <li><span class="mname">Brownie Overloaded</span><span class="mdots"></span><span class="mprice">₹220</span></li>
+        <li><span class="mname">Nutella Shake</span><span class="mdots"></span><span class="mprice">₹260</span></li>
+      </ul>
+    </section>
+
+    <section class="mcat" id="m-coffee">
+      <h3 class="mcat-head"><span>COLD COFFEE</span></h3>
+      <ul class="mlist">
+        <li><span class="mname">Classic Cold Coffee</span><span class="mdots"></span><span class="mprice">₹119</span></li>
+        <li><span class="mname">Hazelnut Cold Coffee</span><span class="mdots"></span><span class="mprice">₹129</span></li>
+        <li><span class="mname">Caramel Cold Coffee</span><span class="mdots"></span><span class="mprice">₹129</span></li>
+      </ul>
+    </section>
+
+    <section class="mcat" id="m-matcha">
+      <h3 class="mcat-head"><span>MATCHA DRINKS</span></h3>
+      <ul class="mlist">
+        <li><span class="mname">Coconut Matcha</span><span class="mdots"></span><span class="mprice">₹199</span></li>
+        <li><span class="mname">Coconut Mango Matcha Cloud</span><span class="mdots"></span><span class="mprice">₹229</span></li>
+        <li><span class="mname">Coconut Strawberry Matcha Cloud</span><span class="mdots"></span><span class="mprice">₹229</span></li>
+        <li><span class="mname">Iced Matcha Latte</span><span class="mdots"></span><span class="mprice">₹219</span></li>
+        <li><span class="mname">Matcha Cranberry Tonic</span><span class="mdots"></span><span class="mprice">₹229</span></li>
+        <li><span class="mname">Ginger Matcha Fizz</span><span class="mdots"></span><span class="mprice">₹229</span></li>
+        <li><span class="mname">Mango Matcha Latte</span><span class="mdots"></span><span class="mprice">₹229</span></li>
+        <li><span class="mname">Strawberry Matcha Latte</span><span class="mdots"></span><span class="mprice">₹229</span></li>
+        <li><span class="mname">Blueberry Matcha Latte</span><span class="mdots"></span><span class="mprice">₹229</span></li>
+        <li><span class="mname">Raspberry Matcha Latte</span><span class="mdots"></span><span class="mprice">₹229</span></li>
+      </ul>
+    </section>
+
+    <section class="mcat" id="m-extras">
+      <h3 class="mcat-head"><span>EXTRAS</span></h3>
+      <ul class="mlist">
+        <li><span class="mname">Water Bottle (1L)</span><span class="mdots"></span><span class="mprice">₹30</span></li>
+        <li><span class="mname">Aerated Drink (Can)</span><span class="mdots"></span><span class="mprice">₹50</span></li>
+      </ul>
+    </section>
   </div>
 </section>
 
 <!-- ============ STATS BAND (scroll counters) ============ -->
 <section class="stats" id="stats">
   <div class="stats-row">
-    <div class="stat"><strong class="stat-num" data-to="18" data-suffix="H">0H</strong><span class="mono">HOURS SIMMERED</span></div>
-    <div class="stat"><strong class="stat-num" data-to="92" data-suffix="°">0°</strong><span class="mono">CELSIUS SERVED</span></div>
-    <div class="stat"><strong class="stat-num" data-to="45" data-suffix="S">0S</strong><span class="mono">SECONDS TO TABLE</span></div>
-    <div class="stat"><strong class="stat-num" data-to="9" data-suffix="">0</strong><span class="mono">INGREDIENTS</span></div>
+    <div class="stat"><strong class="stat-num" data-to="16" data-suffix="">0</strong><span class="mono">MENU SECTIONS</span></div>
+    <div class="stat"><strong class="stat-num" data-to="70" data-suffix="+">0</strong><span class="mono">ITEMS ON THE MENU</span></div>
+    <div class="stat"><strong class="stat-num" data-to="5" data-suffix="">0</strong><span class="mono">CUISINES, ONE BOWL</span></div>
+    <div class="stat"><strong class="stat-num" data-to="92" data-suffix="°">0°</strong><span class="mono">SERVED HOT</span></div>
   </div>
 </section>
 
@@ -246,12 +428,15 @@
   <p class="mono sec-num">// 07. THE STORY</p>
   <h2 class="story-jp scrub-title">物語</h2>
   <div class="flags story-flags" aria-hidden="true">
-    <span class="flag flag-cn" title="China"></span>
+    <span class="flag flag-kr" title="Korea"></span>
     <span class="flag flag-jp" title="Japan"></span>
+    <span class="flag flag-in" title="India"></span>
+    <span class="flag flag-cn" title="China"></span>
+    <span class="flag flag-th" title="Thailand"></span>
   </div>
   <div class="story-cols">
-    <p>Street carts spread ramen across Japan. Every city wrote its own broth — Sapporo miso, Hakata tonkotsu, Tokyo shoyu.</p>
-    <p>A century on, nothing here is watered down. Slow broth, fresh noodle, served the moment it is ready. That is the whole story.</p>
+    <p>Five noodle cultures, one table. Korean fire, Japanese craft, Indo comfort, Chinese wok and Thai soul.</p>
+    <p>From a Bhopal cloud kitchen to Dutt Island, Siripuram, Visakhapatnam. Slow broth, loud flavour, cheese pulls for the camera. No rules, no shortcuts.</p>
   </div>
   <div class="story-strip" id="storyStrip">
     <img src="assets/img/strip-1.jpg" alt="" loading="lazy">
@@ -271,9 +456,12 @@
     <div class="order-form">
       <p class="mono fld-label">01 — BOWL</p>
       <div class="bowl-opts mono" id="bowlOpts" role="radiogroup" aria-label="Bowl">
-        <button class="bowl-opt is-on" data-price="420" role="radio" aria-checked="true"><span>TONKOTSU</span><em>₹ 420</em></button>
-        <button class="bowl-opt" data-price="450" role="radio" aria-checked="false"><span>SPICY MISO</span><em>₹ 450</em></button>
-        <button class="bowl-opt" data-price="380" role="radio" aria-checked="false"><span>SHOYU</span><em>₹ 380</em></button>
+        <button class="bowl-opt is-on" data-price="249" role="radio" aria-checked="true"><span>KOREAN SPICY</span><em>₹ 249</em></button>
+        <button class="bowl-opt" data-price="339" role="radio" aria-checked="false"><span>CHEESE MISO</span><em>₹ 339</em></button>
+        <button class="bowl-opt" data-price="349" role="radio" aria-checked="false"><span>KIMCHI RAMEN</span><em>₹ 349</em></button>
+        <button class="bowl-opt" data-price="179" role="radio" aria-checked="false"><span>SEOUL CHEESE MAGGIE</span><em>₹ 179</em></button>
+        <button class="bowl-opt" data-price="359" role="radio" aria-checked="false"><span>SPICY CHICKEN BAO</span><em>₹ 359</em></button>
+        <button class="bowl-opt" data-price="99" role="radio" aria-checked="false"><span>STEAM MOMO</span><em>₹ 99</em></button>
       </div>
 
       <p class="mono fld-label">02 — DATE</p>
@@ -289,19 +477,20 @@
       <p class="mono fld-label">04 — CONTACT <span class="dim">(DEMO ONLY)</span></p>
       <input class="fld mono" id="orderContact" type="text" inputmode="email" placeholder="EMAIL OR PHONE" autocomplete="off">
 
-      <button class="btn-solid mono" id="placeOrder">PLACE YOUR ORDER — <span id="orderTotal">₹ 840</span></button>
+      <button class="btn-solid mono" id="placeOrder">PLACE YOUR ORDER — <span id="orderTotal">₹ 498</span></button>
       <p class="mono order-fine">DEMO SITE — NOTHING IS SENT OR CHARGED. NO ACCOUNT REQUIRED.</p>
       <p class="order-done mono" id="orderDone" hidden>✓ ORDER NOTED — THIS IS A DESIGN DEMO, NO REAL ORDER WAS PLACED.</p>
     </div>
 
     <div class="order-side">
       <table class="mono spec-table light">
-        <tr><td>BROTH</td><td>TONKOTSU · 18H</td></tr>
+        <tr><td>BROTH</td><td>KOREAN SPICY · 18H</td></tr>
         <tr><td>SERVED</td><td>92 °C</td></tr>
         <tr><td>ENERGY</td><td>610 KCAL</td></tr>
         <tr><td>PROTEIN</td><td>28 G</td></tr>
         <tr><td>NOODLE</td><td>1.8 MM · 140 G</td></tr>
         <tr><td>PREP</td><td>7 MIN</td></tr>
+        <tr><td>FIND US</td><td>DUTT ISLAND, SIRIPURAM</td></tr>
       </table>
       <div class="order-img"><img src="assets/img/order-side.jpg" alt="" loading="lazy"></div>
     </div>
@@ -309,13 +498,17 @@
 </section>
 
 <footer class="site-foot mono">
-  <div class="foot-brand"><span class="brand-jp">旨味</span> UMAMI <span class="dim">SLOW-SIMMERED</span></div>
+  <div class="foot-brand"><img class="brand-logo" src="assets/img/ramyun-logo.png" alt=""> RAMYUN <span class="dim">BY JUST THAI · SIRIPURAM, VIZAG</span></div>
   <nav class="foot-links">
-    <a href="#menu">MENU</a><a href="#story">STORY</a><a href="#order">ORDER</a><a href="#top">TOP</a>
+    <a href="#menu">MENU</a><a href="#story">STORY</a><a href="#order">ORDER</a><a href="https://www.instagram.com/ramyunandhrapradesh/" target="_blank" rel="noopener">INSTAGRAM</a><a href="#top">TOP</a>
   </nav>
-  <p class="foot-note">● OPEN DAILY 11:30–23:00 — CONCEPT DEMO · FICTIONAL BRAND · NO REAL RESTAURANT</p>
+  <p class="foot-note">● DUTT ISLAND, SIRIPURAM, VISAKHAPATNAM · BUY 1 GET 1 FREE WEDNESDAY · HAPPY HOURS 4–6 PM — DEMO SITE · REAL MENU, ORDERS NOT PLACED</p>
 </footer>
 
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91A9.85 9.85 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.13-1.47-.72-1.7-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.3z"/></svg>
+  <span class="wa-tip mono">ORDER ON WHATSAPP</span>
+</a>
 </main>
 
 <script src="main.js" defer></script>

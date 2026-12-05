@@ -1,4 +1,4 @@
-/* UMAMI らーめん — scroll choreography (original code)
+/* RAMYUN by Just Thai — scroll choreography (original code)
    Everything cinematic is scrubbed by scroll and reversible. */
 (() => {
   'use strict';
@@ -111,6 +111,13 @@
       frame() { return clamp(Math.round(current), 1, count); },
       loadAll() { for (let i = 1; i <= count; i++) load(i); }
     };
+  }
+
+  /* ---------- WhatsApp float: placeholder number, swap in one line when the client sends it ---------- */
+  const WHATSAPP_NUMBER = '910000000000'; // PLACEHOLDER — replace with the business WhatsApp number (country code + digits only)
+  const waFloat = document.getElementById('waFloat');
+  if (waFloat) {
+    waFloat.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi Ramyun! I would like to place an order.');
   }
 
   /* ---------- stale anchors (#explode / #steam from older builds): strip, never bypass the loader ---------- */
