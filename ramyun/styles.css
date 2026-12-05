@@ -183,33 +183,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .explode-hud .jp { color: var(--amber); }
 
 .ex-field { position: absolute; inset: 0; will-change: filter, opacity, transform; }
-.ex-flash {
-  position: absolute; left: 50%; top: 60%; width: 130vmax; height: 130vmax;
-  transform: translate(-50%,-50%); pointer-events: none; opacity: 0;
-  background: radial-gradient(circle, rgba(255,172,64,.5) 0%, rgba(255,122,26,.16) 30%, transparent 62%);
+.ex-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; background: #000;
 }
-.ex-bowl {
-  position: absolute; left: 50%; top: 62%; width: min(46vw, 640px);
-  transform: translate(-50%,-50%); will-change: transform, filter;
-}
-.ex-item {
-  position: absolute; left: 50%; top: 60%; opacity: 0;
-  transform: translate(-50%,-50%); will-change: transform, filter, opacity;
-  filter: blur(0);
-}
-.ex-i1 { width: 19vw; }  /* noodles */
-.ex-i2 { width: 10vw; }  /* egg */
-.ex-i3 { width: 11vw; }  /* nori */
-.ex-i4 { width: 12vw; }  /* chashu */
-.ex-i5 { width: 8.5vw; } /* scallion */
-.ex-i6 { width: 8vw; }   /* yolk */
-.ex-i7 { width: 9.5vw; } /* chili */
-.ex-i8 { width: 7.5vw; } /* egg halves far */
-@media (max-width: 640px) {
-  .ex-bowl { width: 88vw; top: 64%; }
-  .ex-i1 { width: 42vw; } .ex-i2 { width: 23vw; } .ex-i3 { width: 25vw; } .ex-i4 { width: 27vw; }
-  .ex-i5 { width: 19vw; } .ex-i6 { width: 18vw; } .ex-i7 { width: 21vw; } .ex-i8 { width: 17vw; }
-}
+.explode-stage .stage-pin { background: #000; }
 
 /* ============================================================
    BUILD YOUR RAMEN

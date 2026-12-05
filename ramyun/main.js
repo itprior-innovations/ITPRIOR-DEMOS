@@ -85,18 +85,13 @@
 
   const chef = makeScrub('chefCanvas', 'assets/frames/chef/', 'assets/frames/chef-mobile/', 95, false);
   const steam = makeScrub('steamCanvas', 'assets/frames/steam/', 'assets/frames/steam-mobile/', 95, false);
-  /* ---------- THE SPLASH: layered explode + suspension ---------- */
-  const exField = $('#exField'), exBowl = $('#exBowl'), exFlash = $('#exFlash');
-  const exItems = [
-    { sel: '.ex-i1', x: 0,   y: -34, s: 1.25, r: -5,  b: 4,   start: 0.06, dur: 0.24 },
-    { sel: '.ex-i2', x: -23, y: -24, s: 1.0,  r: -18, b: 1.5, start: 0.09, dur: 0.22 },
-    { sel: '.ex-i3', x: 21,  y: -31, s: 1.1,  r: 14,  b: 3,   start: 0.11, dur: 0.22 },
-    { sel: '.ex-i4', x: -27, y: -9,  s: 0.9,  r: -24, b: 1,   start: 0.13, dur: 0.22 },
-    { sel: '.ex-i5', x: 9,   y: -17, s: 0.7,  r: 30,  b: 0.5, start: 0.15, dur: 0.22 },
-    { sel: '.ex-i6', x: 15,  y: -7,  s: 0.85, r: 8,   b: 1,   start: 0.17, dur: 0.22 },
-    { sel: '.ex-i7', x: 27,  y: -15, s: 0.8,  r: 20,  b: 2.5, start: 0.19, dur: 0.22 },
-    { sel: '.ex-i8', x: -9,  y: -39, s: 0.6,  r: 40,  b: 0,   start: 0.21, dur: 0.22 },
-  ].map((c, i) => ({ ...c, el: $(c.sel), phase: i * 1.7 }));
+  /* ---------- THE SPLASH: Veo explode clip, scrubbed by scroll ---------- */
+  const exField = $('#exField');
+  const exVideo = $('#exVideo');
+  let exDur = 0;
+  exVideo.addEventListener('loadedmetadata', () => { exDur = exVideo.duration; });
+  if (exVideo.readyState >= 1) exDur = exVideo.duration;
+  const EX_HOLD_T = 5.6; // suspension peak inside the clip; hold here, then dissolve out
 
   /* ---------- element handles ---------- */
   const heroStage = $('#hero'), steamStage = $('#steam'), explodeStage = $('#explode');
@@ -105,7 +100,7 @@
         lSpec = $('#lSpec'), lWorlds = $('#lWorlds'), lFlags = $('#lFlags'),
         worldsWords = $$('.worlds-head .w'), worldsSub = $('.worlds-sub'),
         tempEl = $('#tempCount'), specRows = $$('#specTable tr'),
-        lSteam = $('#lSteam'), explodeFrame = $('#explodeFrame');
+        lSteam = $('#lSteam');
   const exHud = $('#lExplode');
 
   const easeOut = t => 1 - Math.pow(1 - t, 3);
@@ -172,35 +167,13 @@
     r = explodeStage.getBoundingClientRect();
     if (r.bottom > 0 && r.top < innerHeight) {
       const p = prog(explodeStage);
-      const tNow = performance.now() / 1000;
-      // anticipation: bowl settles, glow builds
-      const tb = easeOut(seg(p, 0.0, 0.06));
-      const fly = easeOut(seg(p, 0.06, 0.45));
-      exBowl.style.transform =
-        `translate(-50%,-50%) translateY(${9 * fly}vh) scale(${(0.92 + 0.08 * tb) - 0.28 * fly})`;
-      exBowl.style.filter = `brightness(${1 - 0.45 * fly})`;
-      // burst flash
-      const fIn = easeOut(seg(p, 0.06, 0.12));
-      exFlash.style.opacity = fIn * (1 - seg(p, 0.12, 0.3));
-      // items
-      let airborne = 0;
-      for (const it of exItems) {
-        const t = seg(p, it.start, it.start + it.dur);
-        const e = easeOut(t);
-        const settled = seg(p, it.start + it.dur, Math.min(it.start + it.dur + 0.12, 1));
-        const drift = 1 + 0.08 * seg(p, it.start + it.dur, 0.78);
-        const floatY = Math.sin(tNow * 1.4 + it.phase) * 5 * settled;
-        const floatX = Math.cos(tNow * 1.1 + it.phase) * 2.5 * settled;
-        if (t >= 1) airborne++;
-        const X = it.x * innerWidth / 100 * e * drift + floatX;
-        const Y = it.y * innerHeight / 100 * e * drift + floatY;
-        const S = (0.15 + (it.s - 0.15) * e) * drift;
-        it.el.style.opacity = Math.min(1, t * 3);
-        it.el.style.transform =
-          `translate(-50%,-50%) translate(${X}px, ${Y}px) rotate(${it.r * e}deg) scale(${S})`;
-        it.el.style.filter = `blur(${it.b * e}px)`;
+      // scroll scrubs the clip from 0 to the suspension peak, then holds
+      if (exDur > 0) {
+        const target = Math.min(p / 0.78, 1) * EX_HOLD_T;
+        if (Math.abs(exVideo.currentTime - target) > 0.05) {
+          try { exVideo.currentTime = target; } catch (e) {}
+        }
       }
-      explodeFrame.textContent = `${airborne}/8 AIRBORNE`;
       // exit: blur-dissolve into the next section
       const tx = seg(p, 0.8, 0.97);
       exField.style.filter = tx > 0 ? `blur(${26 * tx}px)` : '';
