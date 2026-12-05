@@ -91,7 +91,7 @@
   let exDur = 0;
   exVideo.addEventListener('loadedmetadata', () => { exDur = exVideo.duration; });
   if (exVideo.readyState >= 1) exDur = exVideo.duration;
-  const EX_HOLD_T = 5.6; // suspension peak inside the clip; hold here, then dissolve out
+  const EX_HOLD_T = 4.2; // suspension peak inside the clip; hold here, then dissolve out
 
   /* ---------- element handles ---------- */
   const heroStage = $('#hero'), steamStage = $('#steam'), explodeStage = $('#explode');
