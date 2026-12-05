@@ -1,225 +1,212 @@
-/* RAMYUN - scroll-scrubbed cinematic site engine (demo) */
+/* UMAMI らーめん — scroll choreography (original code) */
 (() => {
-  const $ = s => document.querySelector(s);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isMobile = () => innerWidth < 768;
-  const frameUrl = (seq, i) => {
-    const f = CONFIG.frames[seq];
-    return (isMobile() ? f.mobilePath : f.path).replace('%04d', String(i + 1).padStart(4, '0'));
-  };
+  'use strict';
 
-  // ---------- frame store ----------
-  const store = {
-    hero: { images: [], loaded: [], count: CONFIG.frames.hero.count, current: 0, target: 0, lastDrawn: -1 },
-    assemble: { images: [], loaded: [], count: CONFIG.frames.assemble.count, current: 0, target: 0, lastDrawn: -1 }
-  };
+  const $ = (s, c) => (c || document).querySelector(s);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const isMobile = matchMedia('(max-width: 900px)').matches;
 
-  function loadRange(seq, from, to, onOne) {
-    const st = store[seq];
-    const jobs = [];
-    for (let i = from; i < to && i < st.count; i++) {
-      jobs.push(new Promise(res => {
-        const img = new Image();
-        img.src = frameUrl(seq, i);
-        img.onload = () => img.decode().then(() => { st.images[i] = img; st.loaded[i] = true; onOne && onOne(); res(); }).catch(() => { st.images[i] = img; st.loaded[i] = true; onOne && onOne(); res(); });
-        img.onerror = () => { st.loaded[i] = false; onOne && onOne(); res(); };
-      }));
-    }
-    return Promise.all(jobs);
-  }
-
-  // ---------- canvases ----------
-  const heroCanvas = $('#hero-canvas'), disCanvas = $('#assemble-canvas');
-
-  function drawSeq(seq, canvas) {
-    const st = store[seq];
-    const idx = Math.round(st.current);
-    if (idx === st.lastDrawn) return;
-    st.lastDrawn = idx;
-    // nearest loaded frame
-    let img = st.images[idx];
-    if (!img) {
-      for (let d = 1; d < 12 && !img; d++) img = st.images[idx - d] || st.images[idx + d];
-    }
-    if (!img) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#0B0706';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    const iw = img.naturalWidth, ih = img.naturalHeight;
-    let scale;
-    if (canvas.width >= canvas.height) scale = Math.max(canvas.width / iw, canvas.height / ih); // cover on landscape
-    else scale = canvas.width / iw; // contain (width-fit) on portrait, vertically centred
-    const dw = iw * scale, dh = ih * scale;
-    ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-  }
-
-  // ---------- section heights ----------
-  $('#hero').style.height = CONFIG.sections.hero.height;
-  $('#anatomy').style.height = CONFIG.sections.assemble.height;
-
-  // ---------- scroll progress ----------
-  const progress = el => {
-    const r = el.getBoundingClientRect();
-    const total = el.offsetHeight - innerHeight;
-    return total <= 0 ? 0 : Math.max(0, Math.min(1, -r.top / total));
-  };
-
-  const heroEl = $('#hero'), disEl = $('#anatomy');
-  const chapters = [...document.querySelectorAll('.hero-chapter')];
-  const hudChapter = $('#hud-chapter'), hudHours = $('#hud-hours'), hudTemp = $('#hud-temp');
-  const heroProg = $('#hero-progress'), disProg = $('#assemble-progress');
-  const calloutEls = [];
-
-  // build callouts
-  const calloutWrap = $('#callouts');
-  CONFIG.callouts.forEach(c => {
-    const d = document.createElement('div');
-    d.className = 'callout mono';
-    d.style.left = c.x + '%'; d.style.top = c.y + '%';
-    d.innerHTML = `<div class="dot"></div><div class="line"></div><div class="k">${c.key}</div><div class="t">${c.text}</div>`;
-    calloutWrap.appendChild(d);
-    calloutEls.push({ el: d, at: c.at });
-  });
-
-  // statement words
-  const stmt = $('#statement-line');
-  stmt.innerHTML = stmt.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
-  const stmtWords = [...stmt.querySelectorAll('.w')];
-
-  // ---------- nav hide/show ----------
+  /* ---------- progress bar + header hide ---------- */
+  const bar = $('#progressBar');
+  const head = $('#siteHead');
   let lastY = 0;
-  const nav = $('#nav');
   addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (scrollY / max * 100) + '%';
     const y = scrollY;
-    nav.classList.toggle('hidden', y > lastY && y > 120);
+    head.classList.toggle('is-hidden', y > 140 && y > lastY && !head.classList.contains('nav-open'));
     lastY = y;
   }, { passive: true });
 
-  // ---------- statement + rises (IntersectionObserver) ----------
-  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: 0.2 });
-  document.querySelectorAll('.rise').forEach(el => io.observe(el));
+  /* ---------- mobile nav ---------- */
+  const toggle = $('#navToggle');
+  toggle.addEventListener('click', () => {
+    const open = head.classList.toggle('nav-open');
+    toggle.textContent = open ? 'CLOSE' : 'MENU';
+    toggle.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('.site-nav a').forEach(a =>
+    a.addEventListener('click', () => head.classList.remove('nav-open')));
 
-  // ---------- grain ----------
-  const grain = $('#grain');
-  const gtx = grain.getContext('2d');
-  const tile = document.createElement('canvas');
-  tile.width = tile.height = 128;
-  const ttx = tile.getContext('2d');
-  const idata = ttx.createImageData(128, 128);
-  for (let i = 0; i < idata.data.length; i += 4) { const v = Math.random() * 255; idata.data[i] = idata.data[i + 1] = idata.data[i + 2] = v; idata.data[i + 3] = 40; }
-  ttx.putImageData(idata, 0, 0);
-  function sizeGrain() { grain.width = innerWidth; grain.height = innerHeight; }
-  sizeGrain();
-  let lastShift = 0;
-  function drawGrain(ts) {
-    if (ts - lastShift > 125) {
-      lastShift = ts;
-      gtx.clearRect(0, 0, grain.width, grain.height);
-      const ox = Math.floor(Math.random() * 128), oy = Math.floor(Math.random() * 128);
-      for (let x = -ox; x < grain.width; x += 128) for (let y = -oy; y < grain.height; y += 128) gtx.drawImage(tile, x, y);
+  /* ---------- helper: section scroll progress (0..1) ---------- */
+  function progress(el) {
+    const r = el.getBoundingClientRect();
+    const total = r.height - innerHeight;
+    return total <= 0 ? 0 : clamp(-r.top / total, 0, 1);
+  }
+
+  /* ---------- videos: play only in view ---------- */
+  ['heroVideo', 'steamVideo', 'simmerVideo'].forEach(id => {
+    const v = document.getElementById(id);
+    if (!v) return;
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+    }), { threshold: 0.15 }).observe(v);
+  });
+
+  /* ---------- steam copy reveal ---------- */
+  const steam = $('#steam');
+  new IntersectionObserver(es => es.forEach(e =>
+    steam.classList.toggle('in', e.isIntersecting)
+  ), { threshold: 0.45 }).observe(steam);
+
+  /* ---------- 02 DIVE: frame-sequence scrub ---------- */
+  const FRAMES = 150;
+  const framePath = i =>
+    (isMobile ? 'assets/frames/assemble-mobile/' : 'assets/frames/assemble/') +
+    'frame_' + String(i).padStart(4, '0') + '.webp';
+
+  const canvas = $('#diveCanvas');
+  const ctx = canvas.getContext('2d');
+  const images = new Array(FRAMES + 1);
+  let loaded = 0, current = 0, target = 0, raf = null;
+
+  function loadFrame(i) {
+    if (i < 1 || i > FRAMES || images[i]) return;
+    const im = new Image();
+    im.src = framePath(i);
+    im.onload = () => { loaded++; if (Math.round(target) === i) draw(i); };
+    images[i] = im;
+  }
+  function draw(i) {
+    const im = images[i];
+    if (!im || !im.complete || !im.naturalWidth) return;
+    const cw = canvas.width, ch = canvas.height;
+    const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+    $('#diveHudR').textContent = 'FRAME ' + String(i).padStart(3, '0') + '/' + FRAMES;
+  }
+  function sizeCanvas() {
+    const r = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = r.width * dpr;
+    canvas.height = r.height * dpr;
+    draw(Math.round(current) || 1);
+  }
+  function tickDive() {
+    // ease toward target (the NOCTIS-style 0.15 ease)
+    current += (target - current) * 0.15;
+    if (Math.abs(target - current) < 0.05) current = target;
+    draw(Math.round(current) || 1);
+    if (current !== target) raf = requestAnimationFrame(tickDive);
+    else raf = null;
+  }
+
+  const dive = $('#dive');
+  const preloadRadius = 14;
+  addEventListener('scroll', () => {
+    const r = dive.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    target = 1 + progress(dive) * (FRAMES - 1);
+    const c = Math.round(target);
+    for (let i = c - preloadRadius; i <= c + preloadRadius; i++) loadFrame(i);
+    if (!raf) raf = requestAnimationFrame(tickDive);
+  }, { passive: true });
+  addEventListener('resize', sizeCanvas);
+  sizeCanvas();
+  for (let i = 1; i <= 24; i++) loadFrame(i);
+
+  /* ---------- 04 SIMMER: ghost stat swap by scroll ---------- */
+  const simmer = $('#simmer');
+  const big = $('#simmerBig');
+  const cap = $('#simmerCap');
+  const stats = [
+    ['9H', 'BONES UNDER ROLLING HEAT'],
+    ['46°', 'HELM POSITION — CONSTANT WATCH'],
+    ['45S', 'FROM LADLE TO TABLE']
+  ];
+  let statIdx = 0;
+  addEventListener('scroll', () => {
+    const r = simmer.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const i = Math.min(2, Math.floor(progress(simmer) * 3));
+    if (i !== statIdx) {
+      statIdx = i;
+      big.classList.add('swap');
+      setTimeout(() => {
+        big.textContent = stats[i][0];
+        cap.textContent = stats[i][1];
+        big.classList.remove('swap');
+      }, 300);
     }
-  }
+  }, { passive: true });
 
-  // ---------- custom cursor ----------
-  const cursor = $('#cursor'), cLabel = $('#cursor-label');
-  let mx = -100, my = -100, cx = -100, cy = -100;
-  if (matchMedia('(pointer: fine)').matches && !reduced) {
-    document.body.classList.add('hide-cursor');
-    cursor.classList.add('on');
-    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-    addEventListener('mousedown', () => { cursor.classList.add('down'); setTimeout(() => cursor.classList.remove('down'), 120); });
-    document.querySelectorAll('a, button').forEach(el => {
-      el.addEventListener('mouseenter', () => { cursor.classList.add('bar'); cLabel.textContent = el.dataset.cursor || 'VIEW'; });
-      el.addEventListener('mouseleave', () => { cursor.classList.remove('bar'); cLabel.textContent = ''; });
-    });
+  /* ---------- 06 CRAFT: vertical scroll -> horizontal track ---------- */
+  const craft = $('#craft');
+  const track = $('#craftTrack');
+  function craftShift() {
+    if (isMobile) return; // native swipe on mobile
+    const r = craft.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = progress(craft);
+    const max = track.scrollWidth - innerWidth;
+    track.style.transform = 'translateX(' + (-p * Math.max(0, max)) + 'px)';
   }
+  addEventListener('scroll', craftShift, { passive: true });
+  addEventListener('resize', craftShift);
 
-  // ---------- main loop ----------
-  function tick(ts) {
-    if (!reduced) {
-      // hero
-      const hp = progress(heroEl);
-      const hs = store.hero;
-      hs.target = hp * (hs.count - 1);
-      hs.current += (hs.target - hs.current) * 0.15;
-      drawSeq('hero', heroCanvas);
-      heroProg.style.width = (hp * 100) + '%';
-      // chapters
-      chapters.forEach((ch, i) => {
-        const c = CONFIG.heroChapters[i];
-        const on = hp >= c.from && hp <= c.to;
-        const fadeIn = i === 0 ? 1 : Math.min(1, Math.max(0, (hp - c.from) / 0.03));
-        const fadeOut = c.to >= 1 ? 1 : Math.min(1, Math.max(0, (c.to - hp) / 0.03));
-        ch.style.opacity = on ? Math.min(fadeIn, fadeOut) : 0;
-        ch.classList.toggle('on', on);
+  /* ---------- menu add buttons ---------- */
+  document.querySelectorAll('.btn-ghost[data-bowl]').forEach(b => {
+    b.addEventListener('click', () => {
+      const bowl = b.dataset.bowl.toUpperCase();
+      document.querySelectorAll('.bowl-opt').forEach(o => {
+        const on = o.querySelector('span').textContent === bowl;
+        o.classList.toggle('is-on', on);
+        o.setAttribute('aria-checked', on);
       });
-      // HUD
-      const active = CONFIG.heroChapters.findIndex(c => hp >= c.from - 0.06 && hp <= c.to);
-      hudChapter.innerHTML = `0${active < 0 ? 1 : active + 1}<span class="tick"></span>/04`;
-      hudHours.textContent = String(Math.round(hp * CONFIG.hud.hoursMax)).padStart(2, '0') + ' HR SIMMER';
-      hudTemp.textContent = String(Math.round(CONFIG.hud.tempMin + hp * (CONFIG.hud.tempMax - CONFIG.hud.tempMin))).padStart(3, '0') + '\u00b0C';
-      // fade canvas to black over last 5%
-      heroCanvas.style.opacity = hp > 0.95 ? String(1 - (hp - 0.95) / 0.05) : '1';
+      updateTotal();
+      b.classList.add('added');
+      b.textContent = 'ADDED ✓';
+      setTimeout(() => { b.classList.remove('added'); b.textContent = 'ADD TO ORDER'; }, 1600);
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
 
-      // assemble
-      const dp = progress(disEl);
-      const ds = store.assemble;
-      ds.target = dp * (ds.count - 1);
-      ds.current += (ds.target - ds.current) * 0.15;
-      drawSeq('assemble', disCanvas);
-      disProg.style.width = (dp * 100) + '%';
-      calloutEls.forEach(c => c.el.classList.toggle('on', dp >= c.at));
-
-      // statement word reveal
-      const sr = $('#statement').getBoundingClientRect();
-      const sp = Math.max(0, Math.min(1, (innerHeight * 0.75 - sr.top) / (innerHeight * 0.7)));
-      stmtWords.forEach((w, i) => { w.style.opacity = i / stmtWords.length < sp ? 1 : 0.15; });
-
-      drawGrain(ts || 0);
-      // cursor
-      cx += (mx - cx) * 0.18; cy += (my - cy) * 0.18;
-      cursor.style.transform = `translate(${cx}px, ${cy}px)`;
-    }
-    requestAnimationFrame(tick);
+  /* ---------- order configurator ---------- */
+  const dates = $('#dateOpts');
+  const dayNames = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const now = new Date();
+  for (let d = 1; d <= 7; d++) {
+    const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d);
+    const btn = document.createElement('button');
+    btn.className = 'date-opt' + (d === 1 ? ' is-on' : '');
+    btn.innerHTML = '<small>' + dayNames[t.getDay()] + '</small>' + t.getDate();
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.date-opt').forEach(o => o.classList.remove('is-on'));
+      btn.classList.add('is-on');
+    });
+    dates.appendChild(btn);
   }
 
-  // ---------- preloader ----------
-  const pre = $('#preloader'), preFill = $('#pre-fill'), preCount = $('#pre-count');
-  let loadedCount = 0;
-  const bump = () => {
-    loadedCount++;
-    const pct = Math.min(100, Math.round(loadedCount / 40 * 100));
-    preFill.style.width = pct + '%';
-    preCount.textContent = String(pct).padStart(3, '0');
-  };
-
-  function start() {
-    pre.classList.add('done');
-    drawSeq('hero', heroCanvas);
-    drawSeq('assemble', disCanvas);
-    requestAnimationFrame(tick);
-    // background: rest of hero, then assemble
-    loadRange('hero', 40, store.hero.count).then(() => loadRange('assemble', 1, store.assemble.count));
+  let guests = 2;
+  const gCount = $('#guestCount');
+  $('#guestMinus').addEventListener('click', () => { guests = Math.max(1, guests - 1); renderGuests(); });
+  $('#guestPlus').addEventListener('click', () => { guests = Math.min(8, guests + 1); renderGuests(); });
+  function renderGuests() {
+    gCount.textContent = guests + (guests === 1 ? ' GUEST' : ' GUESTS');
+    updateTotal();
   }
 
-  if (reduced) {
-    pre.classList.add('done');
-    // static frames per chapter
-    store.hero.images[0] = new Image(); store.hero.images[0].src = frameUrl('hero', 0);
-    store.hero.images[0].onload = () => { store.hero.loaded[0] = true; drawSeq('hero', heroCanvas); };
-    store.assemble.images[0] = new Image(); store.assemble.images[0].src = frameUrl('assemble', 0);
-    store.assemble.images[0].onload = () => { store.assemble.loaded[0] = true; drawSeq('assemble', disCanvas); };
-  } else {
-    loadRange('hero', 0, 40, bump).then(start);
-    loadRange('assemble', 0, 1);
-  }
+  document.querySelectorAll('.bowl-opt').forEach(o => {
+    o.addEventListener('click', () => {
+      document.querySelectorAll('.bowl-opt').forEach(x => {
+        x.classList.toggle('is-on', x === o);
+        x.setAttribute('aria-checked', x === o);
+      });
+      updateTotal();
+    });
+  });
 
-  addEventListener('resize', () => {
-    sizeGrain();
-    store.hero.lastDrawn = -1; store.assemble.lastDrawn = -1;
-    drawSeq('hero', heroCanvas); drawSeq('assemble', disCanvas);
+  function updateTotal() {
+    const price = +($('.bowl-opt.is-on').dataset.price || 0);
+    $('#orderTotal').textContent = '₹ ' + (price * guests).toLocaleString('en-IN');
+  }
+  updateTotal();
+
+  $('#placeOrder').addEventListener('click', () => {
+    const done = $('#orderDone');
+    done.hidden = false;
+    done.textContent = '✓ ORDER NOTED — THIS IS A DESIGN DEMO, NO REAL ORDER WAS PLACED.';
   });
 })();
