@@ -68,10 +68,17 @@
       if (!im) return;
       const cw = canvas.width, ch = canvas.height;
       const imgA = im.naturalWidth / im.naturalHeight, cA = cw / ch;
-      // full-bleed cover on every viewport; bias the crop so the top of the frame (bowl, hands) stays visible
-      const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
-      const w = im.naturalWidth * s, h = im.naturalHeight * s;
-      ctx.drawImage(im, (cw - w) / 2, (ch - h) * 0.22, w, h);
+      if (i >= 270) {
+        // splash sequence frames are baked on pure black: fit them so the full bowl and blast stay visible with breathing room (black melts into the page)
+        const s = Math.min(cw / im.naturalWidth, ch / im.naturalHeight);
+        const w = im.naturalWidth * s, h = im.naturalHeight * s;
+        ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+      } else {
+        // video-native phases: full-bleed cover; bias the crop so the top of the frame (bowl, hands) stays visible
+        const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+        const w = im.naturalWidth * s, h = im.naturalHeight * s;
+        ctx.drawImage(im, (cw - w) / 2, (ch - h) * 0.22, w, h);
+      }
     }
     function size() {
       const dpr = Math.min(devicePixelRatio || 1, 2);
