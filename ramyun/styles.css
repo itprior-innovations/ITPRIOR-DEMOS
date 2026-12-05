@@ -415,3 +415,11 @@ body.is-loading { overflow: hidden; }
 .loader-rail { width: min(420px, 70vw); height: 1px; background: rgba(239,232,220,.15); margin: 4vh auto 2vh; }
 .loader-rail span { display: block; height: 100%; width: 0; background: var(--amber); transition: width .25s; }
 .loader-pct { color: rgba(239,232,220,.6); letter-spacing: .2em; font-size: 12px; }
+
+/* ---------- frame loading state (never a blank hero) ---------- */
+.frame-loading {
+  position: absolute; left: 50%; bottom: 8vh; transform: translateX(-50%);
+  color: rgba(239,232,220,.55); font-size: 11px; letter-spacing: .22em;
+  opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 4;
+}
+.frame-loading.show { opacity: 1; }

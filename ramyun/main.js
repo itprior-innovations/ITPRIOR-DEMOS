@@ -38,6 +38,7 @@
   function makeScrub(canvasId, base, mobBase, count, reverse, onProgress) {
     const canvas = document.getElementById(canvasId);
     const ctx = canvas.getContext('2d');
+    const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
     const path = i => (isMobile ? mobBase : base) + 'frame_' + String(i).padStart(4, '0') + '.webp';
@@ -52,8 +53,19 @@
     }
     function draw() {
       const i = clamp(Math.round(current), 1, count);
-      const im = images[i];
-      if (!im || !im.complete || !im.naturalWidth) return;
+      let im = images[i];
+      let exact = im && im.complete && im.naturalWidth;
+      if (!exact) {
+        // keep the nearest loaded frame on screen - never a blank canvas
+        im = null;
+        for (let d = 1; d < count && !im; d++) {
+          const a = images[i - d], b = images[i + d];
+          if (a && a.complete && a.naturalWidth) im = a;
+          else if (b && b.complete && b.naturalWidth) im = b;
+        }
+      }
+      if (loadingEl) loadingEl.classList.toggle('show', !exact);
+      if (!im) return;
       const cw = canvas.width, ch = canvas.height;
       const imgA = im.naturalWidth / im.naturalHeight, cA = cw / ch;
       if (cA > imgA * 1.02) {
@@ -101,6 +113,12 @@
     };
   }
 
+  /* ---------- stale anchors (#explode / #steam from older builds): strip, never bypass the loader ---------- */
+  if (location.hash && !document.querySelector(location.hash)) {
+    history.replaceState(null, '', location.pathname + location.search);
+    scrollTo(0, 0);
+  }
+
   /* ---------- preloader: load the whole hero sequence behind the loader ---------- */
   const preloader = $('#preloader'), loaderBar = $('#loaderBar'), loaderPct = $('#loaderPct');
   document.body.classList.add('is-loading');
@@ -111,11 +129,17 @@
     preloader.classList.add('done');
     document.body.classList.remove('is-loading');
   }
+  const heroFramePct = $('#heroFramePct');
   function onHeroProgress(r) {
     loaderBar.style.width = (r * 100).toFixed(0) + '%';
     loaderPct.textContent = Math.round(r * 100) + '%';
+    if (heroFramePct) heroFramePct.textContent = Math.round(r * 100) + '%';
     if (r >= 0.99) setTimeout(reveal, 350);
+    // slow connections: enter once half the sequence is in; the rest streams behind the fallback frames
+    if (r >= 0.5) setTimeout(() => { if (lastRatio >= 0.5) reveal(); }, 20000);
+    lastRatio = r;
   }
+  let lastRatio = 0;
   setTimeout(reveal, 45000); // safety: never trap the visitor
 
   const HERO_FRAMES = 347; // chef 95 + steam 95 + chopsticks lift 79 + explode 78
