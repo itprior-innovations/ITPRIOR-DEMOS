@@ -41,7 +41,7 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=22';
+    const FV = '?v=23';
     const path = i => (isMobile ? mobBase : base) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
@@ -72,11 +72,30 @@
       ctx.fillRect(0, 0, cw, ch);
       const imgA = im.naturalWidth / im.naturalHeight, cA = cw / ch;
       const steamBlack = i >= 96 && i <= 190;
-      if (i >= 270 || (steamBlack && cA < 1.4)) {
+      if (i >= 270 && cA < 1) {
+        // portrait splash: scale to the dish (not the whole 16:9 frame) so it fills the phone width
+        const k = im.naturalWidth / 1280;
+        const s = (cw * 0.98) / (731 * k);
+        ctx.drawImage(im, cw / 2 - 638 * k * s, ch * 0.46 - 360 * k * s, im.naturalWidth * s, im.naturalHeight * s);
+      } else if (i >= 270 || (steamBlack && cA < 1.4)) {
         // splash frames (baked on black) always fit; the pure-black steam clip fits on portrait
         const s = Math.min(cw / im.naturalWidth, ch / im.naturalHeight);
         const w = im.naturalWidth * s, h = im.naturalHeight * s;
-        ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+        const x0 = (cw - w) / 2, y0 = (ch - h) / 2;
+        ctx.drawImage(im, x0, y0, w, h);
+        if (steamBlack) {
+          // feather the frame edges into the page black so no box edge is ever visible
+          const f = Math.max(24, h * 0.22);
+          let g = ctx.createLinearGradient(0, y0, 0, y0 + f); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g; ctx.fillRect(x0, y0, w, f);
+          g = ctx.createLinearGradient(0, y0 + h, 0, y0 + h - f); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g; ctx.fillRect(x0, y0 + h - f, w, f);
+          const fx = Math.max(16, w * 0.06);
+          g = ctx.createLinearGradient(x0, 0, x0 + fx, 0); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g; ctx.fillRect(x0, y0, fx, h);
+          g = ctx.createLinearGradient(x0 + w, 0, x0 + w - fx, 0); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g; ctx.fillRect(x0 + w - fx, y0, fx, h);
+        }
       } else {
         // video-native phases: full-bleed cover; bias the crop so the top of the frame (bowl, hands) stays visible
         const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
