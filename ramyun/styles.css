@@ -254,6 +254,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .simmer-cue { position: absolute; bottom: 4vh; left: 50%; transform: translateX(-50%); color: var(--dim); }
 
 /* ============================================================
+   SIGNATURE BOWLS (restored: block lost in v55 slimming)
+   ============================================================ */
+.sigs { height: 560svh; position: relative; background: #000; }
+.sg-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.sg-slide { position: absolute; inset: 0; margin: 0; opacity: 0; z-index: 0; background: #0a0807; }
+.sg-slide.prev { opacity: 1; z-index: 1; }
+.sg-slide.on { opacity: 1; z-index: 2; animation: sgin .22s ease-out; }
+@keyframes sgin { from { opacity: .4; } to { opacity: 1; } }
+.sg-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); will-change: transform; image-rendering: auto; }
+.sg-slide figcaption { position: absolute; left: max(22px, 5vw); bottom: calc(118px + env(safe-area-inset-bottom)); right: 24px; display: grid; gap: 6px; text-shadow: 0 2px 18px rgba(0,0,0,.9); }
+.sg-slide figcaption b { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 5vw, 64px); letter-spacing: .04em; line-height: 1; }
+.sg-slide figcaption .mono { color: var(--amber); }
+.sg-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0) 28%, rgba(0,0,0,0) 55%, rgba(0,0,0,.8)); }
+.sg-eyebrow { position: absolute; top: calc(78px + env(safe-area-inset-top)); left: max(22px, 5vw); color: var(--mute, #a79f90); }
+.sg-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.12); }
+.sg-bar i { display: block; height: 100%; width: 0; background: var(--amber); }
+.sg-steam { position: absolute; left: 20%; right: 20%; top: 8%; height: 46%; pointer-events: none; background: radial-gradient(ellipse at 50% 100%, rgba(255,255,255,.22), rgba(255,255,255,0) 65%); filter: blur(26px); opacity: .5; animation: sgs 5s ease-in-out infinite alternate; }
+.sg-steam.b { left: 35%; right: 10%; animation-duration: 7s; animation-delay: -2s; opacity: .35; }
+@keyframes sgs { from { transform: translateY(24px) scaleX(.9); opacity: .25; } to { transform: translateY(-28px) scaleX(1.12); opacity: .55; } }
+
+/* ============================================================
    NINE INGREDIENTS
    ============================================================ */
 .ingredients { padding: 16vh 28px; background: var(--bg); }
