@@ -664,3 +664,19 @@ html, body { overflow-x: clip; max-width: 100%; }
 .ig-float { position: fixed; right: 84px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0, #fd5949 45%, #d6249f 60%, #285AEB 90%); box-shadow: 0 8px 24px rgba(0,0,0,.4); }
 .ig-float svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 @media (max-width: 820px) { .ig-float { right: 76px; width: 48px; height: 48px; } }
+/* signature bowls: native HD stills, scroll cuts with slow push-in */
+.sigs { height: 560svh; position: relative; background: #000; }
+.sg-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.sg-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .18s linear; will-change: opacity; }
+.sg-slide.on { opacity: 1; }
+.sg-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); will-change: transform; image-rendering: auto; }
+.sg-slide figcaption { position: absolute; left: max(22px, 5vw); bottom: calc(118px + env(safe-area-inset-bottom)); right: 24px; display: grid; gap: 6px; text-shadow: 0 2px 18px rgba(0,0,0,.9); }
+.sg-slide figcaption b { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 5vw, 64px); letter-spacing: .04em; line-height: 1; }
+.sg-slide figcaption .mono { color: var(--amber); }
+.sg-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0) 28%, rgba(0,0,0,0) 55%, rgba(0,0,0,.8)); }
+.sg-eyebrow { position: absolute; top: calc(78px + env(safe-area-inset-top)); left: max(22px, 5vw); color: var(--mute, #a79f90); }
+.sg-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.12); }
+.sg-bar i { display: block; height: 100%; width: 0; background: var(--amber); }
+.sg-steam { position: absolute; left: 20%; right: 20%; top: 8%; height: 46%; pointer-events: none; background: radial-gradient(ellipse at 50% 100%, rgba(255,255,255,.22), rgba(255,255,255,0) 65%); filter: blur(26px); opacity: .5; animation: sgs 5s ease-in-out infinite alternate; }
+.sg-steam.b { left: 35%; right: 10%; animation-duration: 7s; animation-delay: -2s; opacity: .35; }
+@keyframes sgs { from { transform: translateY(24px) scaleX(.9); opacity: .25; } to { transform: translateY(-28px) scaleX(1.12); opacity: .55; } }
