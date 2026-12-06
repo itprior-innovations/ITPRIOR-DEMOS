@@ -1,0 +1,60 @@
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var M=window.MENU,picks={},cur=null;
+var num=function(p){return parseInt(String(p).replace(/[^0-9]/g,''),10)||0};
+var money=function(n){return '\u20b9'+n};
+var heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>';
+var list=$('#list'),tabs=$('#tabs');
+M.forEach(function(c){
+  var b=document.createElement('button');b.textContent=c.title.replace(/ FUSION| RAMEN/g,'').trim()||c.title;b.dataset.id=c.id;tabs.appendChild(b);
+  var s=document.createElement('section');s.className='sec';s.id=c.id;
+  var h='<h2>'+c.title+'</h2>'+(c.blurb?'<p class="bl">'+c.blurb+'</p>':'')+'<div class="items">';
+  c.items.forEach(function(it,i){
+    h+='<div class="it'+(it.img?'':' noimg')+'" role="button" tabindex="0" data-c="'+c.id+'" data-i="'+i+'">'+
+      (it.img?'<span class="im"><img loading="lazy" src="'+it.img+'?v=1" alt="'+it.n.replace(/"/g,'')+'"></span>':'')+
+      '<span class="tx"><div class="nm">'+it.n+(it.star?'<span class="st">&#9733;</span>':'')+'</div><div class="pr">'+it.p+'</div></span>'+
+      '<button class="hb" aria-label="Add to my picks">'+heart+'</button></div>';
+  });
+  h+='</div>'+(c.note?'<p class="note">'+c.note+'</p>':'');
+  s.innerHTML=h;list.appendChild(s);
+});
+function find(e){var el=e.target.closest('.it');if(!el)return null;var c=M.filter(function(x){return x.id===el.dataset.c})[0];return {el:el,c:c,it:c.items[+el.dataset.i]}}
+function paint(){
+  var n=0,t=0;Object.keys(picks).forEach(function(k){n+=picks[k].q;t+=picks[k].q*num(picks[k].p)});
+  $('#bar').hidden=!n;$('#barN').textContent=n;$('#barT').textContent=money(t);
+  document.querySelectorAll('.it').forEach(function(el){var c=M.filter(function(x){return x.id===el.dataset.c})[0];var it=c.items[+el.dataset.i];el.querySelector('.hb').classList.toggle('on',!!picks[it.n])});
+  if(cur){var d=$('#dHeart');d.classList.toggle('on',!!picks[cur.n]);d.querySelector('span').textContent=picks[cur.n]?'In my picks':'Add to my picks'}
+}
+function toggle(it){if(picks[it.n])delete picks[it.n];else picks[it.n]={q:1,p:it.p};paint()}
+list.addEventListener('click',function(e){var f=find(e);if(!f)return;if(e.target.closest('.hb')){toggle(f.it);return}openDish(f.c,f.it)});
+function openDish(c,it){cur=it;$('#dImg').innerHTML=it.img?'<img src="'+it.img+'?v=1" alt="">':'';$('#dCat').textContent=c.title;$('#dName').textContent=it.n;$('#dDesc').textContent=c.blurb;$('#dPrice').textContent=it.p;$('#dish').hidden=false;$('#bg').hidden=false;paint()}
+$('#dHeart').addEventListener('click',function(){toggle(cur)});
+function closeAll(){$('#dish').hidden=true;$('#drawer').hidden=true;$('#bg').hidden=true;cur=null}
+document.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.id==='bg')closeAll()});
+addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+function drawer(){var ul=$('#pl');ul.innerHTML='';var t=0;Object.keys(picks).forEach(function(k){var p=picks[k];t+=p.q*num(p.p);var li=document.createElement('li');li.innerHTML='<span class="n">'+k+'</span><span class="q"><button data-k="'+k+'" data-d="-1" aria-label="Less">&minus;</button><b>'+p.q+'</b><button data-k="'+k+'" data-d="1" aria-label="More">+</button></span><em>'+money(p.q*num(p.p))+'</em>';ul.appendChild(li)});$('#tot').textContent=money(t);paint()}
+$('#bar').addEventListener('click',function(){drawer();$('#drawer').hidden=false;$('#bg').hidden=false});
+$('#pl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=picks[b.dataset.k];p.q+=+b.dataset.d;if(p.q<1)delete picks[b.dataset.k];if(!Object.keys(picks).length)closeAll();drawer()});
+$('#clr').addEventListener('click',function(){picks={};closeAll();paint()});
+/* tabs + header hide */
+tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)document.getElementById(b.dataset.id).scrollIntoView({behavior:'smooth'})});
+var secs=[].slice.call(document.querySelectorAll('.sec')),top=$('#top'),last=0;
+function onS(){var y=scrollY;top.classList.toggle('hide',y>last&&y>140);last=y;var cur=secs[0];secs.forEach(function(s){if(s.getBoundingClientRect().top<150)cur=s});[].forEach.call(tabs.children,function(b){var on=b.dataset.id===cur.id;if(on&&!b.classList.contains('on'))tabs.scrollTo({left:b.offsetLeft-20,behavior:'smooth'});b.classList.toggle('on',on)})}
+addEventListener('scroll',function(){requestAnimationFrame(onS)},{passive:true});onS();
+/* search */
+$('#srchBtn').addEventListener('click',function(){var s=$('#search');s.hidden=!s.hidden;if(!s.hidden)$('#q').focus();else{$('#q').value='';filt('')}});
+$('#qx').addEventListener('click',function(){$('#q').value='';$('#search').hidden=true;filt('')});
+function filt(v){v=v.trim().toLowerCase();document.querySelectorAll('.it').forEach(function(el){var c=M.filter(function(x){return x.id===el.dataset.c})[0];var n=c.items[+el.dataset.i].n.toLowerCase();el.style.display=!v||n.indexOf(v)>-1?'':'none'});secs.forEach(function(s){s.style.display=[].some.call(s.querySelectorAll('.it'),function(e){return e.style.display!=='none'})?'':'none'})}
+$('#q').addEventListener('input',function(){filt(this.value)});
+/* music: on by default, unmutes on first interaction */
+var a=new Audio('assets/audio/senbazuru-loop.mp3?v=1');a.loop=true;a.volume=.22;a.preload='auto';
+var want=localStorage.getItem('rm-snd')!=='off',sb=$('#snd');
+function pt(on){sb.classList.toggle('on',on)}
+var ev=['pointerdown','touchstart','keydown','scroll','click'];
+function un(){if(!want)return;a.muted=false;var r=a.play();(r&&r.then?r:Promise.resolve()).then(function(){if(!a.paused&&!a.muted){pt(true);ev.forEach(function(x){removeEventListener(x,un,true)})}}).catch(function(){})}
+ev.forEach(function(x){addEventListener(x,un,{capture:true,passive:true})});pt(want);
+if(want){a.muted=true;a.play().catch(function(){})}
+sb.addEventListener('click',function(e){e.stopPropagation();if(want&&!a.paused&&!a.muted){want=false;localStorage.setItem('rm-snd','off');a.pause();pt(false)}else{want=true;localStorage.setItem('rm-snd','on');a.muted=false;a.play().then(function(){pt(true)}).catch(function(){pt(false)})}});
+document.addEventListener('visibilitychange',function(){if(document.hidden)a.pause();else if(want)a.play().catch(function(){})});
+})();
