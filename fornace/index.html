@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fornace Pizza | scroll demo</title>
 <meta name="theme-color" content="#f4efe3">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head><body>
 <header class="bar"><a class="logo" href="#">FORNACE</a><nav><a>Our craft</a><a>Menu</a><a class="btn sm" id="topOrder">Order now</a></nav></header>
 <main id="track"><section id="stage">
@@ -25,16 +25,13 @@
     </defs>
     <ellipse id="shadow" cx="0" cy="112" rx="88" ry="12" fill="#000" opacity=".22" filter="blur(6px)"/>
     <g id="pz">
-      <circle id="dough" r="100" fill="url(#doughG)" filter="url(#rough)"/>
-      <circle r="100" fill="url(#grain)" opacity=".35" id="flour"/>
-      <g id="flat" opacity="0">
-        <circle r="100" fill="url(#baseG)" filter="url(#rough)"/>
-        <circle r="84" fill="none" stroke="#f3e2bd" stroke-width="2" opacity=".7"/>
-      </g>
-      <path id="sauce" d="M0 0 m0 0 a8 8 0 0 1 16 0 a18 18 0 0 1 -34 0 a30 30 0 0 1 60 0 a42 42 0 0 1 -84 0 a54 54 0 0 1 108 0 a66 66 0 0 1 -132 0 a76 76 0 0 1 150 0" fill="none" stroke="#c4271f" stroke-width="15" stroke-linecap="round" opacity=".95"/>
-      <g id="cheese"></g><g id="leaves"></g>
-      <g id="bake" opacity="0"></g>
-      <circle r="100" fill="url(#shade)"/>
+      <image id="dough" href="assets/dough.webp?v=4" x="-102" y="-76" width="204" height="152" preserveAspectRatio="xMidYMid meet"/>
+      <g id="flour" style="display:none"></g>
+      <g id="flat" opacity="0"><image href="assets/pizza_base.webp?v=4" x="-102" y="-100" width="204" height="200"/></g>
+      <clipPath id="sc"><circle id="scr" r="0"/></clipPath><image id="sauce" clip-path="url(#sc)" href="assets/sauce.webp?v=4" x="-102" y="-100" width="204" height="200"/>
+      <g id="build"><g id="cheese"></g><g id="leaves"></g></g>
+      <image id="bake" opacity="0" href="assets/pizza_baked.webp?v=4" x="-104" y="-102" width="208" height="204"/>
+      
     </g>
   </svg>
   <div class="tag" id="t1">Hand-stretched</div><div class="tag r" id="t2">San Marzano</div><div class="tag" id="t3">Fior di latte</div><div class="tag r" id="t4">Basil, torn</div>
@@ -42,5 +39,5 @@
   <div class="card" id="card"><div class="mini"></div><div><b>Order your Margherita</b><small>Demo only. No payments.</small></div><a class="btn" id="cta">Order now</a></div>
 </section></main>
 <div class="toast" id="toast">Demo: ordering is disabled.</div>
-<script src="main.js?v=3"></script>
+<script src="main.js?v=4"></script>
 </body></html>

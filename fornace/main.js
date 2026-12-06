@@ -9,20 +9,15 @@ const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.set
 // cheese
 const cheese=[],leaves=[];
 const cg=$('cheese'),lg=$('leaves'),bk=$('bake');
-for(let i=0;i<9;i++){const a=i*2.4+rnd(),r=18+rnd()*52,x=Math.cos(a)*r,y=Math.sin(a)*r,s=.8+rnd()*.5;
- const g=el('g',{},cg);
- el('ellipse',{cx:2,cy:4,rx:16*s,ry:12*s,fill:'#000',opacity:.18,filter:'url(#rough)'},g);
- el('ellipse',{rx:15*s,ry:11*s,fill:'url(#cheeseG)',transform:`rotate(${rnd()*180})`,filter:'url(#rough)'},g);
+for(let i=0;i<9;i++){const a=i*2.4+rnd(),r=18+rnd()*52,x=Math.cos(a)*r,y=Math.sin(a)*r,s=.85+rnd()*.35;
+ const g=el('g',{},cg);const W=44*s,Hh=30*s;
+ el('image',{href:`assets/m${i%5}.webp?v=4`,x:-W/2,y:-Hh/2,width:W,height:Hh,preserveAspectRatio:'xMidYMid meet',transform:`rotate(${rnd()*360})`},g);
  cheese.push({g,x,y,rot:rnd()*40-20,d:i*.09});}
 for(let i=0;i<7;i++){const a=i*2.1+1,r=14+rnd()*58,x=Math.cos(a)*r,y=Math.sin(a)*r;
- const g=el('g',{},lg);
- el('path',{d:'M0 -14 C12 -10 12 8 0 15 C-12 8 -12 -10 0 -14Z',fill:'url(#leafG)',transform:`rotate(${rnd()*360}) scale(${.9+rnd()*.4})`},g);
- el('path',{d:'M0 -12 L0 13',stroke:'#a6d58a',"stroke-width":1,opacity:.6,fill:'none',transform:'rotate(0)'},g);
+ const g=el('g',{},lg);const W=30;
+ el('image',{href:`assets/b${i%6}.webp?v=4`,x:-W/2,y:-W/2,width:W,height:W,preserveAspectRatio:'xMidYMid meet',transform:`rotate(${rnd()*360})`},g);
  leaves.push({g,x,y,rot:rnd()*360,d:i*.1});}
-for(let i=0;i<46;i++){const a=rnd()*6.28,r=rnd()<.5?88+rnd()*10:rnd()*80;
- el('circle',{cx:Math.cos(a)*r,cy:Math.sin(a)*r,r:1.5+rnd()*4,fill:rnd()<.6?'#a8541c':'#4a2410',opacity:.35+rnd()*.4},bk);}
-el('circle',{r:100,fill:'#f0a53a',opacity:.16},bk);
-const sauce=$('sauce'),L=sauce.getTotalLength();sauce.style.strokeDasharray=L;sauce.style.strokeDashoffset=L;
+const sauce=$('sauce'),scr=$('scr');
 const pz=$('pz'),pizza=$('pizza'),red=$('red'),dark=$('dark'),c1=$('c1'),c2=$('c2'),c3=$('c3'),oven=$('oven'),card=$('card'),bar=document.querySelector('.bar'),dots=[...$('dots').children],tags=['t1','t2','t3','t4'].map($);
 const track=$('track');
 function render(p){
@@ -62,18 +57,16 @@ function render(p){
  pizza.style.transform=`translateY(${ty}px) scale(${sc},${sc*sy})`;
  const dl=1-seg(flat,.75,1);$('dough').style.opacity=dl;$('flour').style.opacity=dl*.35;
  const hl=$('dough');
- $('flat').style.opacity=seg(flat,.2,.7);
- $('shadow').style.opacity=.22*(1-inOven);
+  $('shadow').style.opacity=.22*(1-inOven);
  // sauce
- sauce.style.strokeDashoffset=L*(1-ease(seg(p,.46,.58)));
- sauce.style.opacity=seg(p,.46,.48);
+ scr.setAttribute('r',112*ease(seg(p,.46,.58)));
  // cheese
  cheese.forEach(c=>{const t=out(seg(p,.57+c.d*.2,.66+c.d*.2));
   c.g.style.opacity=clamp(t*3);c.g.setAttribute('transform',`translate(${c.x} ${c.y-(1-t)*260}) rotate(${c.rot*(1-t)*4}) scale(${.8+.2*t})`);});
  leaves.forEach(c=>{const t=out(seg(p,.7+c.d*.12,.78+c.d*.12));
   c.g.style.opacity=clamp(t*3);c.g.setAttribute('transform',`translate(${c.x} ${c.y-(1-t)*280}) rotate(${c.rot+(1-t)*120})`);});
  // bake
- const bk_=seg(p,.78,.84);$('bake').setAttribute('opacity',bk_);
+ const bk_=seg(p,.78,.84);$('bake').setAttribute('opacity',bk_);$('build').style.opacity=1-bk_;sauce.style.opacity=1-bk_;$('flat').style.opacity=seg(flat,.2,.7)*(1-bk_);
  // tags
  tags.forEach((t,i)=>{t.style.opacity=seg(p,.56+i*.04,.62+i*.04)*(1-seg(p,.78,.82))});
  // oven
