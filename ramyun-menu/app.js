@@ -73,19 +73,20 @@ function filt(v){v=(v||'').trim().toLowerCase();var shown=0;
   if(v&&!lastQ&&shown){var f=document.querySelector('.it:not([style*="none"])');if(f)f.scrollIntoView({block:'start'})}
   lastQ=v}
 $('#q').addEventListener('input',function(){filt(this.value)});
-/* music: on by default, starts on first interaction */
-var a=document.createElement('audio');a.innerHTML='<source src="assets/audio/senbazuru-loop.m4a?v=1" type="audio/mp4"><source src="assets/audio/senbazuru-loop.mp3?v=1" type="audio/mpeg">';window.__bgm=a;a.loop=true;a.volume=.5;a.preload='auto';
-var want=localStorage.getItem('rm-snd2')!=='off',sb=$('#snd');
+/* music: "Senbazuru" Kevin MacLeod (CC BY 4.0). On by default: tries audible autoplay, falls back to muted autoplay, unmutes on first touch/scroll/click/keypress anywhere. Shared sessionStorage key keeps the choice across site and menu. */
+var a=document.createElement('audio');a.innerHTML='<source src="assets/audio/senbazuru-loop.m4a?v=2" type="audio/mp4"><source src="assets/audio/senbazuru-loop.mp3?v=2" type="audio/mpeg">';window.__bgm=a;a.loop=true;a.volume=.5;a.preload='auto';
+var want=sessionStorage.getItem('ramyun-sound')!=='off',sb=$('#snd');
 function pt(on){sb.classList.toggle('on',on)}
 a.addEventListener('play',function(){pt(!a.muted)});
 a.addEventListener('playing',function(){pt(!a.muted)});
 a.addEventListener('pause',function(){pt(false)});
 a.addEventListener('error',function(){pt(false)});
-var ev=['pointerdown','touchstart','keydown','scroll','click'];
-function un(ev){if(ev&&ev.target&&ev.target.closest&&ev.target.closest('#snd'))return;if(!want||!a.paused)return;a.muted=false;var r=a.play();if(r&&r.catch)r.catch(function(){})}
-ev.forEach(function(x){addEventListener(x,un,{capture:true,passive:true})});
+function tp(){var r=a.play();return (r&&r.catch)?r:Promise.resolve()}
 pt(false);
-if(want){a.muted=true;var r0=a.play();if(r0&&r0.catch)r0.catch(function(){})}
-sb.addEventListener('click',function(e){e.stopPropagation();if(want){want=false;localStorage.setItem('rm-snd2','off');a.pause();pt(false)}else{want=true;localStorage.setItem('rm-snd2','on');a.muted=false;var r=a.play();if(r&&r.catch)r.catch(function(){pt(false)})}});
-document.addEventListener('visibilitychange',function(){if(document.hidden)a.pause();else if(want){var r=a.play();if(r&&r.catch)r.catch(function(){})}});
+if(want){a.muted=false;tp().catch(function(){a.muted=true;tp().catch(function(){});pt(false)})}
+var ev=['pointerdown','touchstart','keydown','wheel','scroll','click'];
+function un(e){if(e&&e.target&&e.target.closest&&e.target.closest('#snd'))return;if(!want)return;if(!a.muted&&!a.paused)return;a.muted=false;if(a.paused)tp().catch(function(){});else pt(true)}
+ev.forEach(function(x){addEventListener(x,un,{capture:true,passive:true})});
+sb.addEventListener('click',function(e){e.stopPropagation();if(want){want=false;sessionStorage.setItem('ramyun-sound','off');a.pause();pt(false)}else{want=true;sessionStorage.setItem('ramyun-sound','on');a.muted=false;tp().catch(function(){pt(false)})}});
+document.addEventListener('visibilitychange',function(){if(document.hidden)a.pause();else if(want)tp().catch(function(){})});
 })();
