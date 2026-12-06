@@ -8,6 +8,22 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1); // progress within window
   const isMobile = matchMedia('(max-width: 900px)').matches;
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* stable pinned heights: px from innerHeight so the mobile URL bar never resizes a pinned stage */
+  (function pinPx() {
+    const pins = $$('.stage-pin, .stats-row, .craft-stage');
+    let lastW = 0;
+    function setH(force) {
+      if (!force && Math.abs(innerWidth - lastW) < 60) return; // URL-bar toggles change height only
+      lastW = innerWidth;
+      const h = innerHeight + 'px';
+      pins.forEach(el => { el.style.height = h; });
+    }
+    addEventListener('resize', () => setH(false));
+    addEventListener('orientationchange', () => setTimeout(() => setH(true), 350));
+    setH(true);
+  })();
 
   /* ---------- progress bar + header hide ---------- */
   const bar = $('#progressBar'), head = $('#siteHead');
@@ -132,6 +148,7 @@
         for (let i = c - 12; i <= c + 12; i++) load(i);
       },
       step() {
+        if (REDUCED) { current = target; draw(); return; }
         current += (target - current) * 0.15;
         if (Math.abs(target - current) < 0.05) current = target;
         draw();
@@ -226,7 +243,7 @@
     const v = simActive();
     simVids.forEach(x => { if (x !== v) x.pause(); });
     if (!v) return;
-    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.preload = 'auto'; v.play().catch(()=>{}); } else v.pause();
+    if (e.isIntersecting && !REDUCED) { if (!v.src) v.src = v.dataset.src; v.preload = 'auto'; v.play().catch(()=>{}); } else v.pause();
   }), { threshold: 0.1 }).observe(simmerMedia);
 
   /* ---------- stats counters ---------- */

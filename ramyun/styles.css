@@ -559,7 +559,10 @@ body.is-loading { overflow: hidden; }
 .simmer-media .s3{animation-delay:6s;margin-left:-32vmin}
 @keyframes steamup{0%{transform:translateY(0) scale(.7);opacity:0}20%{opacity:.9}100%{transform:translateY(-70vmin) scale(1.5);opacity:0}}
 @media (max-aspect-ratio:1/1){.simmer-media img{object-position:50% 50%}}
-@media (prefers-reduced-motion:reduce){.simmer-media .steam{animation:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important}
+  .simmer-media .steam{animation:none}
+}
 .simmer-media img{transform:scale(calc(1 + var(--sp,0)*.04));object-position:56% 50%}
 @media (max-aspect-ratio:1/1){.simmer-media img{object-position:50% 50%}.l-tare{top:27%}}
 @media (max-width:640px){.menu{padding:7vh 18px 8vh}.menu-head{margin-bottom:3vh}.hero-en em{display:block;margin-top:6px;font-size:.62em;letter-spacing:.2em}}
