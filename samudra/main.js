@@ -64,16 +64,20 @@
     /* tower rises from the ground */
     const pt = prog(tower);
     const e = 1 - Math.pow(1 - clamp(pt / 0.85, 0, 1), 2);
-    bgTower.style.setProperty('--y', (e * 116 - 16).toFixed(1) + '%');
     const fl = Math.max(1, Math.round(e * 22));
+    const step = fl / 22; /* reveal moves one floor at a time */
+    tower.querySelector('.stage-pin').style.setProperty('--y', (step * 116 - 16).toFixed(1) + '%');
     riseN.textContent = String(fl).padStart(2, '0');
-    riseBar.style.height = (e * 100).toFixed(1) + '%';
+    riseBar.style.height = (step * 100).toFixed(1) + '%';
     /* floor stage: marker follows scroll until the visitor drags the slider */
     if (!manualFloor) { const pf = prog(floorSec); setFloor(3 + pf * 19 * 0.74); }
     $('.wa').classList.toggle('show', $('#homes').getBoundingClientRect().top < innerHeight * 0.6);
-    /* evening: gentle push-in */
+    /* evening: fly into the window - tower view fades, room zooms out to settle */
     const pe = prog(evening);
-    living.style.transform = 'scale(' + (1.12 - pe * 0.1) + ')';
+    const fly = $('#flyImg');
+    fly.style.opacity = (1 - clamp(pe / 0.28, 0, 1)).toFixed(3);
+    const pe2 = clamp(pe / 0.62, 0, 1);
+    living.style.transform = 'scale(' + (1.55 - pe2 * 0.53).toFixed(3) + ')';
   }
   let tick = false;
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { frame(); tick = false; }); } }, { passive: true });
