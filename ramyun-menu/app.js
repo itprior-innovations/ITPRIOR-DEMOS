@@ -69,7 +69,7 @@ function filt(v){v=(v||'').trim().toLowerCase();var shown=0;
   if(!nores){nores=document.createElement('p');nores.className='nores';nores.hidden=true;list.appendChild(nores)}
   nores.hidden=shown>0;nores.textContent=shown?'':'No dishes match. Try another name, or the other veg filter.';
   var sn=$('#srchN'),act=v||vf!=='all';sn.hidden=!act;
-  if(act)sn.textContent=shown+'/70';
+  if(act)sn.textContent=shown+'/98';
   if(v&&!lastQ&&shown){var f=document.querySelector('.it:not([style*="none"])');if(f)f.scrollIntoView({block:'start'})}
   lastQ=v}
 $('#q').addEventListener('input',function(){filt(this.value)});
