@@ -626,11 +626,11 @@
 /* no background sound: force every media element silent */
 document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; });
 
-/* background music: "Japanese Lofi HipHop Track" by pickentcode (CC0). On by default: muted autoplay at load, unmuted on first interaction. */
+/* background music: "Senbazuru" by Kevin MacLeod, incompetech.com (CC BY 4.0). On by default: muted autoplay at load, unmuted on first interaction. */
 (function () {
   const KEY = 'ramyun-sound-v3';
   const a = document.createElement('audio');
-  a.innerHTML = '<source src="assets/audio/ramen-lofi-loop.m4a?v=2" type="audio/mp4"><source src="assets/audio/ramen-lofi-loop.mp3?v=61" type="audio/mpeg">';
+  a.innerHTML = '<source src="assets/audio/senbazuru-loop.m4a?v=1" type="audio/mp4"><source src="assets/audio/senbazuru-loop.mp3?v=1" type="audio/mpeg">';
   window.__bgm = a;
   a.loop = true; a.volume = 0.5; a.preload = 'auto';
   const btn = document.createElement('button');

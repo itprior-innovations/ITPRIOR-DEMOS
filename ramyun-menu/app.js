@@ -74,7 +74,7 @@ function filt(v){v=(v||'').trim().toLowerCase();var shown=0;
   lastQ=v}
 $('#q').addEventListener('input',function(){filt(this.value)});
 /* music: on by default, starts on first interaction */
-var a=document.createElement('audio');a.innerHTML='<source src="assets/audio/ramen-lofi-loop.m4a?v=2" type="audio/mp4"><source src="assets/audio/ramen-lofi-loop.mp3?v=4" type="audio/mpeg">';window.__bgm=a;a.loop=true;a.volume=.5;a.preload='auto';
+var a=document.createElement('audio');a.innerHTML='<source src="assets/audio/senbazuru-loop.m4a?v=1" type="audio/mp4"><source src="assets/audio/senbazuru-loop.mp3?v=1" type="audio/mpeg">';window.__bgm=a;a.loop=true;a.volume=.5;a.preload='auto';
 var want=localStorage.getItem('rm-snd2')!=='off',sb=$('#snd');
 function pt(on){sb.classList.toggle('on',on)}
 a.addEventListener('play',function(){pt(!a.muted)});
