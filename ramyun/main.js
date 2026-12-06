@@ -42,7 +42,7 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=42';
+    const FV = '?v=44';
     const path = i => (base.indexOf('hero/') > -1 && i >= 191 && i <= 270 ? 'assets/frames/hero-hq/' : (isMobile ? mobBase : base)) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
@@ -515,7 +515,7 @@
   const CATS = { 'm-korean': 'KOREAN', 'm-japanese': 'JAPANESE', 'm-indo': 'INDO', 'm-chinese': 'CHINESE', 'm-thai': 'THAI', 'm-maggie': 'MAGGIE', 'm-bao': 'OPEN BAO', 'm-curries': 'THAI CURRIES', 'm-corndog': 'CORNDOG', 'm-soup': 'SOUP', 'm-momo': 'MOMO', 'm-dumpling': 'DUMPLINGS', 'm-shakes': 'SHAKES', 'm-coffee': 'COLD COFFEE', 'm-matcha': 'MATCHA', 'm-extras': 'EXTRAS' };
   const BLURB = { 'm-korean': 'Korean fire: gochujang heat, slow broth, springy noodles.', 'm-japanese': 'Japanese craft: shoyu, miso and butter over a deep, long-simmered broth.', 'm-indo': 'Indo comfort: makhani richness and masala spice in a ramen bowl.', 'm-chinese': 'Chinese wok: Sichuan heat and soya garlic, tossed hot.', 'm-thai': 'Thai soul: basil, red curry and chilli, bright and fragrant.', 'm-maggie': 'Street-style Maggie, loaded and cooked to order.', 'm-bao': 'Soft open bao with a hot, generous filling.', 'm-curries': 'Thai curry combo with rice, made fresh.', 'm-corndog': 'Korean corndog, crisp outside, cheese pull inside.', 'm-soup': 'A hot, comforting bowl of soup.', 'm-momo': 'Momos made to order, steamed or fried.', 'm-dumpling': 'Dumplings, served hot with dip.' };
   const dlg = document.createElement('div'); dlg.className = 'dish-pop'; dlg.hidden = true; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
-  dlg.innerHTML = '<div class="dish-card"><button class="dish-x" aria-label="Close">&times;</button><div class="dish-media"></div><div class="dish-body"><p class="mono dish-cat"></p><h3 class="dish-name"></h3><p class="dish-desc"></p><div class="dish-row"><span class="mono dish-price"></span><button class="dish-add mono" type="button">ADD TO ORDER (DEMO)</button></div><p class="mono dish-fine">Demo site. No orders are placed.</p></div></div>';
+  dlg.innerHTML = '<div class="dish-card"><button class="dish-x" aria-label="Close">&times;</button><div class="dish-media"></div><div class="dish-body"><p class="mono dish-cat"></p><h3 class="dish-name"></h3><p class="dish-desc"></p><div class="dish-row"><span class="mono dish-price"></span><button class="dish-wish mono" type="button" aria-pressed="false"><span class="h">♡</span> WISH</button></div></div></div>';
   document.body.appendChild(dlg);
   const closeDish = () => { dlg.hidden = true; document.body.classList.remove('dish-open'); };
   function openDish(name, price, id, flag) {
@@ -524,10 +524,17 @@
     dlg.querySelector('.dish-name').textContent = name;
     dlg.querySelector('.dish-desc').textContent = BLURB[id] || '';
     dlg.querySelector('.dish-price').textContent = price;
+    curDish = name; paintWish();
     dlg.hidden = false; document.body.classList.add('dish-open');
     dlg.querySelector('.dish-x').focus();
   }
-  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.dish-x')) closeDish(); if (e.target.closest('.dish-add')) { const b = e.target.closest('.dish-add'); b.textContent = 'DEMO ONLY - NOT ADDED'; setTimeout(() => b.textContent = 'ADD TO ORDER (DEMO)', 1600); } });
+  const WK = 'ramyunWish'; const wl = () => { try { return JSON.parse(localStorage.getItem(WK) || '[]'); } catch (e) { return []; } };
+  let curDish = '';
+  const paintWish = () => { const on = wl().includes(curDish), b = dlg.querySelector('.dish-wish'); b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); b.querySelector('.h').textContent = on ? '♥' : '♡'; };
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.closest('.dish-x')) closeDish();
+    if (e.target.closest('.dish-wish')) { let l = wl(); l = l.includes(curDish) ? l.filter(x => x !== curDish) : l.concat(curDish); try { localStorage.setItem(WK, JSON.stringify(l)); } catch (er) {} paintWish(); }
+  });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeDish(); });
   const frag = document.createDocumentFragment();
   full.querySelectorAll('.mcat').forEach(cat => {

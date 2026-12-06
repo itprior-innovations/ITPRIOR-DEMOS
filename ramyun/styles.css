@@ -646,3 +646,7 @@ body.is-loading .layer, body.is-loading .hero-stage .stage-pin > *:not(canvas) {
 .mtile.noimg { background: linear-gradient(160deg, #1c1411, #120d0b); }
 .mtile.noimg .mtile-name { position: absolute; left: 12px; right: 12px; top: 50%; bottom: auto; transform: translateY(-50%); font-size: clamp(15px, 2.4vw, 22px); line-height: 1.05; text-transform: uppercase; text-align: left; }
 .mtile.noimg { border-left: 2px solid rgba(237,27,36,.5); }
+
+.dish-wish { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 12px 18px; font-size: 12px; letter-spacing: .1em; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.dish-wish .h { font-size: 18px; line-height: 1; color: var(--amber); }
+.dish-wish.on { border-color: var(--amber); background: var(--amber-soft); }
