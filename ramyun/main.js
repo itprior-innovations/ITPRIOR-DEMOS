@@ -612,7 +612,7 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
 /* background music: "Japanese Lofi HipHop Track" by pickentcode (CC0). On by default: muted autoplay at load, unmuted on first interaction. */
 (function () {
   const KEY = 'ramyun-sound-v2';
-  const a = new Audio('assets/audio/ramen-lofi-loop.mp3?v=57');
+  const a = new Audio('assets/audio/ramen-lofi-loop.mp3?v=57'); window.__bgm = a;
   a.loop = true; a.volume = 0.22; a.preload = 'auto';
   const btn = document.createElement('button');
   btn.className = 'snd-toggle'; btn.type = 'button';
