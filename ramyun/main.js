@@ -42,8 +42,8 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=33';
-    const path = i => (isMobile ? mobBase : base) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
+    const FV = '?v=34';
+    const path = i => (base.indexOf('hero/') > -1 && i >= 191 && i <= 270 ? 'assets/frames/hero-hq/' : (isMobile ? mobBase : base)) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
       if (i < 1 || i > count || images[i]) return;
@@ -438,6 +438,16 @@
   const grid = $('#menuGrid'), full = $('#menuFull'), viewBar = $('#menuView'), chips = $('.menu-chips');
   if (!grid || !full) return;
   const PHOTOS = {
+    'Cheese Miso Ramen': 'assets/img/gen/cheese_miso_ramen.webp',
+    'Drunken Korean Spicy Ramen': 'assets/img/gen/drunken_korean_spicy_ramen.webp',
+    'Kimchi Ramen': 'assets/img/gen/kimchi_ramen.webp',
+    'Korean Spicy Ramen': 'assets/img/gen/korean_spicy_ramen.webp',
+    'Korean Street Style Maggie': 'assets/img/gen/korean_street_style_maggie.webp',
+    'Makhani Ramen': 'assets/img/gen/makhani_ramen.webp',
+    'Red Curry Ramen': 'assets/img/gen/red_curry_ramen.webp',
+    'Seoul Cheese Pull Maggie': 'assets/img/gen/seoul_cheese_pull_maggie.webp',
+    'Sichuan Ramen': 'assets/img/gen/sichuan_ramen.webp',
+    'Thai Ramen': 'assets/img/gen/thai_ramen.webp',
     'Blueberry Matcha Latte': 'assets/img/gen/blueberry_matcha_latte.webp',
     'Ginger Matcha Fizz': 'assets/img/gen/ginger_matcha_fizz.webp',
     'Mango Matcha Latte': 'assets/img/gen/mango_matcha_latte.webp',
@@ -489,7 +499,6 @@
     'Miso Ramen': 'assets/img/bowl-tonkotsu.jpg',
     'Spicy Miso Ramen': 'assets/img/bowl-spicy.jpg',
     'Chili Garlic Ramen': 'assets/img/g5-chili.jpg',
-    'Oreo Shake': 'assets/img/ig/ap01.jpg',
   };
   const GLYPHS = { 'm-korean': '韓', 'm-japanese': '日', 'm-indo': '印', 'm-chinese': '中', 'm-thai': '泰', 'm-maggie': '麺', 'm-bao': '包', 'm-curries': '飯', 'm-corndog': '棒', 'm-soup': '汁', 'm-momo': '餃', 'm-dumpling': '点', 'm-shakes': '乳', 'm-coffee': '珈', 'm-matcha': '茶', 'm-extras': '＋' };
   const CATS = { 'm-korean': 'KOREAN', 'm-japanese': 'JAPANESE', 'm-indo': 'INDO', 'm-chinese': 'CHINESE', 'm-thai': 'THAI', 'm-maggie': 'MAGGIE', 'm-bao': 'OPEN BAO', 'm-curries': 'THAI CURRIES', 'm-corndog': 'CORNDOG', 'm-soup': 'SOUP', 'm-momo': 'MOMO', 'm-dumpling': 'DUMPLINGS', 'm-shakes': 'SHAKES', 'm-coffee': 'COLD COFFEE', 'm-matcha': 'MATCHA', 'm-extras': 'EXTRAS' };
