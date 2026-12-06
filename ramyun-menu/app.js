@@ -14,7 +14,7 @@ M.forEach(function(c){
   var h='<h2>'+c.title+'</h2>'+(c.blurb?'<p class="bl">'+c.blurb+'</p>':'')+'<div class="items">';
   c.items.forEach(function(it,i){
     h+='<div class="it'+(it.img?'':' noimg')+'" role="button" tabindex="0" data-c="'+c.id+'" data-i="'+i+'">'+
-      (it.img?'<span class="im"><img loading="lazy" src="'+it.img+'?v=1" alt="'+it.n.replace(/"/g,'')+'">'+vmark(it)+'</span>':'')+
+      (it.img?'<span class="im"><img loading="lazy" src="'+it.img+'?v=14" alt="'+it.n.replace(/"/g,'')+'">'+vmark(it)+'</span>':'')+
       '<span class="tx"><div class="nm">'+it.n+(it.star?'<span class="st">&#9733;</span>':'')+'</div><div class="pr">'+it.p+'</div></span>'+
       '<button class="hb" aria-label="Add to my picks">'+heart+'</button></div>';
   });
@@ -30,7 +30,7 @@ function paint(){
 }
 function toggle(it){if(picks[it.n])delete picks[it.n];else picks[it.n]={q:1,p:it.p};paint()}
 list.addEventListener('click',function(e){var f=find(e);if(!f)return;if(e.target.closest('.hb')){toggle(f.it);return}openDish(f.c,f.it)});
-function openDish(c,it){cur=it;$('#dImg').innerHTML=it.img?'<img src="'+it.img+'?v=1" alt="">':'';$('#dCat').textContent=c.title;var dn=$('#dName');dn.innerHTML=vmark(it);dn.appendChild(document.createTextNode(it.n));$('#dDesc').textContent=c.blurb;$('#dPrice').textContent=it.p;$('#dish').hidden=false;$('#bg').hidden=false;paint()}
+function openDish(c,it){cur=it;$('#dImg').innerHTML=it.img?'<img src="'+it.img+'?v=14" alt="">':'';$('#dCat').textContent=c.title;var dn=$('#dName');dn.innerHTML=vmark(it);dn.appendChild(document.createTextNode(it.n));$('#dDesc').textContent=c.blurb;$('#dPrice').textContent=it.p;$('#dish').hidden=false;$('#bg').hidden=false;paint()}
 $('#dHeart').addEventListener('click',function(){toggle(cur)});
 function closeAll(){$('#dish').hidden=true;$('#drawer').hidden=true;$('#bg').hidden=true;cur=null}
 document.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.id==='bg')closeAll()});
@@ -74,7 +74,7 @@ function filt(v){v=(v||'').trim().toLowerCase();var shown=0;
   lastQ=v}
 $('#q').addEventListener('input',function(){filt(this.value)});
 /* music: "Senbazuru" Kevin MacLeod (CC BY 4.0). On by default: tries audible autoplay, falls back to muted autoplay, unmutes on first touch/scroll/click/keypress anywhere. Shared sessionStorage key keeps the choice across site and menu. */
-var a=document.createElement('audio');a.innerHTML='<source src="assets/audio/senbazuru-loop.m4a?v=2" type="audio/mp4"><source src="assets/audio/senbazuru-loop.mp3?v=2" type="audio/mpeg">';window.__bgm=a;a.loop=true;a.volume=.5;a.preload='auto';
+var a=document.createElement('audio');a.innerHTML='<source src="assets/audio/senbazuru-loop.m4a?v=3" type="audio/mp4"><source src="assets/audio/senbazuru-loop.mp3?v=3" type="audio/mpeg">';window.__bgm=a;a.loop=true;a.volume=.5;a.preload='auto';
 var want=sessionStorage.getItem('ramyun-sound')!=='off',sb=$('#snd');
 function pt(on){sb.classList.toggle('on',on)}
 a.addEventListener('play',function(){pt(!a.muted)});
