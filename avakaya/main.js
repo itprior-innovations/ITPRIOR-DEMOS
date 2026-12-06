@@ -7,7 +7,7 @@ const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.set
 const use=(id,p)=>{const u=document.createElementNS(NS,'use');u.setAttribute('href','#'+id);p.appendChild(u);return u};
 // crate
 const cb=$('crateBack'),cf=$('crateFront'),mg=$('mangoes');
-mk('image',{href:'assets/crate.webp?v=3',x:66,y:292,width:268,height:188,preserveAspectRatio:'xMidYMax meet'},cf);
+mk('image',{href:'assets/crate.webp?v=5',x:66,y:292,width:268,height:188,preserveAspectRatio:'xMidYMax meet'},cf);
 const drops=[];
 for(let i=0;i<7;i++){const x=118+(i%4)*56+(i>3?28:0)+rnd()*6,y=324-(i>3?12:0)+rnd()*4,g=mk('g',{},mg);use('mango',g);drops.push({g,x,y,d:i*.09,r:rnd()*90-45,s:.62+rnd()*.1});}
 // floaters
@@ -15,23 +15,23 @@ const fl=[],fg=$('floaters');
 [[-70,-10,.9],[0,55,1.2],[72,-20,1],[-20,-80,.8]].forEach((f,i)=>{const g=mk('g',{},fg);use('mango',g);fl.push({g,x:200+f[0]*1.25,y:260+f[1]*1.2,s:f[2]*1.6,ph:i*1.7,r:i*40});});
 // cubes
 const cg=$('cubes'),cubes=[];
-{const g=mk('g',{},cg);mk('image',{href:'assets/cubes.webp?v=3',x:-130,y:-86,width:260,height:172},g);cubes.push({g,tx:200,ty:416,a:0,v:50,d:0,r:0,s:1});}
+{const g=mk('g',{},cg);mk('image',{href:'assets/cubes.webp?v=5',x:-130,y:-86,width:260,height:172},g);cubes.push({g,tx:200,ty:416,a:0,v:50,d:0,r:0,s:1});}
 const art=$('art'),jar=$('jarG'),gsh=$('gshadow'),crateG=$('crateG'),word=$('word'),floor=$('floor'),bar=$('bar'),tiers=$('tiers'),dots=[...$('dots').children];
 const ch=[$('ch1'),$('ch2'),$('ch3')],track=$('track');
 function render(p){
  // zoom out crate
- const z=1+ (1-ease(seg(p,0,.12)))*2.1;
+ const z=1+ (1-ease(seg(p,0,.12)))*1.35;
  const lift=ease(seg(p,.46,.6))*-700;
  crateG.setAttribute('transform',`translate(200 ${440+lift}) scale(${z}) translate(-200 -440)`);
  gsh.setAttribute('opacity',(.15*(1-seg(p,.46,.52))));gsh.setAttribute('rx',140*z);
  // drops
  drops.forEach(d=>{const t=seg(p,.12+d.d*.45,.2+d.d*.45);const b=t<=0?0:bounce(t);const y=d.y-(1-b)*220;
-  d.g.setAttribute('opacity',t>0?1:0);d.g.setAttribute('transform',`translate(${d.x} ${y}) rotate(${d.r*(1-t)}) scale(${d.s})`);});
+  d.g.setAttribute('opacity',t>0?1:0);d.g.style.filter=(t>0&&t<1)?`blur(${((1-b)*2.4).toFixed(1)}px)`:'none';d.g.setAttribute('transform',`translate(${d.x} ${y}) rotate(${d.r*(1-t)}) scale(${d.s})`);});
  // word
  const wp=ease(seg(p,.34,.46)),wo=1-seg(p,.5,.58);
  word.style.opacity=wp*wo;word.style.transform=`translateY(${(1-wp)*40+ -seg(p,.46,.58)*160}px) scale(${.92+.08*wp})`;
  // floor wipe
- const fp=ease(seg(p,.44,.58));floor.style.transform=`translateY(${(1-fp)*100}%)`;
+ const fp=ease(seg(p,.44,.58));floor.style.transform=`translateY(${(1-fp)*100}%)`;floor.style.boxShadow=fp>.03?'0 -6px 40px rgba(50,0,0,.28)':'none';
  bar.classList.toggle('inv',fp>.7);
  // floaters
  const fin=ease(seg(p,.56,.66)),fout=seg(p,.74,.76);
