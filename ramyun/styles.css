@@ -657,3 +657,5 @@ body.is-loading .layer, body.is-loading .hero-stage .stage-pin > *:not(canvas) {
 .snd-toggle.on .snd-ico { opacity: 1; color: var(--amber); animation: sndp 1s ease-in-out infinite alternate; }
 @keyframes sndp { to { transform: scaleY(.6); } }
 html, body { overflow-x: clip; max-width: 100%; }
+.music-credit { margin: 14px 0 0; font-size: 10px; opacity: .55; letter-spacing: .04em; text-transform: none; }
+.music-credit a { color: inherit; text-decoration: underline; }

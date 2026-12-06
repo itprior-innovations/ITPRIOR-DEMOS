@@ -42,7 +42,7 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=48';
+    const FV = '?v=49';
     const path = i => (base.indexOf('hero/') > -1 && i >= 191 && i <= 270 ? 'assets/frames/hero-hq/' : (isMobile ? mobBase : base)) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
@@ -449,12 +449,12 @@
   const grid = $('#menuGrid'), full = $('#menuFull'), viewBar = $('#menuView'), chips = $('.menu-chips');
   if (!grid || !full) return;
   const PHOTOS = {
-    'Oreo Shake': 'assets/img/gen/oreo_shake.webp?v=48',
-    'Spicy Miso Ramen': 'assets/img/gen/spicy_miso_ramen.webp?v=48',
-    'Miso Ramen': 'assets/img/gen/miso_ramen.webp?v=48',
-    'Chili Garlic Ramen': 'assets/img/gen/chili_garlic_ramen.webp?v=48',
-    'Butter Shoyu Tare Ramen': 'assets/img/gen/butter_shoyu_tare_ramen.webp?v=48',
-    'Korean Spicy Ramen': 'assets/img/gen/korean_spicy_ramen.webp?v=48',
+    'Oreo Shake': 'assets/img/gen/oreo_shake.webp?v=49',
+    'Spicy Miso Ramen': 'assets/img/gen/spicy_miso_ramen.webp?v=49',
+    'Miso Ramen': 'assets/img/gen/miso_ramen.webp?v=49',
+    'Chili Garlic Ramen': 'assets/img/gen/chili_garlic_ramen.webp?v=49',
+    'Butter Shoyu Tare Ramen': 'assets/img/gen/butter_shoyu_tare_ramen.webp?v=49',
+    'Korean Spicy Ramen': 'assets/img/gen/korean_spicy_ramen.webp?v=49',
     'Cheese Miso Ramen': 'assets/img/gen/cheese_miso_ramen.webp',
     'Drunken Korean Spicy Ramen': 'assets/img/gen/drunken_korean_spicy_ramen.webp',
     'Kimchi Ramen': 'assets/img/gen/kimchi_ramen.webp',
@@ -609,33 +609,35 @@
 /* no background sound: force every media element silent */
 document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; });
 
-/* background music: CC0 "Chill (Loopable)" by Pro Sensory, starts on first tap/scroll, choice remembered */
+/* background music: "Senbazuru" by Kevin MacLeod (CC BY 3.0). On by default: muted autoplay at load, unmuted on first touch/scroll/click. Choice remembered. */
 (function () {
-  const KEY = 'ramyun-sound';
-  const a = new Audio('assets/audio/chill-loop.mp3?v=48');
-  a.loop = true; a.volume = 0.18; a.preload = 'none';
+  const KEY = 'ramyun-sound-v2';
+  const a = new Audio('assets/audio/senbazuru-loop.mp3?v=49');
+  a.loop = true; a.volume = 0.22; a.preload = 'auto';
   const btn = document.createElement('button');
   btn.className = 'snd-toggle'; btn.type = 'button';
   btn.innerHTML = '<span class="snd-ico"></span><span class="snd-txt mono"></span>';
   document.body.appendChild(btn);
   let want = localStorage.getItem(KEY) !== 'off';
-  const paint = playing => {
-    btn.classList.toggle('on', playing);
-    btn.setAttribute('aria-label', playing ? 'Turn sound off' : 'Turn sound on');
-    btn.querySelector('.snd-txt').textContent = playing ? 'SOUND ON' : 'SOUND OFF';
+  const paint = on => {
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+    btn.querySelector('.snd-txt').textContent = on ? 'SOUND ON' : 'SOUND OFF';
   };
-  const play = () => a.play().then(() => paint(true)).catch(() => paint(false));
-  paint(false);
-  const first = () => {
-    ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(e => removeEventListener(e, first, true));
-    if (want) play();
+  const evs = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll', 'click'];
+  const unmute = () => {
+    if (!want) return;
+    a.muted = false;
+    const r = a.play();
+    (r && r.then ? r : Promise.resolve()).then(() => { if (!a.paused && !a.muted) { paint(true); evs.forEach(e => removeEventListener(e, unmute, true)); } }).catch(() => {});
   };
-  ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(e => addEventListener(e, first, { capture: true, passive: true }));
-  if (want) play();
+  evs.forEach(e => addEventListener(e, unmute, { capture: true, passive: true }));
+  paint(want);
+  if (want) { a.muted = true; a.play().catch(() => {}); }
   btn.addEventListener('click', ev => {
-    ev.stopPropagation();
-    if (a.paused) { want = true; localStorage.setItem(KEY, 'on'); play(); }
-    else { want = false; localStorage.setItem(KEY, 'off'); a.pause(); paint(false); }
+    ev.stopPropagation(); ev.preventDefault();
+    if (want && !a.paused && !a.muted) { want = false; localStorage.setItem(KEY, 'off'); a.pause(); paint(false); }
+    else { want = true; localStorage.setItem(KEY, 'on'); a.muted = false; a.play().then(() => paint(true)).catch(() => paint(false)); }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); else if (want && a.currentTime > 0) play(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); else if (want) a.play().catch(() => {}); });
 })();
