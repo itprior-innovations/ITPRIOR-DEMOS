@@ -650,3 +650,9 @@ body.is-loading .layer, body.is-loading .hero-stage .stage-pin > *:not(canvas) {
 .dish-wish { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 12px 18px; font-size: 12px; letter-spacing: .1em; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
 .dish-wish .h { font-size: 18px; line-height: 1; color: var(--amber); }
 .dish-wish.on { border-color: var(--amber); background: var(--amber-soft); }
+
+.snd-toggle { position: fixed; left: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 60; display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 999px; background: rgba(14,12,10,.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); border: 1px solid var(--line); font-size: 10px; letter-spacing: .12em; cursor: pointer; }
+.snd-toggle.on { border-color: var(--amber); }
+.snd-ico { width: 14px; height: 12px; display: inline-block; background: linear-gradient(currentColor,currentColor) 0 50%/3px 4px no-repeat, linear-gradient(currentColor,currentColor) 5px 50%/3px 8px no-repeat, linear-gradient(currentColor,currentColor) 10px 50%/3px 12px no-repeat; opacity: .55; }
+.snd-toggle.on .snd-ico { opacity: 1; color: var(--amber); animation: sndp 1s ease-in-out infinite alternate; }
+@keyframes sndp { to { transform: scaleY(.6); } }
