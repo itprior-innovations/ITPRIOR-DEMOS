@@ -42,7 +42,7 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=55';
+    const FV = '?v=56';
     const path = i => (base.indexOf('hero/') > -1 && i >= 191 && i <= 270 ? 'assets/frames/hero-hq/' : (isMobile ? mobBase : base)) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
@@ -449,12 +449,12 @@
   const grid = $('#menuGrid'), full = $('#menuFull'), viewBar = $('#menuView'), chips = $('.menu-chips');
   if (!grid || !full) return;
   const PHOTOS = {
-    'Oreo Shake': 'assets/img/gen/oreo_shake.webp?v=55',
-    'Spicy Miso Ramen': 'assets/img/gen/spicy_miso_ramen.webp?v=55',
-    'Miso Ramen': 'assets/img/gen/miso_ramen.webp?v=55',
-    'Chili Garlic Ramen': 'assets/img/gen/chili_garlic_ramen.webp?v=55',
-    'Butter Shoyu Tare Ramen': 'assets/img/gen/butter_shoyu_tare_ramen.webp?v=55',
-    'Korean Spicy Ramen': 'assets/img/gen/korean_spicy_ramen.webp?v=55',
+    'Oreo Shake': 'assets/img/gen/oreo_shake.webp?v=56',
+    'Spicy Miso Ramen': 'assets/img/gen/spicy_miso_ramen.webp?v=56',
+    'Miso Ramen': 'assets/img/gen/miso_ramen.webp?v=56',
+    'Chili Garlic Ramen': 'assets/img/gen/chili_garlic_ramen.webp?v=56',
+    'Butter Shoyu Tare Ramen': 'assets/img/gen/butter_shoyu_tare_ramen.webp?v=56',
+    'Korean Spicy Ramen': 'assets/img/gen/korean_spicy_ramen.webp?v=56',
     'Cheese Miso Ramen': 'assets/img/gen/cheese_miso_ramen.webp',
     'Drunken Korean Spicy Ramen': 'assets/img/gen/drunken_korean_spicy_ramen.webp',
     'Kimchi Ramen': 'assets/img/gen/kimchi_ramen.webp',
@@ -609,10 +609,10 @@
 /* no background sound: force every media element silent */
 document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; });
 
-/* background music: "Senbazuru" by Kevin MacLeod (CC BY 3.0). On by default: muted autoplay at load, unmuted on first touch/scroll/click. Choice remembered. */
+/* background music: "Japanese Lofi HipHop Track" by pickentcode (CC0). On by default: muted autoplay at load, unmuted on first interaction. */
 (function () {
   const KEY = 'ramyun-sound-v2';
-  const a = new Audio('assets/audio/senbazuru-loop.mp3?v=55');
+  const a = new Audio('assets/audio/ramen-lofi-loop.mp3?v=56');
   a.loop = true; a.volume = 0.22; a.preload = 'auto';
   const btn = document.createElement('button');
   btn.className = 'snd-toggle'; btn.type = 'button';
