@@ -11,11 +11,11 @@ const cheese=[],leaves=[];
 const cg=$('cheese'),lg=$('leaves'),bk=$('bake');
 for(let i=0;i<9;i++){const a=i*2.4+rnd(),r=18+rnd()*52,x=Math.cos(a)*r,y=Math.sin(a)*r,s=.85+rnd()*.35;
  const g=el('g',{},cg);const W=44*s,Hh=30*s;
- el('image',{href:`assets/m${i%5}.webp?v=4`,x:-W/2,y:-Hh/2,width:W,height:Hh,preserveAspectRatio:'xMidYMid meet',transform:`rotate(${rnd()*360})`},g);
+ el('image',{href:`assets/m${i%5}.webp?v=5`,x:-W/2,y:-Hh/2,width:W,height:Hh,preserveAspectRatio:'xMidYMid meet',transform:`rotate(${rnd()*360})`},g);
  cheese.push({g,x,y,rot:rnd()*40-20,d:i*.09});}
 for(let i=0;i<7;i++){const a=i*2.1+1,r=14+rnd()*58,x=Math.cos(a)*r,y=Math.sin(a)*r;
  const g=el('g',{},lg);const W=30;
- el('image',{href:`assets/b${i%6}.webp?v=4`,x:-W/2,y:-W/2,width:W,height:W,preserveAspectRatio:'xMidYMid meet',transform:`rotate(${rnd()*360})`},g);
+ el('image',{href:`assets/b${i%6}.webp?v=5`,x:-W/2,y:-W/2,width:W,height:W,preserveAspectRatio:'xMidYMid meet',transform:`rotate(${rnd()*360})`},g);
  leaves.push({g,x,y,rot:rnd()*360,d:i*.1});}
 const sauce=$('sauce'),scr=$('scr');
 const pz=$('pz'),pizza=$('pizza'),red=$('red'),dark=$('dark'),c1=$('c1'),c2=$('c2'),c3=$('c3'),oven=$('oven'),card=$('card'),bar=document.querySelector('.bar'),dots=[...$('dots').children],tags=['t1','t2','t3','t4'].map($);
