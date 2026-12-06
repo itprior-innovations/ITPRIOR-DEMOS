@@ -42,7 +42,7 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=38';
+    const FV = '?v=39';
     const path = i => (base.indexOf('hero/') > -1 && i >= 191 && i <= 270 ? 'assets/frames/hero-hq/' : (isMobile ? mobBase : base)) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
@@ -361,7 +361,7 @@
     const r = story.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
     const t = 1 - clamp(r.top / innerHeight, 0, 1);
-    strip.style.transform = `translateX(${-t * 18}vw)`;
+    
   }, { passive: true });
 
   /* ---------- title reveals (menu / story / order) ---------- */

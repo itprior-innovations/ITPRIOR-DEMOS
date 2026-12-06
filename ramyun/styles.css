@@ -303,8 +303,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   line-height: 2.1; letter-spacing: .04em; color: var(--ink); opacity: .9;
   border-top: 1px solid var(--line); padding-top: 3vh;
 }
-.story-strip { display: flex; gap: 12px; margin-top: 7vh; overflow: hidden; }
-.story-strip img { flex: 0 0 42%; height: 200px; object-fit: cover; border: 1px solid var(--line); will-change: transform; }
+.story-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 7vh; padding-bottom: 6vh; }
+.story-strip img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); display: block; }
 
 /* ============================================================
    ORDER
@@ -391,7 +391,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .craft-track { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
   .craft-card { scroll-snap-align: center; height: min(60vh, 520px); }
   .story-cols { grid-template-columns: 1fr; }
-  .story-strip img { height: 130px; }
+  .story-strip { grid-template-columns: 1fr; gap: 10px; }
+  .story-strip img { aspect-ratio: 16 / 9; }
   .order-grid { grid-template-columns: 1fr; }
   .bowl-opts { grid-template-columns: 1fr; }
 }
