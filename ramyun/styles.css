@@ -656,3 +656,4 @@ body.is-loading .layer, body.is-loading .hero-stage .stage-pin > *:not(canvas) {
 .snd-ico { width: 14px; height: 12px; display: inline-block; background: linear-gradient(currentColor,currentColor) 0 50%/3px 4px no-repeat, linear-gradient(currentColor,currentColor) 5px 50%/3px 8px no-repeat, linear-gradient(currentColor,currentColor) 10px 50%/3px 12px no-repeat; opacity: .55; }
 .snd-toggle.on .snd-ico { opacity: 1; color: var(--amber); animation: sndp 1s ease-in-out infinite alternate; }
 @keyframes sndp { to { transform: scaleY(.6); } }
+html, body { overflow-x: clip; max-width: 100%; }

@@ -42,7 +42,7 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=47';
+    const FV = '?v=48';
     const path = i => (base.indexOf('hero/') > -1 && i >= 191 && i <= 270 ? 'assets/frames/hero-hq/' : (isMobile ? mobBase : base)) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
@@ -449,12 +449,12 @@
   const grid = $('#menuGrid'), full = $('#menuFull'), viewBar = $('#menuView'), chips = $('.menu-chips');
   if (!grid || !full) return;
   const PHOTOS = {
-    'Oreo Shake': 'assets/img/menu-oreo-shake.webp?v=47',
-    'Spicy Miso Ramen': 'assets/img/gen/spicy_miso_ramen.webp?v=47',
-    'Miso Ramen': 'assets/img/gen/miso_ramen.webp?v=47',
-    'Chili Garlic Ramen': 'assets/img/gen/chili_garlic_ramen.webp?v=47',
-    'Butter Shoyu Tare Ramen': 'assets/img/gen/butter_shoyu_tare_ramen.webp?v=47',
-    'Korean Spicy Ramen': 'assets/img/gen/korean_spicy_ramen.webp?v=47',
+    'Oreo Shake': 'assets/img/gen/oreo_shake.webp?v=48',
+    'Spicy Miso Ramen': 'assets/img/gen/spicy_miso_ramen.webp?v=48',
+    'Miso Ramen': 'assets/img/gen/miso_ramen.webp?v=48',
+    'Chili Garlic Ramen': 'assets/img/gen/chili_garlic_ramen.webp?v=48',
+    'Butter Shoyu Tare Ramen': 'assets/img/gen/butter_shoyu_tare_ramen.webp?v=48',
+    'Korean Spicy Ramen': 'assets/img/gen/korean_spicy_ramen.webp?v=48',
     'Cheese Miso Ramen': 'assets/img/gen/cheese_miso_ramen.webp',
     'Drunken Korean Spicy Ramen': 'assets/img/gen/drunken_korean_spicy_ramen.webp',
     'Kimchi Ramen': 'assets/img/gen/kimchi_ramen.webp',
@@ -612,7 +612,7 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
 /* background music: CC0 "Chill (Loopable)" by Pro Sensory, starts on first tap/scroll, choice remembered */
 (function () {
   const KEY = 'ramyun-sound';
-  const a = new Audio('assets/audio/chill-loop.mp3?v=47');
+  const a = new Audio('assets/audio/chill-loop.mp3?v=48');
   a.loop = true; a.volume = 0.18; a.preload = 'none';
   const btn = document.createElement('button');
   btn.className = 'snd-toggle'; btn.type = 'button';
