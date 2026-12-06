@@ -630,7 +630,7 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
 (function () {
   const KEY = 'ramyun-sound';
   const a = document.createElement('audio');
-  a.innerHTML = '<source src="assets/audio/senbazuru-loop.m4a?v=2" type="audio/mp4"><source src="assets/audio/senbazuru-loop.mp3?v=2" type="audio/mpeg">';
+  a.innerHTML = '<source src="assets/audio/senbazuru-loop.m4a?v=3" type="audio/mp4"><source src="assets/audio/senbazuru-loop.mp3?v=3" type="audio/mpeg">';
   window.__bgm = a;
   a.loop = true; a.volume = 0.5; a.preload = 'auto';
   const btn = document.createElement('button');
