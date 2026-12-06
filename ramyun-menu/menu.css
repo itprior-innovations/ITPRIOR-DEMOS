@@ -46,4 +46,4 @@ button{font:inherit;color:inherit;cursor:pointer}svg{fill:none;stroke:currentCol
 
 /* header hidden: sticky stack sits flush at the top, fully opaque */
 .top.hide ~ .vfbar{top:0}
-.top.hide ~ .tabs{top:47px}
+.top.hide ~ .tabs{top:51px}
