@@ -8,6 +8,7 @@ const T=[
  {k:'INDIGO',n:'Indigo Trail',d:'Grippy lugs for wet city streets.',tag:'Go where the road ends',bg:'#141036',bg2:'#2b2a7a',ink:'#e8e6ff',upper:'#8f94b8',accent:'#2c2a66',cap:'#1c1a45',sole:'#0f0e26',lace:'#e8e6ff',tongue:'#5d62a0',outline:'#9a9bff44',pbg:'radial-gradient(circle at 35% 30%,#9a98d0,#3a3a82)',shape:'stone'},
  {k:'NOIR',n:'Noir Gold',d:'All-black leather, gold detail.',tag:'After dark',bg:'#0b0a07',bg2:'#262012',cb:'#c9a24a',cc:'#0b0a07',ink:'#f6e7b4',upper:'#17140f',accent:'#c9a24a',cap:'#0c0b09',sole:'#c9a24a',lace:'#c9a24a',tongue:'#2a251b',outline:'#c9a24a55',pbg:'radial-gradient(circle at 35% 30%,#ffe9a0,#a47a20)',shape:'ring'}
 ];
+const IMG=['sn_lime','sn_ember','sneaker_white','sn_blossom','sn_indigo','sn_noir'];IMG.forEach(n=>{new Image().src='assets/'+n+'.webp?v=4'});
 const SZ=['6','7','8','9','10','11'];
 const sw=$('sw'),sizes=$('sizes'),props=$('props');
 T.forEach((t,i)=>{const b=document.createElement('button');b.className='sw';b.style.background=t.upper;b.setAttribute('aria-label',t.n);b.onclick=()=>set(i);sw.appendChild(b)});
@@ -29,6 +30,7 @@ function set(i,quiet){i=(i+T.length)%T.length;if(i===cur)return;cur=i;const t=T[
  st.style.background=`radial-gradient(90% 60% at 50% 42%,${t.bg2},${t.bg})`;
  $('wtxt').textContent=t.k;$('name').textContent=t.n;$('desc').textContent=t.d;$('tag').textContent=t.tag;$('n').textContent='0'+(i+1);
  document.querySelector('.cta').style.cssText=`background:${t.cb||t.upper};color:${t.cc||t.bg}`;
+ $('shoe').src='assets/'+IMG[i]+'.webp?v=4';
  fit();
  [...sw.children].forEach((b,j)=>b.classList.toggle('on',j===i));
  buildProps(t);

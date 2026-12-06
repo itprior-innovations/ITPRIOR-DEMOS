@@ -2,37 +2,19 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Padam Sneakers | six colourways demo</title>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head><body>
 <div id="stage" data-t="0">
   <header class="bar"><b class="logo">PADAM</b><span class="count"><i id="n">01</i> / 06</span></header>
   <div class="word" id="word"><span id="wtxt">LIME</span></div>
   <div class="props" id="props"></div>
   <div class="shoewrap" id="shoewrap">
-  <svg id="shoe" viewBox="0 0 400 200" aria-label="sneaker">
-    <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
-    <linearGradient id="soleG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
-    <clipPath id="up"><path id="upper" d="M40 142 L44 100 Q50 72 90 64 L128 58 L158 38 Q192 28 216 52 L242 82 Q300 94 350 120 Q384 130 378 146 Z"/></clipPath></defs>
-    <ellipse cx="205" cy="186" rx="170" ry="9" fill="#000" opacity=".28" style="filter:blur(5px)"/>
-    <path d="M28 146 Q20 172 62 178 L338 178 Q388 176 384 146 L372 140 L42 140 Z" class="sole"/>
-    <path d="M28 146 Q20 172 62 178 L338 178 Q388 176 384 146 L372 140 L42 140 Z" fill="url(#soleG)"/>
-    <path d="M40 160 L372 160" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
-    <g clip-path="url(#up)">
-      <rect x="30" y="20" width="360" height="130" class="upper"/>
-      <path d="M30 150 L44 92 Q60 70 92 62 L106 130 L96 150Z" class="accent"/>
-      <path d="M296 96 Q352 108 380 138 L330 146 L296 112Z" class="cap"/>
-      <path d="M120 128 Q190 100 300 118" fill="none" class="accentS" stroke-width="9" stroke-linecap="round"/>
-      <rect x="30" y="20" width="360" height="130" fill="url(#shade)"/>
-    </g>
-    <path d="M128 58 L158 34 Q176 28 186 42 L152 66Z" class="tongue"/>
-    <g class="lace" stroke-width="4" stroke-linecap="round"><path d="M150 72 L178 56"/><path d="M164 82 L192 64"/><path d="M180 92 L208 74"/><path d="M196 100 L224 84"/></g>
-    <path d="M92 64 Q108 52 128 58 L124 74 Q106 66 96 76Z" fill="#000" opacity=".55"/>
-  </svg></div>
+  <img id="shoe" alt="sneaker" src="assets/sn_lime.webp?v=4" width="854" height="391"></div>
   <div class="meta"><small class="tag" id="tag">Road. Court. Anywhere.</small><h1 id="name">Lime Raider</h1><p id="desc">Low-cut runner, light foam sole.</p></div>
   <div class="swatches" id="sw"></div>
   <aside class="buy" id="buy"><div class="sizes" id="sizes"></div><button class="cta" id="cta">Add to bag</button><small>Demo only. No payments.</small></aside>
   <div class="hint" id="hint">Swipe or tap a colour</div>
 </div>
 <div class="toast" id="toast">Demo: checkout is disabled.</div>
-<script src="main.js?v=3"></script>
+<script src="main.js?v=4"></script>
 </body></html>

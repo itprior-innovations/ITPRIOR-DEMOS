@@ -8,7 +8,7 @@ body{background:#000;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-
 .word{position:absolute;left:0;right:0;top:12svh;text-align:center;z-index:1;pointer-events:none;overflow:hidden;white-space:nowrap}
 .word span{display:inline-block;font-weight:900;font-size:36vw;line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--outline);font-family:Impact,'Arial Black',system-ui,sans-serif;text-transform:uppercase;transition:-webkit-text-stroke-color .9s}
 .shoewrap{position:absolute;z-index:4;left:50%;top:31svh;width:min(94vw,760px);margin-left:calc(min(94vw,760px)/-2);will-change:transform}
-#shoe{width:100%;display:block;transform:rotate(-9deg);filter:drop-shadow(0 18px 18px #0006)}
+#shoe{width:100%;height:auto;display:block;transform:rotate(-6deg);filter:drop-shadow(0 22px 18px #0006)}
 .props{position:absolute;inset:0;z-index:3;pointer-events:none}
 .p{position:absolute;background:var(--pbg);border-radius:50%;opacity:.9;transition:background .9s}
 .meta{position:absolute;z-index:6;left:20px;top:58svh}
@@ -29,4 +29,4 @@ body{background:#000;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-
 @keyframes pin{from{transform:translateY(60px) scale(.3);opacity:0}}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .p{animation:fl 4s ease-in-out infinite}
-@media(min-width:800px){.shoewrap{top:26vh;width:min(60vw,820px);margin-left:calc(min(60vw,820px)/-2)}.word{top:8vh}.meta{left:5vw;top:auto;bottom:16vh}.meta h1{font-size:48px;max-width:none}.buy{left:auto;right:4vw;bottom:auto;top:30vh;width:220px}.swatches{bottom:7vh}.hint{top:auto;bottom:7vh;right:5vw;max-width:none}#stage{touch-action:auto}.meta p{font-size:15px}}
+@media(min-width:800px){.shoewrap{top:24vh;width:min(44vw,640px);margin-left:calc(min(44vw,640px)/-2)}.word{top:8vh}.meta{left:5vw;top:auto;bottom:16vh}.meta h1{font-size:48px;max-width:none}.buy{left:auto;right:4vw;bottom:auto;top:30vh;width:220px}.swatches{bottom:7vh}.hint{top:auto;bottom:7vh;right:5vw;max-width:none}#stage{touch-action:auto}.meta p{font-size:15px}}
