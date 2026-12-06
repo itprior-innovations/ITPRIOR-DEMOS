@@ -200,7 +200,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ============================================================
    BUILD YOUR RAMEN
    ============================================================ */
-.menu { padding: 16vh 28px 12vh; background: var(--bg); position: relative; }
+.menu { padding: 16vh 28px 6vh; background: var(--bg); position: relative; }
 .menu-head { margin-bottom: 6vh; }
 .menu-title { font-size: clamp(42px, 6.5vw, 100px); line-height: .95; margin-top: 1.5vh; }
 .menu-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; max-width: 1200px; }
@@ -434,10 +434,10 @@ body.is-loading { overflow: hidden; }
 /* ---------- real menu (RAMYUN by Just Thai) ---------- */
 .menu-real { color: var(--dim); margin-top: 2vh; letter-spacing: .18em; }
 .menu-chips {
-  display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px; margin: 3vh 0 14px;
+  display: flex; gap: 8px; overflow-x: auto; padding: 12px 28px 14px; margin: 3vh -28px 0;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  position: sticky; top: calc(var(--head-h) - 1px); z-index: 30;
-  background: var(--bg); border-bottom: 1px solid var(--line);
+  position: sticky; top: var(--chips-top, calc(var(--head-h) - 1px)); transition: top .4s ease; z-index: 30;
+  background: var(--bg); box-shadow: 0 -2px 0 var(--bg), 0 2px 0 var(--bg); border-bottom: 1px solid var(--line);
 }
 .menu-chips::-webkit-scrollbar { display: none; }
 .menu-chips a {
@@ -578,3 +578,28 @@ body.is-loading { overflow: hidden; }
 @media (max-aspect-ratio:1/1){.sim-l{display:none}.sim-p{display:block}}
 .simmer-stage .tare-sub{text-shadow:0 1px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.85)}
 @media (min-aspect-ratio:1/1){.simmer-stage .shade{background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,0) 62%),linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0) 40%)}}
+
+.menu-grid { margin-top: 14px; }
+.menu-full { margin-top: 14px; }
+.mtile.noimg { background: radial-gradient(circle at 50% 42%, rgba(237,27,36,.10), rgba(20,16,14,1) 70%); }
+
+/* ===== v31 loader: glassmorphism, one centered stack, opaque to the page behind ===== */
+.preloader { background: #0a0807; overflow: hidden; transition: opacity .45s ease, visibility .45s; }
+.preloader::before { content: ''; position: absolute; inset: -6%; background: linear-gradient(180deg, rgba(10,8,7,.35), rgba(10,8,7,.7)), url('assets/img/bowl-tonkotsu.jpg') center / cover no-repeat; filter: blur(14px) saturate(1.15); transform: scale(1.08); }
+.preloader .loader-inner {
+  position: relative; z-index: 1; width: min(86vw, 380px); padding: 34px 26px 28px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); border-radius: 22px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25); backdrop-filter: blur(22px) saturate(1.25);
+}
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) { .preloader .loader-inner { background: rgba(24,18,16,.88); } }
+.preloader .loader-logo { width: 96px; height: 96px; margin: 0 0 18px; }
+.preloader .loader-logo svg { width: 100%; height: 100%; display: block; }
+.preloader .loader-brand { order: 2; font-size: clamp(44px, 14vw, 64px); margin: 0 0 10px; }
+.preloader .loader-kick { order: 3; margin: 0; font-size: 10px; letter-spacing: .22em; line-height: 1.6; color: rgba(239,232,220,.7); }
+.preloader .loader-rail { order: 4; width: 100%; height: 2px; margin: 22px 0 12px; background: rgba(255,255,255,.18); border-radius: 2px; overflow: hidden; }
+.preloader .loader-pct { order: 5; }
+body.is-loading .layer, body.is-loading .hero-stage .stage-pin > *:not(canvas) { opacity: 0 !important; visibility: hidden !important; }
+.preloader .loader-kick { letter-spacing: .14em; white-space: nowrap; font-size: 9.5px; }
+@media (max-width: 700px) { .mtile-cat { display: none; } }

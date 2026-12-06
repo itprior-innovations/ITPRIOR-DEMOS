@@ -17,6 +17,7 @@
     bar.style.width = (scrollY / max * 100) + '%';
     const y = scrollY;
     head.classList.toggle('is-hidden', y > 140 && y > lastY && !head.classList.contains('nav-open'));
+    document.documentElement.style.setProperty('--chips-top', head.classList.contains('is-hidden') ? '0px' : 'calc(var(--head-h) - 1px)');
     lastY = y;
   }, { passive: true });
 
@@ -41,7 +42,7 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=29';
+    const FV = '?v=32';
     const path = i => (isMobile ? mobBase : base) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
@@ -75,8 +76,8 @@
       if (i >= 270 && cA < 1) {
         // portrait splash: scale to the dish (not the whole 16:9 frame) so it fills the phone width
         const k = im.naturalWidth / 1280;
-        const s = (cw * 0.98) / (731 * k);
-        ctx.drawImage(im, cw / 2 - 638 * k * s, ch * 0.46 - 360 * k * s, im.naturalWidth * s, im.naturalHeight * s);
+        const s = (cw * 0.88) / (748 * k);
+        ctx.drawImage(im, cw / 2 - 639 * k * s, ch * 0.46 - 360 * k * s, im.naturalWidth * s, im.naturalHeight * s);
       } else if (i >= 270 || (steamBlack && cA < 1.4)) {
         // splash frames (baked on black) always fit; the pure-black steam clip fits on portrait
         const s = Math.min(cw / im.naturalWidth, ch / im.naturalHeight);
@@ -484,26 +485,11 @@
     'Soya Garlic Ramen': 'assets/img/gen/soya_garlic_ramen.webp',
     'Chili Bean Ramen': 'assets/img/gen/chili_bean_ramen.webp',
     'Spicy Thai Ramen': 'assets/img/gen/spicy_thai_ramen.webp',
-    'Korean Spicy Ramen': 'assets/img/ig/ap03-crop.jpg',
-    'Drunken Korean Spicy Ramen': 'assets/img/g3-chashu.jpg',
-    'Kimchi Ramen': 'assets/img/ig/09.jpg',
     'Butter Shoyu Tare Ramen': 'assets/img/g8-tare.jpg',
     'Miso Ramen': 'assets/img/bowl-tonkotsu.jpg',
     'Spicy Miso Ramen': 'assets/img/bowl-spicy.jpg',
-    'Cheese Miso Ramen': 'assets/img/ig/07.jpg',
-    'Makhani Ramen': 'assets/img/g7-broth.jpg',
     'Chili Garlic Ramen': 'assets/img/g5-chili.jpg',
-    'Sichuan Ramen': 'assets/img/ing-5.jpg',
-    'Thai Ramen': 'assets/img/craft-broth.jpg',
-    'Red Curry Ramen': 'assets/img/g4-scallion.jpg',
-    'Seoul Cheese Pull Maggie': 'assets/img/g6-noodles.jpg',
-    'Korean Street Style Maggie': 'assets/img/g2-egg.jpg',
-    'Steam Momo': 'assets/img/ig/ap02.jpg',
-    'Fried Momo': 'assets/img/ig/ap02.jpg',
-    'Tibetan Thukpa Soup': 'assets/img/craft-noodles.jpg',
-    'Kit Kat Shake': 'assets/img/ig/ap01.jpg',
-    'Oreo Shake': 'assets/img/ig/ap04.jpg',
-    'Iced Matcha Latte': 'assets/img/ig/10.jpg',
+    'Oreo Shake': 'assets/img/ig/ap01.jpg',
   };
   const GLYPHS = { 'm-korean': '韓', 'm-japanese': '日', 'm-indo': '印', 'm-chinese': '中', 'm-thai': '泰', 'm-maggie': '麺', 'm-bao': '包', 'm-curries': '飯', 'm-corndog': '棒', 'm-soup': '汁', 'm-momo': '餃', 'm-dumpling': '点', 'm-shakes': '乳', 'm-coffee': '珈', 'm-matcha': '茶', 'm-extras': '＋' };
   const CATS = { 'm-korean': 'KOREAN', 'm-japanese': 'JAPANESE', 'm-indo': 'INDO', 'm-chinese': 'CHINESE', 'm-thai': 'THAI', 'm-maggie': 'MAGGIE', 'm-bao': 'OPEN BAO', 'm-curries': 'THAI CURRIES', 'm-corndog': 'CORNDOG', 'm-soup': 'SOUP', 'm-momo': 'MOMO', 'm-dumpling': 'DUMPLINGS', 'm-shakes': 'SHAKES', 'm-coffee': 'COLD COFFEE', 'm-matcha': 'MATCHA', 'm-extras': 'EXTRAS' };
