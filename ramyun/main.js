@@ -42,7 +42,7 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=39';
+    const FV = '?v=41';
     const path = i => (base.indexOf('hero/') > -1 && i >= 191 && i <= 270 ? 'assets/frames/hero-hq/' : (isMobile ? mobBase : base)) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
@@ -448,70 +448,27 @@
   const grid = $('#menuGrid'), full = $('#menuFull'), viewBar = $('#menuView'), chips = $('.menu-chips');
   if (!grid || !full) return;
   const PHOTOS = {
-    'Cheese Miso Ramen': 'assets/img/gen/cheese_miso_ramen.webp',
-    'Drunken Korean Spicy Ramen': 'assets/img/gen/drunken_korean_spicy_ramen.webp',
-    'Kimchi Ramen': 'assets/img/gen/kimchi_ramen.webp',
-    'Korean Spicy Ramen': 'assets/img/gen/korean_spicy_ramen.webp',
-    'Korean Street Style Maggie': 'assets/img/gen/korean_street_style_maggie.webp',
-    'Makhani Ramen': 'assets/img/gen/makhani_ramen.webp',
-    'Red Curry Ramen': 'assets/img/gen/red_curry_ramen.webp',
-    'Seoul Cheese Pull Maggie': 'assets/img/gen/seoul_cheese_pull_maggie.webp',
-    'Sichuan Ramen': 'assets/img/gen/sichuan_ramen.webp',
-    'Thai Ramen': 'assets/img/gen/thai_ramen.webp',
-    'Blueberry Matcha Latte': 'assets/img/gen/blueberry_matcha_latte.webp',
-    'Ginger Matcha Fizz': 'assets/img/gen/ginger_matcha_fizz.webp',
-    'Mango Matcha Latte': 'assets/img/gen/mango_matcha_latte.webp',
-    'Raspberry Matcha Latte': 'assets/img/gen/raspberry_matcha_latte.webp',
-    'Strawberry Matcha Latte': 'assets/img/gen/strawberry_matcha_latte.webp',
-    'Coconut Strawberry Matcha Cloud': 'assets/img/gen/coconut_strawberry_matcha_cloud.webp',
-    'Matcha Cranberry Tonic': 'assets/img/gen/matcha_cranberry_tonic.webp',
-    'Coconut Mango Matcha Cloud': 'assets/img/gen/coconut_mango_matcha_cloud.webp',
-    'Coconut Matcha': 'assets/img/gen/coconut_matcha.webp',
-    'Caramel Cold Coffee': 'assets/img/gen/caramel_cold_coffee.webp',
-    'Hazelnut Cold Coffee': 'assets/img/gen/hazelnut_cold_coffee.webp',
-    '2 Dumplings': 'assets/img/gen/2_dumplings.webp',
-    '4 Dumplings': 'assets/img/gen/4_dumplings.webp',
-    'Blueberry Shake': 'assets/img/gen/blueberry_shake.webp',
-    'Brownie Overloaded': 'assets/img/gen/brownie_overloaded.webp',
-    'Chilli Garlic Momo': 'assets/img/gen/chilli_garlic_momo.webp',
-    'Chocolate Shake': 'assets/img/gen/chocolate_shake.webp',
-    'Classic Cold Coffee': 'assets/img/gen/classic_cold_coffee.webp',
-    'Kurkure Momo': 'assets/img/gen/kurkure_momo.webp',
-    'Nutella Shake': 'assets/img/gen/nutella_shake.webp',
-    'Schezwan Momo': 'assets/img/gen/schezwan_momo.webp',
-    'Strawberry Shake': 'assets/img/gen/strawberry_shake.webp',
-    'Thai Green Curry Combo': 'assets/img/gen/thai_green_curry_combo.webp',
-    'Thai Red Curry Combo': 'assets/img/gen/thai_red_curry_combo.webp',
-    'Thai Yellow Curry Combo': 'assets/img/gen/thai_yellow_curry_combo.webp',
-    'Chilli Garlic Maggie': 'assets/img/gen/chilli_garlic_maggie.webp',
-    'Makhani Cheese Maggie': 'assets/img/gen/makhani_cheese_maggie.webp',
-    'Cheesy Chicken Bao': 'assets/img/gen/cheesy_chicken_bao.webp',
-    'Cheesy Tofu Bao': 'assets/img/gen/cheesy_tofu_bao.webp',
-    'Dumplings Soup': 'assets/img/gen/dumplings_soup.webp',
-    'Mozzarella Korean Corndog': 'assets/img/gen/mozzarella_korean_corndog.webp',
-    'Spicy Chicken Bao': 'assets/img/gen/spicy_chicken_bao.webp',
-    'Spicy Prawns Bao': 'assets/img/gen/spicy_prawns_bao.webp',
-    'Basil Bomb Ramen': 'assets/img/gen/basil_bomb_ramen.webp',
-    'Butter Garlic Maggie': 'assets/img/gen/butter_garlic_maggie.webp',
-    'Cheesy Veg Bao': 'assets/img/gen/cheesy_veg_bao.webp',
-    'Classic Maggie': 'assets/img/gen/classic_maggie.webp',
-    'Schezwan Maggie': 'assets/img/gen/schezwan_maggie.webp',
-    'Spicy Veg Bao': 'assets/img/gen/spicy_veg_bao.webp',
-    'Butter Korean Spicy Ramen': 'assets/img/gen/butter_korean_spicy_ramen.webp',
-    'Cheese Korean Spicy Ramen': 'assets/img/gen/cheese_korean_spicy_ramen.webp',
-    'Cheese Kimchi Ramen': 'assets/img/gen/cheese_kimchi_ramen.webp',
-    'Butter Miso Ramen': 'assets/img/gen/butter_miso_ramen.webp',
-    'Cheddar Makhani Ramen': 'assets/img/gen/cheddar_makhani_ramen.webp',
-    'Soya Garlic Ramen': 'assets/img/gen/soya_garlic_ramen.webp',
-    'Chili Bean Ramen': 'assets/img/gen/chili_bean_ramen.webp',
-    'Spicy Thai Ramen': 'assets/img/gen/spicy_thai_ramen.webp',
-    'Butter Shoyu Tare Ramen': 'assets/img/g8-tare.jpg',
-    'Miso Ramen': 'assets/img/bowl-tonkotsu.jpg',
-    'Spicy Miso Ramen': 'assets/img/bowl-spicy.jpg',
-    'Chili Garlic Ramen': 'assets/img/g5-chili.jpg',
+    'Korean Spicy Ramen': 'assets/img/menu-korean-spicy.webp',
+    'Oreo Shake': 'assets/img/menu-oreo-shake.webp',
   };
   const GLYPHS = { 'm-korean': '韓', 'm-japanese': '日', 'm-indo': '印', 'm-chinese': '中', 'm-thai': '泰', 'm-maggie': '麺', 'm-bao': '包', 'm-curries': '飯', 'm-corndog': '棒', 'm-soup': '汁', 'm-momo': '餃', 'm-dumpling': '点', 'm-shakes': '乳', 'm-coffee': '珈', 'm-matcha': '茶', 'm-extras': '＋' };
   const CATS = { 'm-korean': 'KOREAN', 'm-japanese': 'JAPANESE', 'm-indo': 'INDO', 'm-chinese': 'CHINESE', 'm-thai': 'THAI', 'm-maggie': 'MAGGIE', 'm-bao': 'OPEN BAO', 'm-curries': 'THAI CURRIES', 'm-corndog': 'CORNDOG', 'm-soup': 'SOUP', 'm-momo': 'MOMO', 'm-dumpling': 'DUMPLINGS', 'm-shakes': 'SHAKES', 'm-coffee': 'COLD COFFEE', 'm-matcha': 'MATCHA', 'm-extras': 'EXTRAS' };
+  const BLURB = { 'm-korean': 'Korean fire: gochujang heat, slow broth, springy noodles.', 'm-japanese': 'Japanese craft: shoyu, miso and butter over a deep, long-simmered broth.', 'm-indo': 'Indo comfort: makhani richness and masala spice in a ramen bowl.', 'm-chinese': 'Chinese wok: Sichuan heat and soya garlic, tossed hot.', 'm-thai': 'Thai soul: basil, red curry and chilli, bright and fragrant.', 'm-maggie': 'Street-style Maggie, loaded and cooked to order.', 'm-bao': 'Soft open bao with a hot, generous filling.', 'm-curries': 'Thai curry combo with rice, made fresh.', 'm-corndog': 'Korean corndog, crisp outside, cheese pull inside.', 'm-soup': 'A hot, comforting bowl of soup.', 'm-momo': 'Momos made to order, steamed or fried.', 'm-dumpling': 'Dumplings, served hot with dip.' };
+  const dlg = document.createElement('div'); dlg.className = 'dish-pop'; dlg.hidden = true; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
+  dlg.innerHTML = '<div class="dish-card"><button class="dish-x" aria-label="Close">&times;</button><div class="dish-media"></div><div class="dish-body"><p class="mono dish-cat"></p><h3 class="dish-name"></h3><p class="dish-desc"></p><div class="dish-row"><span class="mono dish-price"></span><button class="dish-add mono" type="button">ADD TO ORDER (DEMO)</button></div><p class="mono dish-fine">Demo site. No orders are placed.</p></div></div>';
+  document.body.appendChild(dlg);
+  const closeDish = () => { dlg.hidden = true; document.body.classList.remove('dish-open'); };
+  function openDish(name, price, id, flag) {
+    const dm = dlg.querySelector('.dish-media'); dm.innerHTML = PHOTOS[name] ? `<img src="${PHOTOS[name]}" alt="${name}">` : ''; dlg.querySelector('.dish-card').classList.toggle('nophoto', !PHOTOS[name]);
+    dlg.querySelector('.dish-cat').textContent = (CATS[id] || '') + (flag ? ' ' + flag : '');
+    dlg.querySelector('.dish-name').textContent = name;
+    dlg.querySelector('.dish-desc').textContent = BLURB[id] || '';
+    dlg.querySelector('.dish-price').textContent = price;
+    dlg.hidden = false; document.body.classList.add('dish-open');
+    dlg.querySelector('.dish-x').focus();
+  }
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.dish-x')) closeDish(); if (e.target.closest('.dish-add')) { const b = e.target.closest('.dish-add'); b.textContent = 'DEMO ONLY - NOT ADDED'; setTimeout(() => b.textContent = 'ADD TO ORDER (DEMO)', 1600); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeDish(); });
   const frag = document.createDocumentFragment();
   full.querySelectorAll('.mcat').forEach(cat => {
     const id = cat.id;
@@ -525,16 +482,14 @@
       const flag = li.classList.contains('star') ? '★' : (li.classList.contains('hot') ? '🔥' : '');
       t.innerHTML = (PHOTOS[name]
         ? `<span class="mtile-img"><img src="${PHOTOS[name]}" alt="${name}" loading="lazy"></span>`
-        : `<span class="mtile-glyph">${GLYPHS[id] || '品'}</span>`)
+        : '')
         + `<span class="mtile-cat mono">${CATS[id] || ''}</span>`
         + (price ? `<span class="mtile-price mono">${price}</span>` : '')
         + `<span class="mtile-name">${name}</span>`
         + (flag ? `<span class="mtile-flag">${flag}</span>` : '');
-      t.addEventListener('click', () => {
-        setView('list');
-        selectCat(id);
-        requestAnimationFrame(() => viewBar.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-      });
+      t.addEventListener('click', () => openDish(name, price, id, flag));
+      li.style.cursor = 'pointer';
+      li.addEventListener('click', () => openDish(name, price, id, flag));
       frag.appendChild(t);
     });
   });
@@ -582,3 +537,6 @@
   selectCat('all');
   setView('grid');
 })();
+
+/* no background sound: force every media element silent */
+document.querySelectorAll('video,audio').forEach(m => { m.muted = true; m.volume = 0; });
