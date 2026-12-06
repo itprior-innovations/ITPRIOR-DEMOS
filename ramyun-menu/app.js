@@ -48,7 +48,7 @@ $('#qx').addEventListener('click',function(){$('#q').value='';$('#search').hidde
 function filt(v){v=v.trim().toLowerCase();document.querySelectorAll('.it').forEach(function(el){var c=M.filter(function(x){return x.id===el.dataset.c})[0];var n=c.items[+el.dataset.i].n.toLowerCase();el.style.display=!v||n.indexOf(v)>-1?'':'none'});secs.forEach(function(s){s.style.display=[].some.call(s.querySelectorAll('.it'),function(e){return e.style.display!=='none'})?'':'none'})}
 $('#q').addEventListener('input',function(){filt(this.value)});
 /* music: on by default, unmutes on first interaction */
-var a=new Audio('assets/audio/senbazuru-loop.mp3?v=1');a.loop=true;a.volume=.22;a.preload='auto';
+var a=new Audio('assets/audio/ramen-lofi-loop.mp3?v=2');a.loop=true;a.volume=.22;a.preload='auto';
 var want=localStorage.getItem('rm-snd')!=='off',sb=$('#snd');
 function pt(on){sb.classList.toggle('on',on)}
 var ev=['pointerdown','touchstart','keydown','scroll','click'];
