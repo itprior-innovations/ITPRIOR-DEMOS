@@ -80,3 +80,10 @@ img,video{display:block}
   .amen{grid-template-columns:1fr 1fr}
   .wa{width:46px;height:46px}
 }
+
+/* 360px audit fixes */
+@media (max-width:700px){
+  .nav{padding:10px 14px}
+  .nav .nav-links{display:none}
+  .tower-copy .mono{font-size:10px;padding:0 20px;white-space:normal}
+}
