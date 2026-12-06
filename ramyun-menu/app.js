@@ -2,7 +2,7 @@
 'use strict';
 var $=function(s){return document.querySelector(s)};
 var M=window.MENU,picks={},cur=null;
-var num=function(p){return parseInt(String(p).replace(/[^0-9]/g,''),10)||0};
+var num=function(p){var m=String(p).match(/\d[\d,]*/);return m?parseInt(m[0].replace(/,/g,''),10):0};
 var money=function(n){return '\u20b9'+n};
 var heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>';
 var list=$('#list'),tabs=$('#tabs');
