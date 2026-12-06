@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fornace Pizza | scroll demo</title>
+<meta name="theme-color" content="#f4efe3">
+<link rel="stylesheet" href="styles.css?v=6">
+</head><body>
+<header class="bar"><a class="logo" href="#">FORNACE</a><nav><a>Our craft</a><a>Menu</a><a class="btn sm" id="topOrder">Order now</a></nav></header>
+<main id="track"><section id="stage">
+  <div class="panel red" id="red"></div>
+  <div class="panel dark" id="dark"></div>
+  <div class="copy" id="c1"><h1>Great dough<br>starts here.</h1><p>Slow-fermented for 48 hours.<br>Nothing rushed.</p><a class="btn ghost">Discover the craft</a></div>
+  <div class="copy light" id="c2"><span class="eyebrow">Section two</span><h2>Made of<br>good things.</h2><p>Ripe tomatoes. Fresh mozzarella. Basil.</p></div>
+  <div class="copy light" id="c3"><span class="eyebrow">Section three</span><h2>Your next<br>great pizza.</h2><p>Stone-baked. Ready when you are.</p></div>
+  <div class="oven" id="oven"><div class="glow"></div></div>
+  <svg id="pizza" viewBox="-130 -130 260 260" aria-hidden="true">
+    <defs>
+      <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" values="0 0 0 0 .55  0 0 0 0 .38  0 0 0 0 .2  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <radialGradient id="doughG" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fbf6ea"/><stop offset=".55" stop-color="#eadcc0"/><stop offset="1" stop-color="#c9b48d"/></radialGradient>
+      <radialGradient id="baseG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ecd9b4"/><stop offset=".86" stop-color="#e2c895"/><stop offset="1" stop-color="#d0a869"/></radialGradient>
+      <radialGradient id="cheeseG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#efe6cf"/></radialGradient>
+      <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f9a3f"/><stop offset="1" stop-color="#2c6b2a"/></linearGradient>
+      <radialGradient id="shade" cx="50%" cy="50%" r="50%"><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
+    </defs>
+    <ellipse id="shadow" cx="0" cy="112" rx="88" ry="12" fill="#000" opacity=".22" filter="blur(6px)"/>
+    <g id="pz">
+      <image id="dough" href="assets/dough.webp?v=6" x="-102" y="-76" width="204" height="152" preserveAspectRatio="xMidYMid meet"/>
+      <g id="flour" style="display:none"></g>
+      <g id="flat" opacity="0"><image href="assets/pizza_base.webp?v=6" x="-102" y="-100" width="204" height="200"/></g>
+      <clipPath id="sc"><circle id="scr" r="0"/></clipPath><image id="sauce" clip-path="url(#sc)" href="assets/sauce.webp?v=6" x="-102" y="-100" width="204" height="200"/>
+      <g id="build"><g id="cheese"></g><g id="leaves"></g></g>
+      <image id="bake" opacity="0" href="assets/pizza_baked.webp?v=6" x="-104" y="-102" width="208" height="204"/>
+      
+    </g>
+  </svg>
+  <div class="tag" id="t1">Hand-stretched</div><div class="tag r" id="t2">San Marzano</div><div class="tag" id="t3">Fior di latte</div><div class="tag r" id="t4">Basil, torn</div>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="card" id="card"><div class="mini"></div><div><b>Order your Margherita</b><small>Demo only. No payments.</small></div><a class="btn" id="cta">Order now</a></div>
+</section></main>
+<section class="info " id="visit"><div class="in">
+<h2>Come hungry.</h2><p class="sub">Wood-fired pizza, made to order. Dine in or take away.</p>
+<div class="grid"><div class="col"><h3>Menu</h3><ul class="mn"><li><span><b>Margherita</b><small>San Marzano, fior di latte, basil</small></span><i>₹349</i></li><li><span><b>Marinara</b><small>Tomato, garlic, oregano, olive oil</small></span><i>₹299</i></li><li><span><b>Diavola</b><small>Spicy salami, chilli oil, mozzarella</small></span><i>₹449</i></li><li><span><b>Quattro Formaggi</b><small>Four cheeses, honey, black pepper</small></span><i>₹479</i></li><li><span><b>Garlic dough balls</b><small>Six pieces, herb butter</small></span><i>₹179</i></li><li><span><b>Tiramisu</b><small>Made in house</small></span><i>₹229</i></li></ul></div>
+<div class="col"><h3>Find us</h3><p class="ad">Fornace Pizza<br>Plot 12, Road No. 36, Jubilee Hills<br>Hyderabad 500033</p><h3>Hours</h3><ul class="hr"><li><span>Mon to Fri</span><i>12:00 to 23:00</i></li><li><span>Sat and Sun</span><i>11:30 to 23:30</i></li><li><span>Kitchen closes</span><i>22:30</i></li></ul><h3>Contact</h3><p class="ct">+91 90000 00000 (dummy)<br>hello@fornace.example</p><div class="map"></div></div></div>
+<p class="fine">Demo site. Details are placeholders. No orders or payments.</p></div></section>
+<div class="toast" id="toast">Demo: ordering is disabled.</div>
+<script src="main.js?v=6"></script>
+</body></html>
