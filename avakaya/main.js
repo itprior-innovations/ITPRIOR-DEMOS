@@ -7,20 +7,15 @@ const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.set
 const use=(id,p)=>{const u=document.createElementNS(NS,'use');u.setAttribute('href','#'+id);p.appendChild(u);return u};
 // crate
 const cb=$('crateBack'),cf=$('crateFront'),mg=$('mangoes');
-mk('rect',{x:112,y:384,width:176,height:30,rx:4,fill:'#7d120d'},cb);
-mk('rect',{x:108,y:396,width:184,height:76,rx:6,fill:'url(#crate)'},cf);
-for(let r=0;r<3;r++)for(let c=0;c<9;c++)mk('rect',{x:116+c*19.6,y:410+r*19,width:12,height:12,rx:2,fill:'#5e0e0a',opacity:.8},cf);
-mk('rect',{x:104,y:390,width:192,height:12,rx:5,fill:'#e0463a'},cf);
-mk('rect',{x:104,y:390,width:192,height:3,rx:2,fill:'#fff',opacity:.35},cf);
+mk('image',{href:'assets/crate.webp?v=3',x:66,y:292,width:268,height:188,preserveAspectRatio:'xMidYMax meet'},cf);
 const drops=[];
-for(let i=0;i<10;i++){const x=128+(i%5)*36+(i>4?18:0)+rnd()*6,y=392-(i>4?16:0)+rnd()*4,g=mk('g',{},mg);use('mango',g);drops.push({g,x,y,d:i*.07,r:rnd()*50-25,s:.78+rnd()*.12});}
+for(let i=0;i<7;i++){const x=118+(i%4)*56+(i>3?28:0)+rnd()*6,y=324-(i>3?12:0)+rnd()*4,g=mk('g',{},mg);use('mango',g);drops.push({g,x,y,d:i*.09,r:rnd()*90-45,s:.62+rnd()*.1});}
 // floaters
 const fl=[],fg=$('floaters');
 [[-70,-10,.9],[0,55,1.2],[72,-20,1],[-20,-80,.8]].forEach((f,i)=>{const g=mk('g',{},fg);use('mango',g);fl.push({g,x:200+f[0]*1.25,y:260+f[1]*1.2,s:f[2]*1.6,ph:i*1.7,r:i*40});});
 // cubes
 const cg=$('cubes'),cubes=[];
-for(let i=0;i<30;i++){const a=rnd()*6.28,rr=rnd()*60,g=mk('g',{},cg);use('cube',g);cubes.push({g,tx:200+Math.cos(a)*(30+rr*1.5),ty:468-Math.abs(Math.sin(a))*rnd()*36-(rr<25?14:0),a,v:90+rnd()*130,d:rnd()*.03,r:rnd()*360,s:.8+rnd()*.4});}
-const jc=$('jarCubes');for(let i=0;i<22;i++){const g=mk('g',{transform:`translate(${150+rnd()*100} ${312+rnd()*112}) rotate(${rnd()*90}) scale(.7)`},jc);use('cube',g);}
+{const g=mk('g',{},cg);mk('image',{href:'assets/cubes.webp?v=3',x:-130,y:-86,width:260,height:172},g);cubes.push({g,tx:200,ty:416,a:0,v:50,d:0,r:0,s:1});}
 const art=$('art'),jar=$('jarG'),gsh=$('gshadow'),crateG=$('crateG'),word=$('word'),floor=$('floor'),bar=$('bar'),tiers=$('tiers'),dots=[...$('dots').children];
 const ch=[$('ch1'),$('ch2'),$('ch3')],track=$('track');
 function render(p){
