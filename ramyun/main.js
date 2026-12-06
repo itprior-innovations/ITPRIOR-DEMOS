@@ -42,7 +42,7 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=53';
+    const FV = '?v=54';
     const path = i => (base.indexOf('hero/') > -1 && i >= 191 && i <= 270 ? 'assets/frames/hero-hq/' : (isMobile ? mobBase : base)) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
@@ -449,12 +449,12 @@
   const grid = $('#menuGrid'), full = $('#menuFull'), viewBar = $('#menuView'), chips = $('.menu-chips');
   if (!grid || !full) return;
   const PHOTOS = {
-    'Oreo Shake': 'assets/img/gen/oreo_shake.webp?v=53',
-    'Spicy Miso Ramen': 'assets/img/gen/spicy_miso_ramen.webp?v=53',
-    'Miso Ramen': 'assets/img/gen/miso_ramen.webp?v=53',
-    'Chili Garlic Ramen': 'assets/img/gen/chili_garlic_ramen.webp?v=53',
-    'Butter Shoyu Tare Ramen': 'assets/img/gen/butter_shoyu_tare_ramen.webp?v=53',
-    'Korean Spicy Ramen': 'assets/img/gen/korean_spicy_ramen.webp?v=53',
+    'Oreo Shake': 'assets/img/gen/oreo_shake.webp?v=54',
+    'Spicy Miso Ramen': 'assets/img/gen/spicy_miso_ramen.webp?v=54',
+    'Miso Ramen': 'assets/img/gen/miso_ramen.webp?v=54',
+    'Chili Garlic Ramen': 'assets/img/gen/chili_garlic_ramen.webp?v=54',
+    'Butter Shoyu Tare Ramen': 'assets/img/gen/butter_shoyu_tare_ramen.webp?v=54',
+    'Korean Spicy Ramen': 'assets/img/gen/korean_spicy_ramen.webp?v=54',
     'Cheese Miso Ramen': 'assets/img/gen/cheese_miso_ramen.webp',
     'Drunken Korean Spicy Ramen': 'assets/img/gen/drunken_korean_spicy_ramen.webp',
     'Kimchi Ramen': 'assets/img/gen/kimchi_ramen.webp',
@@ -612,7 +612,7 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
 /* background music: "Senbazuru" by Kevin MacLeod (CC BY 3.0). On by default: muted autoplay at load, unmuted on first touch/scroll/click. Choice remembered. */
 (function () {
   const KEY = 'ramyun-sound-v2';
-  const a = new Audio('assets/audio/senbazuru-loop.mp3?v=53');
+  const a = new Audio('assets/audio/senbazuru-loop.mp3?v=54');
   a.loop = true; a.volume = 0.22; a.preload = 'auto';
   const btn = document.createElement('button');
   btn.className = 'snd-toggle'; btn.type = 'button';
@@ -647,10 +647,14 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
   const sec = document.getElementById('signature'); if (!sec) return;
   const slides = [...sec.querySelectorAll('.sg-slide')], bar = document.getElementById('sgBar');
   let cur = -1, tick = false;
+  const imgs = [...sec.querySelectorAll('img')];
+  const warm = () => imgs.forEach(im => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); });
+  addEventListener('load', () => setTimeout(warm, 600)); if (document.readyState === 'complete') setTimeout(warm, 600);
+  new IntersectionObserver(es => { if (es[0].isIntersecting) warm(); }, { rootMargin: '1500px 0px' }).observe(sec);
   function upd() {
     const r = sec.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
     const n = slides.length, f = Math.min(n - 0.001, p * n), i = Math.floor(f), local = f - i;
-    if (i !== cur) { slides.forEach((s, k) => s.classList.toggle('on', k === i)); cur = i; }
+    if (i !== cur) { slides.forEach((s, k) => { s.classList.remove('prev'); if (k === cur) s.classList.add('prev'); s.classList.toggle('on', k === i); }); if (cur >= 0) { const pv = slides[cur]; setTimeout(() => { if (cur !== +pv.dataset.i) pv.classList.remove('prev'); }, 260); } cur = i; }
     slides[i].querySelector('img').style.setProperty('--z', (1 + local * 0.14).toFixed(4));
     bar.style.width = (p * 100).toFixed(1) + '%';
   }
