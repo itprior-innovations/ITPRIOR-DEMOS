@@ -1,16 +1,14 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Samudra Heights | Beach Road, Visakhapatnam</title>
-<meta name="description" content="Samudra Heights is a demo website concept for a sea-facing residential tower on Beach Road, Visakhapatnam. Watch it rise, pick your floor, see your evening.">
-<meta name="theme-color" content="#0d1117">
-<link rel="preload" as="image" href="assets/img/aerial-s.webp?v=3" media="(max-width:700px)">
-<link rel="stylesheet" href="styles.css?v=3">
+<title>SAMUDRA HEIGHTS — Beach Road, Visakhapatnam</title>
+<meta name="description" content="One tower on Beach Road. Homes above the Bay of Bengal. A concept demo.">
+<link rel="preload" as="image" href="assets/img/aerial-s.webp?v=4" media="(max-width:700px)">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-pool" viewBox="0 0 24 24"><path d="M3 18c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1M3 14c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1M8 13V5a2 2 0 0 1 4 0M14 13V5a2 2 0 0 1 4 0M8 8h6"/></symbol>
@@ -31,93 +29,101 @@
 </svg>
 
 <header class="nav" id="nav">
-  <a class="nav-brand" href="#top">SAMUDRA</a>
-  <nav class="nav-links" id="navLinks">
-    <a href="#tower">The Tower</a>
-    <a href="#floor">Pick a floor</a>
-    <a href="#evening">Your evening</a>
-    <a href="#homes">Homes</a>
-    <a href="#location">Location</a>
-    <a href="#amenities">Amenities</a>
+  <nav class="nav-links">
+    <a href="#tower">The Tower</a><a href="#homes">Homes</a><a href="#amenities">Amenities</a><a href="#location">Location</a>
   </nav>
-  <a class="nav-cta" href="#visit">Book a visit</a>
-  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <a class="wordmark" href="#top">SAMUDRA</a>
+  <a class="enquire" href="#visit">Enquire</a>
 </header>
-
 <main id="top">
 
-  <!-- 1. SITE -->
-  <section class="stage" id="site" data-stage="site">
-    <div class="stage-pin">
-      <img class="bg bg-site" src="assets/img/aerial.webp?v=3" srcset="assets/img/aerial-s.webp?v=3 960w, assets/img/aerial.webp?v=3 1920w" sizes="100vw" alt="Aerial view of the Samudra Heights plot on Beach Road, Visakhapatnam, with the Bay of Bengal beyond">
-      <div class="shade"></div>
-      <div class="stage-copy hero-copy">
-        <p class="eyebrow">Beach Road, Visakhapatnam</p>
-        <h1>Between the hills<br>and the sea.</h1>
-        <p class="lede">A 22 storey residence on the Bay of Bengal. Scroll and watch it rise.</p>
-        <a class="btn" href="#visit">Book a site visit <svg><use href="#i-arrow"/></svg></a>
+  <!-- 1. HERO: above the clouds (video when Flow clip lands; poster = aerial for now) -->
+  <section class="zx-stage" id="hero" style="--len:260">
+    <div class="zx-pin">
+      <div class="zx-media zx-cur">
+        <img class="bg" src="assets/img/hero-clouds-poster-s.webp?v=4" alt="Above a sea of clouds at sunrise over the Bay of Bengal">
+        <video class="bg" muted loop playsinline autoplay preload="metadata" poster="assets/img/hero-clouds-poster-s.webp?v=4" data-src="assets/video/hero-clouds.mp4?v=4"></video>
       </div>
-      <div class="scroll-cue"><span></span>Scroll</div>
-      <p class="credit-bar">Demo concept for Vizag builders &middot; Artist's impressions &middot; RERA No. P01234567890 (placeholder)</p>
+      <div class="zx-media zx-next">
+        <img class="bg" src="assets/img/tower-dusk-poster.webp?v=4" srcset="assets/img/tower-dusk-poster-s.webp?v=4 960w, assets/img/tower-dusk-poster.webp?v=4 1920w" sizes="100vw" alt="The Samudra tower rising through the dusk clouds">
+      </div>
+      <div class="zx-copy hero-copy">
+        <p class="mono kicker">Beach Road · Visakhapatnam</p>
+        <h1 class="wordmark-hero">SAMUDRA</h1>
+        <p class="mono sub">One tower above the bay</p>
+      </div>
     </div>
   </section>
 
-  <!-- 2. TOWER RISES -->
-  <section class="stage tall" id="tower" data-stage="tower">
-    <div class="stage-pin">
-      <img class="bg bg-tower-base" src="assets/img/aerial-s.webp?v=3" alt="">
-      <img class="bg bg-tower" src="assets/img/tower.webp?v=3" srcset="assets/img/tower-s.webp?v=3 960w, assets/img/tower.webp?v=3 1920w" sizes="100vw" alt="Samudra Heights tower at dusk, lit balconies, the bay behind">
-      <div class="shade shade-b"></div>
-      <div class="stage-copy tower-copy">
-        <p class="eyebrow">Watch it rise</p>
-        <h2>Floor <span class="floor-n" id="riseN">01</span> of 22</h2>
-        <p class="lede">Every home faces the water. Two lifts, two homes per floor, one slim gold spine of light.</p>
+  <!-- 2. AERIAL -> dive to TOWER (zoom-through seam) -->
+  <section class="zx-stage" id="tower" style="--len:300">
+    <div class="zx-pin">
+      <div class="zx-media zx-cur">
+        <img class="bg" src="assets/img/tower-dusk-poster-s.webp?v=4" alt="">
+        <video class="bg" muted loop playsinline autoplay preload="metadata" poster="assets/img/tower-dusk-poster-s.webp?v=4" data-src="assets/video/tower-dusk.mp4?v=4"></video>
       </div>
-      <div class="rise-front" aria-hidden="true"><i></i></div>
-      <div class="rise-meter" aria-hidden="true"><i id="riseBar"></i></div>
+      <div class="zx-media zx-next">
+        <img class="bg" src="assets/img/tower-end.webp?v=4" srcset="assets/img/tower-end-s.webp?v=4 960w, assets/img/tower-end.webp?v=4 1920w" sizes="100vw" alt="Samudra Heights tower at dusk, balconies lit">
+      </div>
+      <div class="zx-copy tower-copy">
+        <h2>Pick your floor</h2>
+        <p class="mono">Floor <span id="riseN">01</span> of 22 · Homes A–D on every level</p>
+      </div>
     </div>
   </section>
 
-  <!-- 3. PICK A FLOOR -->
-  <section class="stage tall" id="floor" data-stage="floor">
-    <div class="stage-pin">
-      <img class="bg bg-floor" src="assets/img/tower.webp?v=3" srcset="assets/img/tower-s.webp?v=3 960w, assets/img/tower.webp?v=3 1920w" sizes="100vw" alt="">
-      <div class="shade shade-b"></div>
-      <div class="floor-marker" id="marker" aria-hidden="true"><i></i></div>
-      <aside class="panel glass floor-panel" aria-live="polite">
-        <p class="eyebrow">Pick your floor</p>
-        <div class="floor-big"><span id="fNum">15</span><small>/ 22</small></div>
-        <input type="range" id="fRange" min="1" max="22" value="15" aria-label="Floor number">
-        <dl class="facts">
-          <div><dt>Views</dt><dd id="fView">Sea and city</dd></div>
-          <div><dt>Homes</dt><dd id="fHomes">2 of 4 available</dd></div>
-          <div><dt>From</dt><dd id="fPrice">1.62 Cr</dd></div>
-        </dl>
-        <a class="btn btn-sm" href="#evening">See this floor at sunset <svg><use href="#i-arrow"/></svg></a>
+  <!-- 3. BALCONY approach (hard cut in, whip through the window) -->
+  <section class="zx-stage" id="balcony" style="--len:260">
+    <div class="zx-pin">
+      <div class="zx-media zx-cur">
+        <img class="bg" src="assets/img/balcony-s.webp?v=4" data-full="assets/img/balcony.webp?v=4" alt="Private balcony over the Bay of Bengal at dusk">
+      </div>
+      <div class="zx-media zx-next">
+        <img class="bg" src="assets/img/living.webp?v=4" srcset="assets/img/living-s.webp?v=4 960w, assets/img/living.webp?v=4 1920w" sizes="100vw" alt="Inside Home A: living room, floor to ceiling windows over the bay at dusk">
+      </div>
+      <div class="zx-copy"><p class="mono kicker">Step inside</p></div>
+    </div>
+  </section>
+
+  <!-- 4-6. INTERIORS with unit card; room-to-room whip -->
+  <section class="zx-stage" id="interiors" style="--len:420">
+    <div class="zx-pin">
+      <div class="wx-track" data-dir="l">
+        <video class="bg wx wx-1" muted loop playsinline autoplay preload="metadata" poster="assets/img/interior-living-poster-s.webp?v=4" data-src="assets/video/interior-living.mp4?v=4"></video>
+        <img class="bg wx wx-2" src="assets/img/kitchen-s.webp?v=4" data-full="assets/img/kitchen.webp?v=4" alt="Kitchen and dining, warm light">
+        <img class="bg wx wx-3" src="assets/img/night-s.webp?v=4" data-full="assets/img/night.webp?v=4" alt="Living room at night, city lights">
+      </div>
+      <aside class="unit-card">
+        <a class="mono back" href="#tower">← Back to the tower</a>
+        <h3>Floor 19 · Home A</h3>
+        <p class="mono">2 bed · 2 bath · east balcony</p>
+        <p class="uc-area">1,550 sq ft</p>
+        <a class="uc-cta" href="#visit">Request this home</a>
       </aside>
     </div>
   </section>
 
-  <!-- 4. EVENING -->
-  <section class="stage tall" id="evening" data-stage="evening">
-    <div class="stage-pin">
-      <img class="bg bg-fly" id="flyImg" src="assets/img/tower.webp?v=3" srcset="assets/img/tower-s.webp?v=3 960w, assets/img/tower.webp?v=3 1544w" sizes="100vw" alt="">
-      <img class="bg bg-living" id="livingImg" src="assets/img/living.webp?v=3" srcset="assets/img/living-s.webp?v=3 960w, assets/img/living.webp?v=3 1920w" sizes="100vw" alt="Living room of Home A on a high floor, floor to ceiling windows over the bay at sunset">
-      <div class="shade shade-b"></div>
-      <aside class="panel glass evening-panel">
-        <a class="back" href="#floor">&larr; Back to the tower</a>
-        <h3>Floor <span id="eFloor">15</span> &middot; Home A</h3>
-        <p class="small">3 bedrooms, 1,780 sq ft, east and sea facing.</p>
-        <p class="eyebrow">Your evening, before you buy</p>
-        <div class="clock" id="clock">5:28 pm</div>
-        <input type="range" id="tRange" min="0" max="100" value="82" aria-label="Time of day">
-        <div class="t-scale"><span>Morning</span><span>Noon</span><span>Sunset</span></div>
-        <p class="small" id="tNote">Sunset is at 5:41 pm. The living room goes gold.</p>
-      </aside>
+  <!-- 7. FLOOR PLAN (hard cut in) -->
+  <section class="block dark" id="floorplan">
+    <div class="fp-wrap">
+      <div class="fp-panel">
+        <a class="mono back" href="#interiors">← Back to Floor 19</a>
+        <h3>Home D</h3>
+        <p class="mono">1,550 sq ft · 3 bedrooms</p>
+        <p class="fp-note mono">Hover a room</p>
+        <a class="uc-cta" href="#visit">Request the plan</a>
+      </div>
+      <svg class="fp-svg" viewBox="0 0 400 300" role="img" aria-label="Floor plan of Home D">
+        <rect class="room" x="20"  y="20"  width="180" height="130" data-room="Living"/>
+        <rect class="room" x="200" y="20"  width="120" height="130" data-room="Kitchen"/>
+        <rect class="room" x="20"  y="150" width="120" height="130" data-room="Bedroom 1"/>
+        <rect class="room" x="140" y="150" width="120" height="130" data-room="Bedroom 2"/>
+        <rect class="room" x="260" y="150" width="120" height="130" data-room="Bedroom 3"/>
+        <rect class="room" x="320" y="20"  width="60"  height="130" data-room="Bath"/>
+      </svg>
     </div>
   </section>
 
-  <!-- 5. HOMES -->
   <section class="block" id="homes">
     <div class="wrap">
       <p class="eyebrow">Residences</p>
@@ -142,8 +148,6 @@
       <p class="fine">Prices are demo placeholders.</p>
     </div>
   </section>
-
-  <!-- 6. LOCATION -->
   <section class="block alt" id="location">
     <div class="wrap two">
       <div>
@@ -160,8 +164,6 @@
       </ul>
     </div>
   </section>
-
-  <!-- 7. AMENITIES -->
   <section class="block" id="amenities">
     <div class="wrap">
       <p class="eyebrow">Amenities</p>
@@ -178,8 +180,6 @@
       </ul>
     </div>
   </section>
-
-  <!-- 8. VISIT -->
   <section class="block visit" id="visit">
     <div class="wrap two">
       <div>
@@ -208,8 +208,8 @@
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/919876543210?text=Hi%2C%20I%20would%20like%20to%20visit%20Samudra%20Heights" target="_blank" rel="noopener" aria-label="WhatsApp (demo number)"><svg><use href="#i-wa"/></svg></a>
+<a class="wa show" href="https://wa.me/919876543210?text=Hi%2C%20I%20would%20like%20to%20visit%20Samudra%20Heights" target="_blank" rel="noopener" aria-label="WhatsApp (demo number)"><svg><use href="#i-wa"/></svg></a>
 
-<script src="main.js?v=3"></script>
+<script src="main.js?v=4" defer></script>
 </body>
 </html>

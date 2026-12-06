@@ -1,89 +1,81 @@
+/* SAMUDRA v4 — reference reel motion engine.
+   Grammar (measured from reel): speed-ramped ZOOM-THROUGH seams, not dissolves.
+   Outgoing media scales 1 -> 1.35 with ease-IN acceleration while blur ramps 0 -> 14px
+   at the seam; incoming starts 1.35 blurred 14px and settles to 1.0 sharp (ease-OUT).
+   Room-to-room = fast horizontal whip (translateX + blur peak mid-way).
+   Hard cuts allowed only at: tower-UI -> balcony, interiors -> floorplan. */
 (function () {
-  'use strict';
-  const $ = s => document.querySelector(s);
+  const stages = [...document.querySelectorAll('.zx-stage')];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-
-  /* nav */
-  const nav = $('#nav');
-  $('#navToggle').addEventListener('click', () => {
-    const o = nav.classList.toggle('open');
-    $('#navToggle').setAttribute('aria-expanded', o);
-  });
-  document.querySelectorAll('#navLinks a, .nav-cta').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
-
-  /* scroll progress of a tall stage: 0 when its top meets the viewport, 1 at its end */
-  const prog = el => {
-    const r = el.getBoundingClientRect();
-    return clamp(-r.top / (r.height - innerHeight), 0, 1);
-  };
-
-  const site = $('#site'), bgSite = $('.bg-site');
-  const tower = $('#tower'), bgTower = $('.bg-tower'), riseN = $('#riseN'), riseBar = $('#riseBar');
-  const floorSec = $('#floor'), marker = $('#marker');
-  const evening = $('#evening'), living = $('#livingImg');
-  const fRange = $('#fRange'), tRange = $('#tRange');
-  let manualFloor = false;
-
-  /* floor data */
-  const views = f => f >= 18 ? 'Sea, city and hills' : f >= 10 ? 'Sea and city' : f >= 5 ? 'City and park' : 'Garden and street';
-  const price = f => (1.38 + f * 0.0115).toFixed(2);
-  function setFloor(f) {
-    f = clamp(Math.round(f), 1, 22);
-    $('#fNum').textContent = f;
-    $('#eFloor').textContent = f;
-    $('#fView').textContent = views(f);
-    $('#fHomes').textContent = ((f * 7) % 3 + 1) + ' of 4 available';
-    $('#fPrice').textContent = price(f) + ' Cr';
-    fRange.value = f;
-    /* marker travels the tower body: bottom of the tower at about 80% of the viewport, top at about 14% */
-    const top = innerHeight * (0.80 - (f - 1) / 21 * 0.66);
-    marker.style.top = top + 'px';
-  }
-  fRange.addEventListener('input', () => { manualFloor = true; setFloor(+fRange.value); });
-
-  /* time of day, 0 = morning, 100 = sunset */
-  const fmt = m => { const h = Math.floor(m / 60), mm = String(Math.floor(m % 60)).padStart(2, '0'); return ((h + 11) % 12 + 1) + ':' + mm + (h >= 12 ? ' pm' : ' am'); };
-  function setTime(v) {
-    const t = v / 100;
-    const mins = 7 * 60 + t * (17 * 60 + 41 - 7 * 60);
-    $('#clock').textContent = fmt(mins);
-    /* cool bright morning to warm gold sunset */
-    const bright = 1.05 - Math.abs(t - .45) * .18 - (t > .8 ? (t - .8) * .35 : 0);
-    const sat = .85 + t * .4;
-    const sep = t > .55 ? (t - .55) * .38 : 0;
-    const hue = -8 + t * 8;
-    living.style.filter = 'brightness(' + bright.toFixed(3) + ') saturate(' + sat.toFixed(3) + ') sepia(' + sep.toFixed(3) + ') hue-rotate(' + hue.toFixed(1) + 'deg)';
-    $('#tNote').textContent = t > .85 ? 'Sunset is at 5:41 pm. The living room goes gold.' : t > .5 ? 'Late afternoon. The sea turns copper.' : 'Bright and cool. Good for the sea breeze.';
-  }
-  tRange.addEventListener('input', () => setTime(+tRange.value));
-
+  // ease: accelerate into the seam, settle out of it (matches frame-diff curve)
+  const easeIn = t => t * t * t;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  let ticking = false;
   function frame() {
-    /* site: slow push-in */
-    const ps = clamp(-site.getBoundingClientRect().top / innerHeight, 0, 1);
-    bgSite.style.transform = 'scale(' + (1 + ps * 0.12) + ')';
-    /* tower rises from the ground */
-    const pt = prog(tower);
-    const e = 1 - Math.pow(1 - clamp(pt / 0.85, 0, 1), 2);
-    const fl = Math.max(1, Math.round(e * 22));
-    const step = fl / 22; /* reveal moves one floor at a time */
-    tower.querySelector('.stage-pin').style.setProperty('--y', (step * 116 - 16).toFixed(1) + '%');
-    riseN.textContent = String(fl).padStart(2, '0');
-    riseBar.style.height = (step * 100).toFixed(1) + '%';
-    /* floor stage: marker follows scroll until the visitor drags the slider */
-    if (!manualFloor) { const pf = prog(floorSec); setFloor(3 + pf * 19 * 0.74); }
-    $('.wa').classList.toggle('show', $('#homes').getBoundingClientRect().top < innerHeight * 0.6);
-    /* evening: fly into the window - tower view fades, room zooms out to settle */
-    const pe = prog(evening);
-    const fly = $('#flyImg');
-    fly.style.opacity = (1 - clamp(pe / 0.28, 0, 1)).toFixed(3);
-    const pe2 = clamp(pe / 0.62, 0, 1);
-    living.style.transform = 'scale(' + (1.55 - pe2 * 0.53).toFixed(3) + ')';
+    ticking = false;
+    const vh = innerHeight;
+    stages.forEach(st => {
+      const r = st.getBoundingClientRect();
+      const total = r.height - vh;
+      const p = clamp(-r.top / total, 0, 1);            // 0..1 scrub through pinned stage
+      const cur = st.querySelector('.zx-cur'), nxt = st.querySelector('.zx-next');
+      const T = 0.32;                                    // seam occupies last 32% of the stage
+      if (p < 1 - T) {
+        const hold = p / (1 - T);                        // slow push-in during hold (diff 0.8-2.8 in reel)
+        cur.style.transform = `scale(${1 + hold * 0.08})`;
+        cur.style.filter = 'blur(0px)';
+        cur.style.opacity = 1;
+        if (nxt) nxt.style.opacity = 0;
+      } else {
+        const t = (p - (1 - T)) / T;                     // 0..1 inside the seam
+        const a = easeIn(t), b = easeOut(t);
+        cur.style.transform = `scale(${1.08 + a * 0.27})`;         // 1.08 -> 1.35
+        cur.style.filter = `blur(${(a * 14).toFixed(1)}px)`;       // blur peaks at seam end
+        cur.style.opacity = 1 - a * 0.35;
+        if (nxt) {
+          nxt.style.opacity = clamp((t - 0.35) / 0.65, 0, 1);      // next emerges from the blur
+          nxt.style.transform = `scale(${1.35 - b * 0.35})`;       // 1.35 -> 1.0
+          nxt.style.filter = `blur(${(14 * (1 - b)).toFixed(1)}px)`;
+        }
+      }
+      st.style.setProperty('--p', p.toFixed(4));
+    });
+    document.querySelectorAll('.wx-track').forEach(tr => {
+      const host = tr.closest('.zx-stage');
+      const r = host.getBoundingClientRect();
+      const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+      const rooms = [...tr.querySelectorAll('.wx')];
+      const seg = 1 / rooms.length;
+      const i = Math.min(rooms.length - 1, Math.floor(p / seg));
+      const local = (p - i * seg) / seg;                       // progress inside this room
+      const blur = Math.sin(local * Math.PI) * 12;             // blur peaks mid-whip
+      const dir = tr.dataset.dir === 'r' ? 1 : -1;
+      rooms.forEach((w, k) => { w.style.opacity = k === i ? 1 : 0; });
+      tr.style.transform = `translateX(${dir * -local * 9}%) scale(${1 + local * 0.06})`;
+      tr.style.filter = `blur(${blur.toFixed(1)}px)`;
+      const card = host.querySelector('.unit-card');
+      if (card) card.style.opacity = clamp((local - 0.15) / 0.3, 0, 1);   // card settles after each whip
+    });
   }
-  let tick = false;
-  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { frame(); tick = false; }); } }, { passive: true });
-  addEventListener('resize', () => { setFloor(+fRange.value); frame(); });
-  setFloor(15); setTime(82); frame();
-
-  /* demo form */
-  $('#visitForm').addEventListener('submit', ev => { ev.preventDefault(); $('#ok').hidden = false; });
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame); frame();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stages.forEach(st => { const c = st.querySelector('.zx-cur'); c.style.transform = 'none'; c.style.filter = 'none'; });
+  }
 })();
+
+/* visit demo form */
+const vf=document.getElementById('visitForm');
+if(vf){vf.addEventListener('submit',ev=>{ev.preventDefault();document.getElementById('ok').hidden=false;});}
+
+/* media loaders */
+document.querySelectorAll('video[data-src]').forEach(v => {
+  v.src = v.dataset.src; v.load();
+  const tryPlay = () => v.play().catch(() => {});
+  if (v.readyState >= 2) tryPlay(); else v.addEventListener('canplay', tryPlay, { once: true });
+});
+document.querySelectorAll('img[data-full]').forEach(im => {
+  const full = new Image();
+  full.onload = () => { im.src = im.dataset.full; };
+  full.src = im.dataset.full;
+});
