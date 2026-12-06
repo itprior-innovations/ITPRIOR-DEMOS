@@ -612,7 +612,7 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
 /* background music: "Japanese Lofi HipHop Track" by pickentcode (CC0). On by default: muted autoplay at load, unmuted on first interaction. */
 (function () {
   const KEY = 'ramyun-sound-v2';
-  const a = new Audio('assets/audio/ramen-lofi-loop.mp3?v=56');
+  const a = new Audio('assets/audio/ramen-lofi-loop.mp3?v=57');
   a.loop = true; a.volume = 0.22; a.preload = 'auto';
   const btn = document.createElement('button');
   btn.className = 'snd-toggle'; btn.type = 'button';
@@ -625,7 +625,8 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
     btn.querySelector('.snd-txt').textContent = on ? 'SOUND ON' : 'SOUND OFF';
   };
   const evs = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll', 'click'];
-  const unmute = () => {
+  const unmute = ev => {
+    if (ev && ev.target && ev.target.closest && ev.target.closest('.snd-toggle')) return;
     if (!want) return;
     a.muted = false;
     const r = a.play();
@@ -636,7 +637,7 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
   if (want) { a.muted = true; a.play().catch(() => {}); }
   btn.addEventListener('click', ev => {
     ev.stopPropagation(); ev.preventDefault();
-    if (want && !a.paused && !a.muted) { want = false; localStorage.setItem(KEY, 'off'); a.pause(); paint(false); }
+    if (want) { want = false; localStorage.setItem(KEY, 'off'); a.pause(); paint(false); }
     else { want = true; localStorage.setItem(KEY, 'on'); a.muted = false; a.play().then(() => paint(true)).catch(() => paint(false)); }
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); else if (want) a.play().catch(() => {}); });
