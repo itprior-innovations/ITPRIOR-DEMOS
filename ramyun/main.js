@@ -611,9 +611,9 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
 
 /* background music: "Japanese Lofi HipHop Track" by pickentcode (CC0). On by default: muted autoplay at load, unmuted on first interaction. */
 (function () {
-  const KEY = 'ramyun-sound-v2';
-  const a = new Audio('assets/audio/ramen-lofi-loop.mp3?v=57'); window.__bgm = a;
-  a.loop = true; a.volume = 0.22; a.preload = 'auto';
+  const KEY = 'ramyun-sound-v3';
+  const a = new Audio('assets/audio/ramen-lofi-loop.mp3?v=59'); window.__bgm = a;
+  a.loop = true; a.volume = 0.5; a.preload = 'auto';
   const btn = document.createElement('button');
   btn.className = 'snd-toggle'; btn.type = 'button';
   btn.innerHTML = '<span class="snd-ico"></span><span class="snd-txt mono"></span>';
@@ -624,23 +624,27 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
     btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
     btn.querySelector('.snd-txt').textContent = on ? 'SOUND ON' : 'SOUND OFF';
   };
+  a.addEventListener('play', () => paint(!a.muted));
+  a.addEventListener('playing', () => paint(!a.muted));
+  a.addEventListener('pause', () => paint(false));
+  a.addEventListener('error', () => paint(false));
   const evs = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll', 'click'];
   const unmute = ev => {
     if (ev && ev.target && ev.target.closest && ev.target.closest('.snd-toggle')) return;
-    if (!want) return;
+    if (!want || !a.paused) return;
     a.muted = false;
     const r = a.play();
-    (r && r.then ? r : Promise.resolve()).then(() => { if (!a.paused && !a.muted) { paint(true); evs.forEach(e => removeEventListener(e, unmute, true)); } }).catch(() => {});
+    if (r && r.catch) r.catch(() => {});
   };
   evs.forEach(e => addEventListener(e, unmute, { capture: true, passive: true }));
-  paint(want);
-  if (want) { a.muted = true; a.play().catch(() => {}); }
+  paint(false);
+  if (want) { a.muted = true; const r0 = a.play(); if (r0 && r0.catch) r0.catch(() => {}); }
   btn.addEventListener('click', ev => {
     ev.stopPropagation(); ev.preventDefault();
     if (want) { want = false; localStorage.setItem(KEY, 'off'); a.pause(); paint(false); }
-    else { want = true; localStorage.setItem(KEY, 'on'); a.muted = false; a.play().then(() => paint(true)).catch(() => paint(false)); }
+    else { want = true; localStorage.setItem(KEY, 'on'); a.muted = false; const r = a.play(); if (r && r.catch) r.catch(() => paint(false)); }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); else if (want) a.play().catch(() => {}); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); else if (want) { const r = a.play(); if (r && r.catch) r.catch(() => {}); } });
 })();
 
 /* signature bowls: scroll picks the still, each one slowly pushes in */
