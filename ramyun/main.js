@@ -42,7 +42,7 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=36';
+    const FV = '?v=38';
     const path = i => (base.indexOf('hero/') > -1 && i >= 191 && i <= 270 ? 'assets/frames/hero-hq/' : (isMobile ? mobBase : base)) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
@@ -78,7 +78,16 @@
         const k = im.naturalWidth / 1280;
         // fit the splash's full extent (measured x 304-983 of 1280 over all splash frames) at 94% width: medium, never cut
         const s = (cw * 0.94) / (679 * k);
+        ctx.filter = 'contrast(1.4) brightness(.96)';
         ctx.drawImage(im, cw / 2 - 643 * k * s, ch * 0.48 - 356 * k * s, im.naturalWidth * s, im.naturalHeight * s);
+        ctx.filter = 'none';
+      } else if (i >= 270 && cA >= 1) {
+        // landscape splash: scale the dish up so it fills the screen and the frame covers the canvas (no visible box)
+        const k = im.naturalWidth / 1280;
+        const s = Math.max(Math.min((cw * 0.62) / (679 * k), (ch * 1.0) / (460 * k)), Math.max(cw / im.naturalWidth, ch / im.naturalHeight));
+        ctx.filter = 'contrast(1.4) brightness(.96)';
+        ctx.drawImage(im, cw / 2 - 643 * k * s, ch * 0.5 - 356 * k * s, im.naturalWidth * s, im.naturalHeight * s);
+        ctx.filter = 'none';
       } else if (i >= 270 || (steamBlack && cA < 1.4)) {
         // splash frames (baked on black) always fit; the pure-black steam clip fits on portrait
         const s = Math.min(cw / im.naturalWidth, ch / im.naturalHeight);
