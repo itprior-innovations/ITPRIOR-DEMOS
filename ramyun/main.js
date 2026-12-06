@@ -626,18 +626,18 @@
 /* no background sound: force every media element silent */
 document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; });
 
-/* background music: "Senbazuru" by Kevin MacLeod, incompetech.com (CC BY 4.0). On by default: muted autoplay at load, unmuted on first interaction. */
+/* background music: "Senbazuru" by Kevin MacLeod, incompetech.com (CC BY 4.0). On by default: tries audible autoplay, falls back to muted autoplay, unmutes on the first touch/scroll/click/keypress anywhere. Shared sessionStorage key keeps the choice across site and menu. */
 (function () {
-  const KEY = 'ramyun-sound-v3';
+  const KEY = 'ramyun-sound';
   const a = document.createElement('audio');
-  a.innerHTML = '<source src="assets/audio/senbazuru-loop.m4a?v=1" type="audio/mp4"><source src="assets/audio/senbazuru-loop.mp3?v=1" type="audio/mpeg">';
+  a.innerHTML = '<source src="assets/audio/senbazuru-loop.m4a?v=2" type="audio/mp4"><source src="assets/audio/senbazuru-loop.mp3?v=2" type="audio/mpeg">';
   window.__bgm = a;
   a.loop = true; a.volume = 0.5; a.preload = 'auto';
   const btn = document.createElement('button');
   btn.className = 'snd-toggle'; btn.type = 'button';
   btn.innerHTML = '<span class="snd-ico"></span><span class="snd-txt mono"></span>';
   document.body.appendChild(btn);
-  let want = localStorage.getItem(KEY) !== 'off';
+  let want = sessionStorage.getItem(KEY) !== 'off';
   const paint = on => {
     btn.classList.toggle('on', on);
     btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
@@ -647,23 +647,27 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
   a.addEventListener('playing', () => paint(!a.muted));
   a.addEventListener('pause', () => paint(false));
   a.addEventListener('error', () => paint(false));
+  const tryPlay = () => { const r = a.play(); return (r && r.catch) ? r : Promise.resolve(); };
+  paint(false);
+  if (want) {
+    a.muted = false;
+    tryPlay().catch(() => { a.muted = true; tryPlay().catch(() => {}); paint(false); });
+  }
   const evs = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll', 'click'];
   const unmute = ev => {
     if (ev && ev.target && ev.target.closest && ev.target.closest('.snd-toggle')) return;
-    if (!want || !a.paused) return;
+    if (!want) return;
+    if (!a.muted && !a.paused) return;
     a.muted = false;
-    const r = a.play();
-    if (r && r.catch) r.catch(() => {});
+    if (a.paused) tryPlay().catch(() => {}); else paint(true);
   };
   evs.forEach(e => addEventListener(e, unmute, { capture: true, passive: true }));
-  paint(false);
-  if (want) { a.muted = true; const r0 = a.play(); if (r0 && r0.catch) r0.catch(() => {}); }
   btn.addEventListener('click', ev => {
     ev.stopPropagation(); ev.preventDefault();
-    if (want) { want = false; localStorage.setItem(KEY, 'off'); a.pause(); paint(false); }
-    else { want = true; localStorage.setItem(KEY, 'on'); a.muted = false; const r = a.play(); if (r && r.catch) r.catch(() => paint(false)); }
+    if (want) { want = false; sessionStorage.setItem(KEY, 'off'); a.pause(); paint(false); }
+    else { want = true; sessionStorage.setItem(KEY, 'on'); a.muted = false; tryPlay().catch(() => paint(false)); }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); else if (want) { const r = a.play(); if (r && r.catch) r.catch(() => {}); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); else if (want) tryPlay().catch(() => {}); });
 })();
 
 /* signature bowls: scroll picks the still, each one slowly pushes in */
