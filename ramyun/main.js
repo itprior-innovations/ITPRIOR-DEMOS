@@ -42,7 +42,7 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=34';
+    const FV = '?v=35';
     const path = i => (base.indexOf('hero/') > -1 && i >= 191 && i <= 270 ? 'assets/frames/hero-hq/' : (isMobile ? mobBase : base)) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
     function load(i) {
@@ -76,8 +76,9 @@
       if (i >= 270 && cA < 1) {
         // portrait splash: scale to the dish (not the whole 16:9 frame) so it fills the phone width
         const k = im.naturalWidth / 1280;
-        const s = (cw * 0.88) / (748 * k);
-        ctx.drawImage(im, cw / 2 - 639 * k * s, ch * 0.46 - 360 * k * s, im.naturalWidth * s, im.naturalHeight * s);
+        // fit the splash's full extent (measured x 304-983 of 1280 over all splash frames) at 94% width: medium, never cut
+        const s = (cw * 0.94) / (679 * k);
+        ctx.drawImage(im, cw / 2 - 643 * k * s, ch * 0.48 - 356 * k * s, im.naturalWidth * s, im.naturalHeight * s);
       } else if (i >= 270 || (steamBlack && cA < 1.4)) {
         // splash frames (baked on black) always fit; the pure-black steam clip fits on portrait
         const s = Math.min(cw / im.naturalWidth, ch / im.naturalHeight);
