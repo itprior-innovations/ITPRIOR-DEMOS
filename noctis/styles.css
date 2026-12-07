@@ -225,8 +225,10 @@ footer{border-top:1px solid var(--hairline);padding:56px 32px 32px}
 
 /* ---------- MOBILE ---------- */
 @media(max-width:767px){
-  #nav{padding:16px 20px}
-  #nav nav{gap:18px}
+  #nav{padding:14px 16px;gap:16px}
+  .wordmark{font-size:14px}
+  #nav nav{gap:14px}
+  #nav nav a{font-size:11px}
   .hud{left:14px;gap:10px}
   .section-title{left:20px}
   .slides{flex-direction:column;height:auto}
