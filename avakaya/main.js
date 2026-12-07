@@ -31,7 +31,7 @@ function render(p){
  crateG.setAttribute('transform',`translate(200 ${440+lift}) scale(${z}) translate(-200 -440)`);
  gsh.setAttribute('opacity',(.15*(1-seg(p,.46,.52))));gsh.setAttribute('rx',140*z);
  // drops
- drops.forEach(d=>{const t=d.d>.68?1:seg(p,.13+d.d*.24,.21+d.d*.24);const b=t<=0?0:bounce(t);const y=d.y-(1-b)*220;
+ drops.forEach(d=>{const t=seg(p,.13+d.d*.24,.21+d.d*.24);const b=t<=0?0:bounce(t);const y=d.y-(1-b)*220;
   d.g.setAttribute('opacity',t>0?1:0);d.g.style.filter=(t>0&&t<1)?`blur(${((1-b)*2.4).toFixed(1)}px)`:'none';d.g.setAttribute('transform',`translate(${d.x} ${y}) rotate(${d.r*(1-t)}) scale(${d.s})`);});
  // word + kicker: present from the opening frame, exit as the floor wipes in
  const wo=1-ease(seg(p,.42,.54)),wy=-ease(seg(p,.44,.56))*160;
