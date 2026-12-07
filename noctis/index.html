@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOCTIS — Drive the night</title>
+<meta name="description" content="NOCTIS GT-E. A fictional electric grand tourer. The city is asleep; it brings its own light.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300;125,400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader" aria-hidden="true">
+  <div class="pre-word">NOCTIS</div>
+  <div class="pre-track"><div class="pre-line" id="preLine"></div></div>
+  <div class="pre-count mono" id="preCount">000</div>
+</div>
+
+<!-- NAV -->
+<header id="nav">
+  <a class="wordmark" href="#top" data-cursor="MENU">NOCTIS</a>
+  <nav class="mono">
+    <a href="#lineup" data-cursor="VIEW">Models</a>
+    <a href="#dismantle" data-cursor="VIEW">Technology</a>
+    <a href="#reserve" data-cursor="RESERVE">Reserve</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- SECTION 1 — HERO (pinned scrub) -->
+  <section id="hero" class="scrub">
+    <div class="stage">
+      <canvas id="heroCanvas"></canvas>
+      <div class="chapters">
+        <div class="chapter" id="ch-wake">
+          <h1 class="display"><span class="ln"><span>NOCTIS</span></span></h1>
+          <p class="sub">The city is asleep.</p>
+          <p class="mono hint">SCROLL TO WAKE IT<span class="pulse-line"></span></p>
+        </div>
+        <div class="chapter" id="ch-light">
+          <h2 class="display"><span class="ln"><span>It doesn't need</span></span><span class="ln"><span>the city's light.</span></span></h2>
+        </div>
+        <div class="chapter" id="ch-own">
+          <h2 class="display"><span class="ln"><span>It brings its own.</span></span></h2>
+        </div>
+        <div class="chapter" id="ch-gte">
+          <h2 class="display"><span class="ln"><span>GT-E</span></span></h2>
+          <p class="mono specs">0–100 KM/H 3.1S&nbsp;&nbsp;·&nbsp;&nbsp;640 KM RANGE&nbsp;&nbsp;·&nbsp;&nbsp;DUAL MOTOR</p>
+          <a class="textlink mono" href="#lineup" data-cursor="VIEW">Discover the GT-E</a>
+        </div>
+      </div>
+      <div class="hud mono" id="hud">
+        <div class="hud-chapter"><span class="tick"></span><span id="hudChapter">01</span>/04</div>
+        <div class="hud-speed"><span id="hudSpeed">000</span> KM/H</div>
+        <div class="hud-dist"><span id="hudDist">0.0</span> KM</div>
+      </div>
+      <div class="progress"><div class="progress-fill" id="heroProgress"></div></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 — STATEMENT -->
+  <section id="statement">
+    <p class="mono label">02 — ENGINEERING</p>
+    <h2 class="display words" id="statementLine">Every part was designed to disappear into one line of light.</h2>
+  </section>
+
+  <!-- SECTION 3 — DISMANTLE (pinned scrub) -->
+  <section id="dismantle" class="scrub">
+    <div class="stage">
+      <canvas id="disCanvas"></canvas>
+      <h2 class="display section-title"><span class="ln"><span>Look closer.</span></span></h2>
+      <div class="callouts" id="callouts"></div>
+      <div class="progress"><div class="progress-fill" id="disProgress"></div></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 — LINEUP -->
+  <section id="lineup">
+    <p class="mono label">03 — THE LINEUP</p>
+    <h2 class="display">Five ways to drive the night.</h2>
+    <div class="slides" id="slides"></div>
+  </section>
+
+  <!-- SECTION 5 — RESERVE -->
+  <section id="reserve">
+    <h2 class="display"><span class="ln"><span>Drive the night.</span></span></h2>
+    <p class="body">The GT-E enters production in 2026. Leave your name and be first in line when the city wakes.</p>
+    <button class="reserve-btn mono" data-cursor="RESERVE">RESERVE YOUR NOCTIS</button>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-word">NOCTIS</div>
+  <div class="foot-cols mono">
+    <div><a href="#lineup">Models</a><a href="#dismantle">Technology</a><a href="#reserve">Reserve</a></div>
+    <div><a href="#statement">Engineering</a><a href="#hero">Film</a><a href="#top">Top</a></div>
+    <div><a href="#top">Press</a><a href="#top">Careers</a><a href="#top">Contact</a></div>
+  </div>
+  <p class="mono copy">© 2026 NOCTIS (FICTIONAL BRAND)</p>
+</footer>
+
+<canvas id="grain" aria-hidden="true"></canvas>
+<div id="cursor" aria-hidden="true"><div class="cur-dot"></div><div class="cur-label mono"></div></div>
+
+<script src="config.js?v=1"></script>
+<script src="main.js?v=1"></script>
+</body>
+</html>
