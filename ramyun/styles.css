@@ -689,3 +689,6 @@ html, body { overflow-x: clip; max-width: 100%; }
 .ig-float svg, .wa-float svg { width: 28px; height: 28px; flex: 0 0 auto; }
 .ig-float svg { fill: none; stroke: currentColor; stroke-width: 1.8; }
 @media (max-width: 820px) { .ig-float { right: 78px; bottom: 14px; width: 52px; height: 52px; } .ig-float svg, .wa-float svg { width: 26px; height: 26px; } }
+
+.itp-foot{margin:10px 0 0;opacity:.75;font-size:11px;letter-spacing:.08em}
+.itp-foot b{font-weight:600}
