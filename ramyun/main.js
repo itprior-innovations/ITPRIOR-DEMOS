@@ -58,16 +58,30 @@
     const loadingEl = document.getElementById(canvasId + 'Loading');
     const images = new Array(count + 1);
     let current = 1, target = 1;
-    const FV = '?v=56';
+    const FV = '?v=69';
+    const frameStep = isMobile ? 2 : 1;            // phones hold every other frame: half the requests, same motion
+    const snap = i => (frameStep === 2 ? Math.min(count, i + (i % 2)) : i);
+    const totalWanted = () => Math.ceil(count / frameStep);
     const path = i => (base.indexOf('hero/') > -1 && i >= 191 && i <= 270 ? 'assets/frames/hero-hq/' : (isMobile ? mobBase : base)) + 'frame_' + String(i).padStart(4, '0') + '.webp' + FV;
     let loadedCount = 0;
+    const urgent = [], stream = [], pending = new Set();
+    let inflight = 0;
+    const MAXPAR = isMobile ? 4 : 5;
+    function progress() { if (onProgress) onProgress(loadedCount, totalWanted()); }
     function load(i) {
-      if (i < 1 || i > count || images[i]) return;
+      i = snap(i);
+      if (i < 1 || i > count || images[i] || pending.has(i)) return;
+      pending.add(i);
       const im = new Image();
+      im.decoding = 'async';
       im.src = path(i);
-      im.onload = () => { loadedCount++; if (onProgress) onProgress(loadedCount / count); if (Math.round(current) === i) draw(); };
-      im.onerror = () => { loadedCount++; if (onProgress) onProgress(loadedCount / count); };
-      images[i] = im;
+      im.onload = () => { loadedCount++; pending.delete(i); inflight--; progress(); if (Math.round(current) === i) draw(); pump(); };
+      im.onerror = () => { loadedCount++; pending.delete(i); inflight--; progress(); pump(); };
+      images[i] = im; inflight++;
+    }
+    function pump() {
+      while (inflight < MAXPAR && urgent.length) load(urgent.shift());
+      while (inflight < MAXPAR && stream.length) load(stream.shift());
     }
     function draw() {
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -139,13 +153,18 @@
     }
     addEventListener('resize', size);
     size();
-    for (let i = 1; i <= 20; i++) load(i);
+    let span = 5; // the first call is the opening screen: keep it light, widen once the visitor is actually scrolling
     return {
       setProgress(p) {
         const f = reverse ? 1 + (1 - p) * (count - 1) : 1 + p * (count - 1);
         target = f;
         const c = Math.round(f);
-        for (let i = c - 12; i <= c + 12; i++) load(i);
+        for (let i = c - span; i <= c + span; i++) {
+          if (i < 1 || i > count || images[snap(i)] || pending.has(snap(i))) continue;
+          urgent.push(i);
+        }
+        span = 18;
+        pump();
       },
       step() {
         if (REDUCED) { current = target; draw(); return; }
@@ -154,12 +173,13 @@
         draw();
       },
       frame() { return clamp(Math.round(current), 1, count); },
-      loadAll() {
-        const first = Math.min(count, 108);
-        for (let i = 1; i <= first; i++) load(i);
-        let n = first + 1;
-        const pump = () => { for (let k = 0; k < 6 && n <= count; k++) load(n++); if (n <= count) setTimeout(pump, 140); };
-        setTimeout(pump, 2500);
+      start() {
+        // the opening frames first: these are all the first screen needs
+        for (let i = 1; i <= 10; i++) urgent.push(i);
+        // a coarse skeleton, so a fast scroll always lands on a real frame
+        const gap = Math.max(8, Math.round(count / 24));
+        for (let i = 11; i <= count; i += gap) stream.push(i);
+        pump();
       }
     };
   }
@@ -199,21 +219,19 @@
     document.body.classList.remove('is-loading');
   }
   const heroFramePct = $('#heroFramePct');
-  function onHeroProgress(r) {
+  function onHeroProgress(loaded, total) {
+    const r = total ? loaded / total : 0;
     loaderBar.style.width = (r * 100).toFixed(0) + '%';
     loaderPct.textContent = Math.round(r * 100) + '%';
     if (heroFramePct) heroFramePct.textContent = Math.round(r * 100) + '%';
-    if (r >= 0.3) setTimeout(reveal, 350); // chef segment in, rest streams behind
-    // slow connections: enter once half the sequence is in; the rest streams behind the fallback frames
-    if (r >= 0.5) setTimeout(() => { if (lastRatio >= 0.5) reveal(); }, 20000);
-    lastRatio = r;
+    // enter as soon as the opening frames are in; the rest streams behind them
+    if (loaded >= 8) setTimeout(reveal, 220);
   }
-  let lastRatio = 0;
-  setTimeout(reveal, 45000); // safety: never trap the visitor
+  setTimeout(reveal, 8000); // safety: never trap the visitor
 
   const HERO_FRAMES = 347; // chef 95 + steam 95 + chopsticks lift 79 + explode 78
   const hero = makeScrub('heroCanvas', 'assets/frames/hero/', 'assets/frames/hero-mobile/', HERO_FRAMES, false, onHeroProgress);
-  hero.loadAll();
+  hero.start();
   /* ---------- THE SPLASH: Veo explode clip, scrubbed by scroll ---------- */
   /* ---------- element handles ---------- */
   const heroStage = $('#hero');
@@ -239,6 +257,13 @@
   const simmerMedia = $('#simmerMedia');
   const simVids = $$('.sim-vid');
   const simActive = () => simVids.find(v => getComputedStyle(v).display !== 'none');
+  const portraitMQ = matchMedia('(max-aspect-ratio:1/1)');
+  const setPosters = () => simVids.forEach(v => {
+    const want = portraitMQ.matches ? v.dataset.posterP : v.dataset.posterL;
+    if (want && v.getAttribute('poster') !== want) v.setAttribute('poster', want);
+  });
+  setPosters();
+  if (portraitMQ.addEventListener) portraitMQ.addEventListener('change', setPosters);
   if (simmerMedia && simVids.length) new IntersectionObserver(es => es.forEach(e => {
     const v = simActive();
     simVids.forEach(x => { if (x !== v) x.pause(); });
@@ -630,9 +655,9 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
 (function () {
   const KEY = 'ramyun-sound';
   const a = document.createElement('audio');
-  a.innerHTML = '<source src="assets/audio/senbazuru-loop.m4a?v=3" type="audio/mp4"><source src="assets/audio/senbazuru-loop.mp3?v=3" type="audio/mpeg">';
+  a.innerHTML = '<source src="assets/audio/ramen-lofi-loop.m4a?v=69" type="audio/mp4"><source src="assets/audio/ramen-lofi-loop.mp3?v=69" type="audio/mpeg">';
   window.__bgm = a;
-  a.loop = true; a.volume = 0.5; a.preload = 'auto';
+  a.loop = true; a.volume = 0.5; a.preload = 'none'; // nothing downloads until it can actually be heard
   const btn = document.createElement('button');
   btn.className = 'snd-toggle'; btn.type = 'button';
   btn.innerHTML = '<span class="snd-ico"></span><span class="snd-txt mono"></span>';
@@ -651,7 +676,8 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
   paint(false);
   if (want) {
     a.muted = false;
-    tryPlay().catch(() => { a.muted = true; tryPlay().catch(() => {}); paint(false); });
+    // if the browser blocks autoplay, wait for the first touch instead of pulling 400KB of audio for a silent play
+    tryPlay().catch(() => paint(false));
   }
   const evs = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll', 'click'];
   const unmute = ev => {
@@ -677,8 +703,8 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
   let cur = -1, tick = false;
   const imgs = [...sec.querySelectorAll('img')];
   const warm = () => imgs.forEach(im => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); });
-  addEventListener('load', () => setTimeout(warm, 600)); if (document.readyState === 'complete') setTimeout(warm, 600);
-  new IntersectionObserver(es => { if (es[0].isIntersecting) warm(); }, { rootMargin: '1500px 0px' }).observe(sec);
+  // one viewport of lead time is enough: these are 800w files, ~40KB each
+  new IntersectionObserver(es => { if (es[0].isIntersecting) { warm(); es[0].target && this; } }, { rootMargin: '1200px 0px' }).observe(sec);
   function upd() {
     const r = sec.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
     const n = slides.length, f = Math.min(n - 0.001, p * n), i = Math.floor(f), local = f - i;

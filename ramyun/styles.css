@@ -2,6 +2,15 @@
    RAMYUN by Just Thai — cinematic scroll site (original code)
    Brand: official red #ED1B24 (from the Ramyun logo)
    ============================================================ */
+
+/* ---------- self-hosted fonts (subset, woff2) ---------- */
+@font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/anton-400.woff2') format('woff2'); }
+@font-face { font-family: 'Gochi Hand'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/gochi-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/plex-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('assets/fonts/plex-500.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Serif JP'; font-style: normal; font-weight: 500; font-display: swap; src: url('assets/fonts/notojp-500.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Serif JP'; font-style: normal; font-weight: 900; font-display: swap; src: url('assets/fonts/notojp-900.woff2') format('woff2'); }
+
 :root {
   --bg: #0a0807;
   --bg2: #121009;
