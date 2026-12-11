@@ -163,22 +163,33 @@
     }, 300);
   }
 
+  /* The loader is a brand frame, not a wait for the film. It lifts as soon as the hero
+     photograph is decoded, so the counter never sits at 095 behind a frame that has already
+     drawn. The floor keeps the wordmark from flashing; the ceiling keeps it from hanging. */
+  function whenPosterReady(cb) {
+    var t0 = Date.now(), done = false;
+    function go() { if (done) return; done = true; cb(); }
+    setTimeout(go, 2600);
+    var img = document.getElementById('heroPosterImg');
+    function ready() { setTimeout(go, Math.max(0, 380 - (Date.now() - t0))); }
+    if (img && img.decode) img.decode().then(ready, ready);
+    else if (img) { if (img.complete) ready(); else img.addEventListener('load', ready); }
+  }
+
   if (REDUCED) {
     /* Reduced motion shows one still per film and nothing else. It used to load all 574
        frames to draw two of them, which made this the heaviest path on the page. */
     heroScrub = makeScrub(heroWrapper, document.getElementById('heroCanvas'), 'assets/frames/hero/manifest.json', { still: 0.34 });
-    var tr = Date.now();
-    var waitR = setInterval(function () {
-      if (heroScrub.seq.drew || Date.now() - tr > 6000) { clearInterval(waitR); finishPreload(); }
-    }, 80);
+    whenPosterReady(finishPreload);
     disScrub = makeScrub(disWrapper, document.getElementById('disCanvas'), 'assets/frames/dismantle/manifest.json', { still: 1 });
     buildStatic();
   } else {
     heroScrub = makeScrub(heroWrapper, document.getElementById('heroCanvas'), 'assets/frames/hero/manifest.json');
-    var t0 = Date.now();
-    var wait = setInterval(function () {
-      if (heroScrub.seq.drew || Date.now() - t0 > 6000) { clearInterval(wait); finishPreload(); }
-    }, 80);
+    /* size the canvas before its first frame lands, so the first photograph drawn is already
+       the phone crop: no wide frame that re-crops a moment later */
+    heroScrub.resize();
+    requestAnimationFrame(function () { heroScrub.resize(); });
+    whenPosterReady(finishPreload);
     setTimeout(function () {
       disScrub = makeScrub(disWrapper, document.getElementById('disCanvas'), 'assets/frames/dismantle/manifest.json');
     }, 1200);
@@ -364,11 +375,18 @@
 
   /* ---------------- main loop ---------------- */
 
+  var posterHidden = false;
+
   function tickAll() {
     if (!REDUCED) {
       if (heroScrub) {
         heroScrub.tick();
         var p = heroScrub.progress;
+        if (heroScrub.seq.drew && !posterHidden) {
+          posterHidden = true;
+          var hp = document.getElementById('heroPoster');
+          if (hp) hp.style.opacity = '0';
+        }
 
         chapters.forEach(function (c, i) {
           var on = p >= c.range[0] && p <= c.range[1];
