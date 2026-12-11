@@ -22,7 +22,7 @@ function buildProps(t){props.innerHTML='';POS.forEach((p,i)=>{const e=document.c
  if(t.shape==='ring'){e.style.background='transparent';e.style.border=`${Math.max(5,s/6)}px solid #c9a24a`}
  e.style.zIndex=i%2?5:3;props.appendChild(e)})}
 let cur=-1;
-function fit(){const w=$('wtxt');w.style.fontSize='30vw';const mx=innerWidth*.88,cw=w.getBoundingClientRect().width;if(cw>mx)w.style.fontSize=(30*mx/cw)+'vw'}
+function fit(){const w=$('wtxt');w.style.fontSize='30vw';const mx=innerWidth*.84-6,cw=w.getBoundingClientRect().width;if(cw>mx)w.style.fontSize=(30*mx/cw)+'vw'}
 addEventListener('resize',()=>{fit();place()});
 
 /* one colourway = one shot. The still holds; the frame pushes slowly and the type drifts.
@@ -36,15 +36,19 @@ function set(i,quiet){i=(i+T.length)%T.length;if(i===cur)return;cur=i;lastI=i;co
  $('shoe').src='assets/'+IMG[i]+'.webp?v=7';
  $('shoe').style.filter=t.sh||'drop-shadow(0 22px 18px #0006)';
  fit();
- [...sw.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ const tl=(function(h){const n=parseInt(h.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return (0.2126*r+0.7152*g+0.0722*b)/255})(t.bg);
+ const onTile=tl<0.45?'rgba(255,255,255,.34)':'rgba(12,12,12,.46)',offTile=tl<0.45?'rgba(255,255,255,.18)':'rgba(12,12,12,.3)';
+ [...sw.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.style.backgroundColor=j===i?onTile:offTile});
  buildProps(t);
  if(!quiet){['shoewrap:in-shoe','word:in-word','props:in-props'].forEach(s=>{const[id,c]=s.split(':'),e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c)})}
  $('hint').style.opacity=0}
 
 /* scroll drives the film: 0 at the top of #film, 1 at the end of its last shot */
 let lastI=-1,mx=0,my=0,raf=0;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function prog(){const r=film.getBoundingClientRect(),span=r.height-innerHeight;const y=Math.min(Math.max(-r.top,0),span);return span>0?y/span:0}
 function place(){
+  if(RM){if(cur<0)set(0,true);return}
   const q=prog(),n=T.length,f=Math.min(q*n,n-1e-6),i=Math.floor(f);
   if(i!==lastI)set(i,true);
   const push=1+0.04*q;                       // one continuous push, never resets at a cut
@@ -63,7 +67,7 @@ function pick(i){i=(i+T.length)%T.length;set(i);goto(i)}
 window.__set=(i)=>pick(i);
 const q0=new URLSearchParams(location.search);
 set(+(q0.get('t')||0),true);
-requestAnimationFrame(()=>{place();if(q0.get('t')!=null)goto(+(q0.get('t')||0))});
+requestAnimationFrame(()=>{place();if(!RM&&q0.get('t')!=null)goto(+(q0.get('t')||0))});
 
 // swipe (horizontal only, so it never fights the page scroll)
 let x0=null,y0=null;

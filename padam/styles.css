@@ -12,11 +12,11 @@ body{background:#000;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-
 #shoe{width:100%;height:auto;display:block;transform:rotate(-6deg);filter:drop-shadow(0 22px 18px #0006)}
 .props{position:absolute;inset:0;z-index:3;pointer-events:none}
 .p{position:absolute;background:var(--pbg);border-radius:50%;opacity:.9;transition:background .9s}
-.meta{position:absolute;z-index:6;left:20px;top:58svh}
+.meta{position:absolute;z-index:6;left:20px;bottom:calc(212px + env(safe-area-inset-bottom));top:auto}
 .meta .tag{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
 .meta h1{font-size:30px;line-height:1;font-weight:800;letter-spacing:-.02em;max-width:9ch}.meta p{margin-top:8px;font-size:13px;opacity:.8;max-width:22ch;line-height:1.35}
 .swatches{position:absolute;z-index:7;left:0;right:0;bottom:calc(150px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px}
-.sw{width:42px;height:42px;border-radius:12px;border:1px solid #ffffff4d;background:#ffffff1a center/86% no-repeat;cursor:pointer;padding:0;transition:transform .3s,border-color .3s,background-color .3s}.sw.on{transform:scale(1.12);border-color:var(--ink);background-color:#ffffff2e}
+.sw{width:42px;height:42px;border-radius:12px;border:1px solid #ffffff4d;background:center/88% no-repeat;box-shadow:inset 0 0 0 1px #ffffff26;cursor:pointer;padding:0;transition:transform .3s,border-color .3s,background-color .3s}.sw.on{transform:scale(1.12);border-color:var(--ink)}
 .buy{position:absolute;z-index:8;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));background:#ffffff14;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff2a;border-radius:20px;padding:12px;text-align:center}
 .sizes{display:flex;gap:4px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
 .sz{min-width:36px;padding:7px 5px;border:1px solid #ffffff55;border-radius:10px;background:transparent;color:var(--ink);font-size:13px;cursor:pointer}.sz.on{background:var(--ink);color:var(--bg)}
@@ -44,3 +44,22 @@ body{background:#000;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-
 .info.sheet{position:fixed;inset:0;z-index:60;overflow:auto;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);padding-top:70px;-webkit-overflow-scrolling:touch}.info.sheet.on{transform:none}
 .info .x{position:absolute;right:16px;top:-46px;background:var(--pbg);color:#10200f;border:0;border-radius:99px;padding:9px 16px;font-weight:700;font-size:12px}
 .store{background:none;border:1px solid var(--outline);color:var(--ink);border-radius:99px;padding:6px 14px;font-size:12px;margin-right:10px}.bar{align-items:center}
+
+/* short phones: 360x640 is the case that failed, the copy sat under the thumbnails */
+@media(max-height:720px){
+ .word{top:8svh}
+ .shoewrap{top:23svh;width:min(72vw,560px);margin-left:calc(min(72vw,560px)/-2)}
+ .meta h1{font-size:26px}.meta p{font-size:12px;margin-top:6px}
+}
+@media(max-height:600px){
+ .shoewrap{top:20svh;width:min(62vw,520px);margin-left:calc(min(62vw,520px)/-2)}
+ .meta h1{font-size:23px}.meta .tag{font-size:10px}
+}
+/* reduced motion: no film, no floating props, the shots stay reachable from the row */
+@media(prefers-reduced-motion:reduce){
+ #film{height:auto}
+ #stage{position:relative}
+ .p{animation:none}
+ .shoewrap,.word,.props{transform:none!important}
+ .in-shoe,.in-word,.in-props .p{animation:none!important}
+}
