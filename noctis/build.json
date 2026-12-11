@@ -3,11 +3,12 @@
     "config.js": "sha256:26cbcb59d35f1d138fa1dacfbac15b17004ffba4ec4fb8edd125e416a6415d22",
     "index.html": "sha256:013c8ec71d78efe592e37609a38fa8279d36a78587d0a9515fd02a1abf75c414",
     "main.js": "sha256:621b3694db1fc0a5cffda923c49f52621086113b22b0a35527f6fd341b0980f1",
-    "scrollcam.js": "sha256:d25d61d76dd51fe07bffeda9609b3a21d21012b3ca6e29293a341d3e94f8f16c",
-    "styles.css": "sha256:e6ab62002f7c7622a646a8bf8101daacb5518f9dbceeac025856f5355ae92727"
+    "scrollcam.js": "sha256:ac9071f8b41280e75c33ed0e50a605662fbb406398a6469616f64a7cc74ab50d",
+    "styles.css": "sha256:e6ab62002f7c7622a646a8bf8101daacb5518f9dbceeac025856f5355ae92727",
+    "assets/frames/hero/manifest.json": "sha256:0f8999d0ff2fac28ddc4c29465fb4f759a07f62fe75fa28aa0044705338ea629"
   },
-  "build": 23,
-  "built_at": "2026-12-11T08:32:34+05:30",
+  "build": 24,
+  "built_at": "2026-12-11T08:50:41+05:30",
   "note": "hashes are of the files as committed here; compare against the served bytes",
   "site": "noctis"
 }

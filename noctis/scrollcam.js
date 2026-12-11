@@ -70,6 +70,7 @@
     this.manifestUrl = manifestUrl;
     this.base = manifestUrl.replace(/[^/]*$/, '');
     this.focal = (opts.focal || '50,50').split(',').map(Number);
+    this.focalX = null;   /* per-frame portrait focal track from the manifest, if the film has one */
     this.zoom = opts.zoom || 1.04;
     this.fitMode = opts.fit || null;
     this.still = (opts.still != null) ? clamp(opts.still) : null;
@@ -128,6 +129,7 @@
       .then(function (r) { return r.json(); })
       .then(function (m) {
         self.manifest = m;
+        self.focalX = (m.focalX && m.focalX.length) ? m.focalX : null;
         var d = self.set();
         self.raw = d.count || m.count || 0;
         /* Half-density playback on phones: the camera still moves frame by frame, but a
@@ -275,6 +277,12 @@
     var s = Math.max(cw / iw, ch / ih) * this.zoom;
     var w = iw * s, h = ih * s;
     var fx = this.focal[0] / 100, fy = this.focal[1] / 100;
+    /* a film can carry its own focal track: the subject is followed frame by frame instead of
+       one fixed point, which is what keeps a moving subject inside a portrait crop */
+    if (this.focalX) {
+      var t = (this.drawn > 0 ? this.drawn : 0) * (this.step || 1);
+      if (t < this.focalX.length) fx = this.focalX[t];
+    }
     var ox = clamp(-(fx * w - cw / 2), cw - w, 0);
     var oy = clamp(-(fy * h - ch / 2), ch - h, 0);
     this.ctx.drawImage(im, ox, oy, w, h);
