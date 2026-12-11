@@ -20,6 +20,10 @@ img,video{display:block}
 .hero-copy .wordmark-hero{font-size:clamp(38px,9vw,110px);letter-spacing:.3em;font-weight:400;margin:10px 0}
 .kicker{opacity:.8}
 .tower-copy h2{font-size:clamp(26px,5vw,54px);font-weight:400;letter-spacing:.06em}
+/* the tower chapter lands on the lit balcony frames, where a cream serif heading drops to
+   1.21:1 against the brightest panels; it gets its own ground instead of a stronger shadow */
+.tower-copy::before{content:'';position:absolute;inset:-34px -8vw -14vh;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 58%,rgba(6,8,11,.78) 0%,rgba(6,8,11,.55) 42%,rgba(6,8,11,0) 76%)}
 /* interiors whip track */
 .wx-track{position:absolute;inset:0;will-change:transform,filter}
 .wx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
