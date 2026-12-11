@@ -14,10 +14,10 @@
     "assets/thumbs/sneaker_white.png": "sha256:0196f7d177bcea9ebc88e7fe38683840a7d5a45907be306a4b898542729ca71d",
     "index.html": "sha256:55ac07cd22207de13391a209643eab12db70669717a7c50d3c38bb6bf18ac075",
     "main.js": "sha256:b05e089056471c46a053a8f16a95e3b4ef51fe2491b19c9ad96a92b39e490022",
-    "styles.css": "sha256:2cfc49a0073cd13e5ba58d78b83f11304dc3a48c863a45d620904271995c7e76"
+    "styles.css": "sha256:37986e0ae6b3bf7c01533b8183202493dc21efc53e8cc8f4377359a16e42a89d"
   },
-  "build": 1,
-  "built_at": "2026-12-11T09:33:58+05:30",
+  "build": 2,
+  "built_at": "2026-12-11T09:35:32+05:30",
   "note": "hashes are of the files as committed here; compare against the served bytes",
   "site": "padam"
 }
