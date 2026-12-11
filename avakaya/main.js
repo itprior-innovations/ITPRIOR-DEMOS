@@ -46,7 +46,7 @@ function render(p){
   f.g.setAttribute('opacity',(fin*(1-fout)).toFixed(3));
   f.g.setAttribute('transform',`translate(${f.x} ${f.y+bob+(1-fin)*260}) rotate(${rot}) scale(${f.s*(.6+.4*fin)})`);});
  // slash
- const sl=seg(p,.68,.74),cl=$('cutline');$('slashes').setAttribute('opacity',sl>0?1:0);cl.setAttribute('stroke-dashoffset',(1-out(sl))*1000);
+ const sl=seg(p,.68,.74),cl=$('cutline');$('slashes').setAttribute('opacity',(sl>0&&p<.75)?1:0);cl.setAttribute('stroke-dashoffset',(1-out(sl))*1000);
  // cubes burst then settle
  cubes.forEach(c=>{const t=seg(p,.74+c.d,.82+c.d);const e=out(t);
   const x=200+(c.tx-200)*e,y=260+(c.ty-260)*e-Math.sin(t*Math.PI)*c.v*.6;
@@ -55,13 +55,14 @@ function render(p){
  // jar
  const jp=ease(seg(p,.86,.94));jar.setAttribute('opacity',clamp(jp*3));jar.setAttribute('transform',`translate(0 ${(1-jp)*320})`);
  // chapters
- ch[0].style.opacity=seg(p,.6,.64)*(1-seg(p,.72,.74));ch[1].style.opacity=seg(p,.76,.8)*(1-seg(p,.84,.86));ch[2].style.opacity=seg(p,.9,.92)*(1-seg(p,.93,.945));
+ ch[0].style.opacity=(p>=.6&&p<=.74)?1:0;ch[1].style.opacity=(p>=.76&&p<=.86)?1:0;ch[2].style.opacity=(p>=.9&&p<=.945)?1:0;
  tiers.style.opacity=seg(p,.94,.99);tiers.style.transform=`translateY(${(1-seg(p,.94,.99))*30}px)`;
  const idx=p<.44?0:p<.74?1:p<.86?2:3;dots.forEach((d,i)=>{d.className=i===idx?'on':'';d.style.background=idx>=1?'#fff':''});
 }
 let cur=0;const read=()=>{const r=track.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
 const q=new URLSearchParams(location.search);if(q.has('p'))window.__fixed=parseFloat(q.get('p'));
 window.__setP=v=>{window.__fixed=v;render(v)};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;if(RM)window.__fixed=1;
 (function tick(){const t=window.__fixed!=null?window.__fixed:read();cur+=(t-cur)*(window.__fixed!=null?1:.14);render(cur);requestAnimationFrame(tick)})();
 const toast=$('toast'),demo=()=>{toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1800)};
 ['topOrder','cta'].forEach(i=>$(i).addEventListener('click',demo));
