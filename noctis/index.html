@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300;125,400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<!-- the first viewport is the car: ask for the film's opening frame before the stylesheet -->
+<link rel="preload" as="image" href="assets/frames/hero/small/frame_0001.webp" media="(max-width:840px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/frames/hero/frame_0001.webp" media="(min-width:841px)" fetchpriority="high">
 <link rel="stylesheet" href="styles.css?v=2">
 <noscript><style>
 /* No script: the preloader would sit there forever. Show a poster frame and the words. */
@@ -61,6 +64,10 @@
   <!-- SECTION 1 — HERO (pinned scrub) -->
   <section id="hero" class="scrub">
     <div class="stage">
+      <picture id="heroPoster" aria-hidden="true">
+        <source media="(min-width:841px)" srcset="assets/frames/hero/frame_0001.webp">
+        <img id="heroPosterImg" src="assets/frames/hero/small/frame_0001.webp" alt="" fetchpriority="high">
+      </picture>
       <canvas id="heroCanvas"></canvas>
       <div class="chapters">
         <div class="chapter" id="ch-wake">
