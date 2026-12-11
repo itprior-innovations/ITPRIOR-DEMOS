@@ -1,0 +1,23 @@
+{
+  "assets": {
+    "assets/sn_blossom.webp": "sha256:01c2a251301fd2c870383d7faaf9bd1bc6f5a2ef9cdd10ce83651ee287b0542b",
+    "assets/sn_ember.webp": "sha256:dae979ce2aea1eb67549bc11dc3904c419e1d92d887f43ff224a2a5edd626cb9",
+    "assets/sn_indigo.webp": "sha256:03e7b5458fdf2eddc79b608ef193585bc72a08b4e0d534a879ca05a937e4d4e1",
+    "assets/sn_lime.webp": "sha256:bf16bec390d5de0ccc4177518f64a7b296781b0b103dfb159cc06ecead33e5a8",
+    "assets/sn_noir.webp": "sha256:ad71b2063cf02d599dd87d22fbe164a7ac919bca203ee19307bfeb31be26a247",
+    "assets/sneaker_white.webp": "sha256:4400f853891c6f67baba108da6d26aca823df1836650b30cdf1de025ccf1f565",
+    "assets/thumbs/sn_blossom.png": "sha256:bdbd5ccce0bc3ddd2e6b6ab28ffa91a9d96deb05ab9d3747d562eab52dc5740e",
+    "assets/thumbs/sn_ember.png": "sha256:732df27cf73940c94900ba4157ca1e9420337351bce7cfbab16188e1d91fbfa8",
+    "assets/thumbs/sn_indigo.png": "sha256:967b6da9666ff5857d7469f3d05da43fa91e9198999cf9e8bd7150f6bf62d2b0",
+    "assets/thumbs/sn_lime.png": "sha256:8640894592be71b4e40ec177f13d786d2b7fbebbfcd6bde41692e1b9ba876f53",
+    "assets/thumbs/sn_noir.png": "sha256:84798cc7fb873807aefc81fde7bb5850437db9ce095f3731886a10a77493f45c",
+    "assets/thumbs/sneaker_white.png": "sha256:0196f7d177bcea9ebc88e7fe38683840a7d5a45907be306a4b898542729ca71d",
+    "index.html": "sha256:55ac07cd22207de13391a209643eab12db70669717a7c50d3c38bb6bf18ac075",
+    "main.js": "sha256:b05e089056471c46a053a8f16a95e3b4ef51fe2491b19c9ad96a92b39e490022",
+    "styles.css": "sha256:2cfc49a0073cd13e5ba58d78b83f11304dc3a48c863a45d620904271995c7e76"
+  },
+  "build": 1,
+  "built_at": "2026-12-11T09:33:58+05:30",
+  "note": "hashes are of the files as committed here; compare against the served bytes",
+  "site": "padam"
+}
