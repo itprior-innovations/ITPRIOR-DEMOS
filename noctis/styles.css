@@ -107,10 +107,13 @@ a{color:inherit;text-decoration:none}
 /* HUD */
 .hud{
   position:absolute;left:24px;top:50%;transform:translateY(-50%);
-  display:flex;flex-direction:column;gap:14px;color:var(--fog);
+  display:flex;flex-direction:column;gap:14px;color:#AEB3BC;
   text-shadow:0 1px 3px rgba(0,0,0,.95),0 2px 14px rgba(0,0,0,.85);
   padding:14px 16px;border-radius:2px;
-  background:linear-gradient(90deg,rgba(7,8,10,.55),rgba(7,8,10,0));
+  /* the readout crosses bright frames (wet road, headlights); a flat near-solid ground
+     keeps the units legible without touching the film itself */
+  background:rgba(7,8,10,.90);
+  box-shadow:0 0 0 1px rgba(237,234,228,.10);
 }
 .hud-chapter{display:flex;align-items:center;gap:8px;color:var(--bone)}
 .tick{width:8px;height:2px;background:var(--taillight);display:inline-block}
@@ -250,7 +253,9 @@ footer{border-top:1px solid var(--hairline);padding:56px 32px 32px}
   html{scroll-behavior:auto}
   .scrub{height:auto !important}
   .stage{position:relative;height:100vh}
-  .chapter{position:relative;top:auto;opacity:1;margin:8vh 0;pointer-events:auto}
+  /* #ch-gte carries bottom:12vh for the pinned layout; on a relative box that pulls it
+     36px up into the chapter above it at 1440 */
+  .chapter{position:relative;top:auto;bottom:auto;opacity:1;margin:8vh 0;pointer-events:auto}
   .chapters{position:relative;display:block}
   .pulse-line{animation:none}
   .ln>span{transform:none}
@@ -266,4 +271,22 @@ footer{border-top:1px solid var(--hairline);padding:56px 32px 32px}
   /* speed, distance and chapter count are readouts of a film that is not running here,
      and they print straight across the chapter headlines once the pin is gone */
   .hud{display:none}
+  /* the statement words and the part callouts are raised by scroll handlers that do not
+     run here; with the pin gone nothing ever reveals them, so they start visible */
+  .words .w{opacity:1}
+  /* the four part notes are annotations pinned to a frame that no longer scrubs; on the
+     still they landed on top of the headline and on bright chrome, so they become a
+     readable list over a scrim at the foot of the frame instead */
+  #dismantle .callouts{
+    inset:auto 0 0 0;pointer-events:auto;display:flex;flex-direction:column;gap:12px;
+    padding:56px 24px 26px;
+    background:linear-gradient(to top,rgba(10,11,13,.96) 0%,rgba(10,11,13,.92) 62%,rgba(10,11,13,0) 100%);
+  }
+  #dismantle .callout{position:static;transform:none;opacity:1;text-align:left}
+  #dismantle .callout .dot,#dismantle .callout .line{display:none}
+  #dismantle .callout.right .cl-text{margin-left:0}
+  /* fog grey measured 2.3-4.5:1 over the bright plate; bone is 6.3-16:1 on the same pixels */
+  #dismantle .callout .cl-text{color:var(--bone)}
+  /* a progress bar for a film that is not running is a control that never moves */
+  .progress{display:none}
 }

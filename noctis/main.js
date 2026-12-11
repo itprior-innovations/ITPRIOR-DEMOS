@@ -315,8 +315,9 @@
     function size() { c.width = window.innerWidth; c.height = window.innerHeight; }
     size();
     window.addEventListener('resize', size);
-    var last = 0;
+    var last = 0, running = false;
     function shift(t) {
+      if (document.hidden) { running = false; return; }
       if (t - last > 125) {
         last = t;
         ctx.clearRect(0, 0, c.width, c.height);
@@ -327,7 +328,9 @@
       }
       requestAnimationFrame(shift);
     }
-    requestAnimationFrame(shift);
+    function startGrain() { if (!running) { running = true; requestAnimationFrame(shift); } }
+    document.addEventListener('visibilitychange', startGrain);
+    startGrain();
   })();
 
   /* ---------------- custom cursor ---------------- */
