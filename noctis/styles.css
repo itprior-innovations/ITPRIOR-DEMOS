@@ -257,3 +257,10 @@ footer{border-top:1px solid var(--hairline);padding:56px 32px 32px}
   #cursor{display:none !important}
   body.cursor-on,body.cursor-on a,body.cursor-on button{cursor:auto}
 }
+
+/* the closing hero line has two versions; only one may ever show */
+.when-still{display:none}
+@media(prefers-reduced-motion:reduce){
+  .when-moves{display:none}
+  .when-still{display:inline}
+}
