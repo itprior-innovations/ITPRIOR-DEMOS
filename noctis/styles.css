@@ -263,4 +263,7 @@ footer{border-top:1px solid var(--hairline);padding:56px 32px 32px}
 @media(prefers-reduced-motion:reduce){
   .when-moves{display:none}
   .when-still{display:inline}
+  /* speed, distance and chapter count are readouts of a film that is not running here,
+     and they print straight across the chapter headlines once the pin is gone */
+  .hud{display:none}
 }
