@@ -9,7 +9,7 @@ html,body{background:var(--cream);overscroll-behavior:none}body{font-family:syst
 .kick{position:absolute;left:0;right:0;top:calc(20svh + clamp(64px,23vw,170px) + 14px);text-align:center;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#8a5a48;opacity:0;z-index:2;will-change:transform,opacity}
 .word{position:absolute;left:0;right:0;top:20svh;text-align:center;font-family:var(--ff);font-style:italic;font-weight:800;font-size:clamp(64px,23vw,170px);line-height:1;color:var(--red);letter-spacing:-.03em;opacity:0;z-index:2;will-change:transform,opacity;text-shadow:0 6px 0 #7d120d44}
 #art{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible}
-.chap{position:absolute;left:20px;bottom:90px;color:#fff;font-size:14px;opacity:0;z-index:6;letter-spacing:.04em}.chap b{font-family:var(--ff);font-size:22px;margin-right:8px;color:#ffd7a0}
+.chap{position:absolute;left:20px;bottom:90px;color:#fff;font-size:14px;opacity:0;z-index:6;letter-spacing:.04em;text-shadow:0 1px 3px rgba(60,8,4,.65),0 0 10px rgba(60,8,4,.35)}.chap b{font-family:var(--ff);font-size:22px;margin-right:8px;color:#ffd7a0}
 .tiers{position:absolute;z-index:7;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));text-align:center;color:#fff;opacity:0;transform:translateY(30px)}
 .tiers span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
 .tiers .t{background:transparent;color:#fff;border:1px solid #ffffff99;border-radius:99px;padding:8px 16px;margin:0 4px 12px;font-size:13px}.tiers .t.on{background:#fff;color:var(--red)}
