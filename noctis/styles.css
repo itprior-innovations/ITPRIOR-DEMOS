@@ -351,3 +351,10 @@ footer{border-top:1px solid var(--hairline);padding:56px 32px 32px}
 .type-only .slide .s-specs{gap:16px;margin-bottom:16px}
 .type-only #reserve{border-top:1px solid var(--hairline);min-height:auto;padding:18vh 24px}
 .type-only .credit{font-size:11px;line-height:1.7;max-width:62ch;margin-top:10px}
+
+/* lineup cards, forced: the detail block sits in flow so each card is as tall as its content */
+.type-only .slides{display:grid!important;height:auto!important;align-items:stretch}
+.type-only .slide{height:auto!important;min-height:0!important;position:relative!important;overflow:visible!important}
+.type-only .slide .s-num{position:static!important;display:block}
+.type-only .slide .s-detail{position:static!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;opacity:1!important;transform:none!important;padding:0!important}
+.type-only .slide .s-detail::before{content:none!important}
