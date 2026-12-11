@@ -260,6 +260,13 @@ footer{border-top:1px solid var(--hairline);padding:56px 32px 32px}
   /* #ch-gte carries bottom:12vh for the pinned layout; on a relative box that pulls it
      36px up into the chapter above it at 1440 */
   .chapter{position:relative;top:auto;bottom:auto;opacity:1;margin:8vh 0;pointer-events:auto}
+  /* the id rule below outranks .chapter, so bottom:12vh survived and pulled this chapter up
+     into the one above it: at 390 GT-E printed straight over IT BRINGS ITS OWN */
+  #ch-gte{top:auto;bottom:auto}
+  /* the spec line sits on whatever the still frame has behind it, and the taillight
+     reflection drops it to 1.79:1 at the tenth percentile, so it gets its own ground */
+  .chapter .specs{background:rgba(7,8,10,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    padding:7px 14px;border-radius:999px;color:var(--bone)}
   .chapters{position:relative;display:block}
   .pulse-line{animation:none}
   .ln>span{transform:none}
