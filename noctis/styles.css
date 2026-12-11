@@ -54,12 +54,18 @@ a{color:inherit;text-decoration:none}
 .ln:nth-child(3)>span{transition-delay:0.16s}
 
 /* ---------- PRELOADER ---------- */
+/* the loader's ground is the hero photograph itself, so the first thing on screen is the car
+   and the wordmark sits on it instead of on a blank field */
 #preloader{
-  position:fixed;inset:0;z-index:200;background:var(--asphalt);
+  position:fixed;inset:0;z-index:200;
+  background:var(--asphalt) url(assets/frames/hero/small/frame_0001.webp) 50% 50%/cover no-repeat;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
   transition:opacity 0.8s var(--ease);
 }
 #preloader.done{opacity:0;pointer-events:none}
+@media(min-width:841px){#preloader{background-image:url(assets/frames/hero/frame_0001.webp)}}
+#preloader::before{content:"";position:absolute;inset:0;background:rgba(7,8,10,.52)}
+#preloader>*{position:relative;z-index:1}
 .pre-word{font-family:var(--display);font-stretch:125%;font-weight:300;letter-spacing:0.02em;font-size:clamp(28px,4vw,44px);text-transform:uppercase}
 .pre-track{width:min(320px,60vw);height:1px;background:var(--hairline);position:relative}
 .pre-line{position:absolute;left:50%;top:0;height:1px;width:0;background:var(--xenon);transform:translateX(-50%)}
@@ -84,6 +90,11 @@ a{color:inherit;text-decoration:none}
 .scrub{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--asphalt)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+/* the film's opening frame, behind the canvas: the first photograph is on screen before the
+   scrub engine has decoded anything, at the same crop the canvas will use */
+#heroPoster{position:absolute;inset:0;display:block;z-index:0;pointer-events:none;overflow:hidden;transition:opacity .5s var(--ease)}
+/* the canvas and the chapters both sit above the poster; the poster must never cover type */
+#heroPoster img{display:block;width:100%;height:100%;object-fit:cover;object-position:49.7% 50%;transform:scale(1.04)}
 .progress{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--hairline)}
 .progress-fill{height:1px;width:0;background:var(--xenon)}
 
