@@ -1,1 +1,2 @@
-{"count": 144, "dir": ".", "prefix": "frame_", "pad": 4, "ext": "webp", "width": 1280, "height": 720}
+{"count": 144, "dir": ".", "prefix": "frame_", "pad": 4, "ext": "webp", "width": 1280, "height": 720,
+ "small": {"count": 144, "dir": "small", "prefix": "frame_", "pad": 4, "ext": "webp", "width": 960, "height": 540}}
