@@ -184,15 +184,20 @@
     disScrub = makeScrub(disWrapper, document.getElementById('disCanvas'), 'assets/frames/dismantle/manifest.json', { still: 1 });
     buildStatic();
   } else {
-    heroScrub = makeScrub(heroWrapper, document.getElementById('heroCanvas'), 'assets/frames/hero/manifest.json');
-    /* size the canvas before its first frame lands, so the first photograph drawn is already
-       the phone crop: no wide frame that re-crops a moment later */
-    heroScrub.resize();
-    requestAnimationFrame(function () { heroScrub.resize(); });
-    whenPosterReady(finishPreload);
-    setTimeout(function () {
-      disScrub = makeScrub(disWrapper, document.getElementById('disCanvas'), 'assets/frames/dismantle/manifest.json');
-    }, 1200);
+    /* The film starts only once the poster has painted. Its opening ring is about forty frame
+       requests, and on a slow line they were queueing ahead of the one photograph the visitor
+       is actually looking at, leaving the loader on a blank field. */
+    whenPosterReady(function () {
+      finishPreload();
+      heroScrub = makeScrub(heroWrapper, document.getElementById('heroCanvas'), 'assets/frames/hero/manifest.json');
+      /* size the canvas before its first frame lands, so the first photograph drawn is already
+         the phone crop: no wide frame that re-crops a moment later */
+      heroScrub.resize();
+      requestAnimationFrame(function () { heroScrub.resize(); });
+      setTimeout(function () {
+        disScrub = makeScrub(disWrapper, document.getElementById('disCanvas'), 'assets/frames/dismantle/manifest.json');
+      }, 2500);
+    });
   }
 
   function buildStatic() {}
