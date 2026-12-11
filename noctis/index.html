@@ -22,6 +22,20 @@
 .statement .w{opacity:1 !important}
 .hud,#callouts,#cursor,#grain,#slides,.bar{display:none !important}
 </style></noscript>
+<noscript><style>
+/* No script: the cards are in the HTML, so lay them out as cards instead of the
+   hover-expanded accordion that only script can drive. */
+.when-moves{display:none}.when-still{display:inline}.pulse-line{display:none}
+/* the nav never hides without script, so it needs a ground to sit on */
+#nav{background:var(--bg)}
+.slides{display:block;height:auto}
+.slide{display:block;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--hairline);background:transparent}
+.slide img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/10;object-position:50% 55%;filter:none;transform:none}
+.slide .s-num{position:relative;top:auto;left:auto;display:block;padding:16px 22px 8px}
+.slide .s-vert{display:none}
+.slide .s-detail{position:relative;left:auto;right:auto;bottom:auto;opacity:1;transform:none;padding:16px 22px 28px}
+.s-config{display:none}
+</style></noscript>
 </head>
 <body>
 
@@ -52,7 +66,7 @@
         <div class="chapter" id="ch-wake">
           <h1 class="display"><span class="ln"><span>NOCTIS</span></span></h1>
           <p class="sub">The city is asleep.</p>
-          <p class="mono hint">SCROLL TO WAKE IT<span class="pulse-line"></span></p>
+          <p class="mono hint"><span class="when-moves">SCROLL TO WAKE IT</span><span class="when-still">THE GT-E, STANDING STILL</span><span class="pulse-line"></span></p>
         </div>
         <div class="chapter" id="ch-light">
           <h2 class="display"><span class="ln"><span>It doesn't need</span></span><span class="ln"><span>the city's light.</span></span></h2>
@@ -95,7 +109,13 @@
   <section id="lineup">
     <p class="mono label">03 — THE LINEUP</p>
     <h2 class="display">Five ways to drive the night.</h2>
-    <div class="slides" id="slides"></div>
+    <div class="slides" id="slides">
+        <div class="slide open" aria-expanded="true" role="button" tabindex="0" data-cursor="CONFIGURE"><span class="s-num mono">01</span><span class="s-vert mono">GT-E</span><img src="assets/cars/gt-e.webp" alt="NOCTIS GT-E" loading="lazy"><div class="s-detail"><div class="s-name">GT-E</div><p class="s-line">The grand tourer.</p><div class="s-specs mono"><span>640 KM</span><span>3.1 S</span><span>680 KW</span></div><div class="s-colors"><span class="swatch active" style="--c:#2a2d33"></span><span class="swatch" style="--c:#8a8f98"></span><span class="swatch" style="--c:#edeae4"></span><span class="swatch" style="--c:#0f4c5c"></span></div><button class="s-config" data-cursor="CONFIGURE">Configure →</button></div></div>
+        <div class="slide" aria-expanded="false" role="button" tabindex="0" data-cursor="OPEN"><span class="s-num mono">02</span><span class="s-vert mono">S</span><img src="assets/cars/s.webp" alt="NOCTIS S" loading="lazy"><div class="s-detail"><div class="s-name">S</div><p class="s-line">Four doors, no compromise.</p><div class="s-specs mono"><span>600 KM</span><span>3.6 S</span><span>520 KW</span></div><div class="s-colors"><span class="swatch active" style="--c:#edeae4"></span><span class="swatch" style="--c:#2a2d33"></span><span class="swatch" style="--c:#8a8f98"></span><span class="swatch" style="--c:#5b6472"></span></div><button class="s-config" data-cursor="CONFIGURE">Configure →</button></div></div>
+        <div class="slide" aria-expanded="false" role="button" tabindex="0" data-cursor="OPEN"><span class="s-num mono">03</span><span class="s-vert mono">X</span><img src="assets/cars/x.webp" alt="NOCTIS X" loading="lazy"><div class="s-detail"><div class="s-name">X</div><p class="s-line">Higher, never heavier.</p><div class="s-specs mono"><span>560 KM</span><span>4.2 S</span><span>480 KW</span></div><div class="s-colors"><span class="swatch active" style="--c:#16233c"></span><span class="swatch" style="--c:#2a2d33"></span><span class="swatch" style="--c:#8a8f98"></span><span class="swatch" style="--c:#edeae4"></span></div><button class="s-config" data-cursor="CONFIGURE">Configure →</button></div></div>
+        <div class="slide" aria-expanded="false" role="button" tabindex="0" data-cursor="OPEN"><span class="s-num mono">04</span><span class="s-vert mono">R</span><img src="assets/cars/r.webp" alt="NOCTIS R" loading="lazy"><div class="s-detail"><div class="s-name">R</div><p class="s-line">Built for the track.</p><div class="s-specs mono"><span>420 KM</span><span>2.4 S</span><span>900 KW</span></div><div class="s-colors"><span class="swatch active" style="--c:#0a0a0b"></span><span class="swatch" style="--c:#e1251b"></span><span class="swatch" style="--c:#8a8f98"></span><span class="swatch" style="--c:#edeae4"></span></div><button class="s-config" data-cursor="CONFIGURE">Configure →</button></div></div>
+        <div class="slide" aria-expanded="false" role="button" tabindex="0" data-cursor="OPEN"><span class="s-num mono">05</span><span class="s-vert mono">ONE</span><img src="assets/cars/one.webp" alt="NOCTIS ONE" loading="lazy"><div class="s-detail"><div class="s-name">ONE</div><p class="s-line">The future, early.</p><div class="s-specs mono"><span>CONCEPT</span></div><div class="s-colors"><span class="swatch active" style="--c:#c9ccd2"></span><span class="swatch" style="--c:#2a2d33"></span><span class="swatch" style="--c:#8a8f98"></span><span class="swatch" style="--c:#edeae4"></span></div><button class="s-config" data-cursor="CONFIGURE">Configure →</button></div></div>
+    </div>
   </section>
 
   <!-- SECTION 5 — RESERVE -->

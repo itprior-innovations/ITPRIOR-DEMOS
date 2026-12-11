@@ -224,7 +224,8 @@
   /* lineup */
   (function buildLineup() {
     var box = document.getElementById('slides');
-    NOCTIS.lineup.forEach(function (m, idx) {
+    /* the cards are in the HTML so a scriptless visitor gets them; build only if absent */
+    if (!box.children.length) NOCTIS.lineup.forEach(function (m, idx) {
       var b = document.createElement('button');
       b.className = 'slide' + (idx === 0 ? ' open' : '');
       b.setAttribute('aria-expanded', idx === 0 ? 'true' : 'false');
