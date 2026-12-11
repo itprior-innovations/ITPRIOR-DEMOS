@@ -11,7 +11,7 @@ const T=[
 const IMG=['sn_lime','sn_ember','sneaker_white','sn_blossom','sn_indigo','sn_noir'];IMG.forEach(n=>{new Image().src='assets/'+n+'.webp?v=7'});
 const SZ=['6','7','8','9','10','11'];
 const sw=$('sw'),sizes=$('sizes'),props=$('props'),shoeWrap=$('shoewrap'),wordEl=$('word');
-T.forEach((t,i)=>{const b=document.createElement('button');b.className='sw';b.style.background=t.upper;b.setAttribute('aria-label',t.n);b.onclick=()=>pick(i);sw.appendChild(b)});
+T.forEach((t,i)=>{const b=document.createElement('button');b.className='sw';b.style.backgroundImage='url(assets/thumbs/'+IMG[i]+'.png)';b.setAttribute('aria-label',t.n);b.onclick=()=>pick(i);sw.appendChild(b)});
 SZ.forEach((s,i)=>{const b=document.createElement('button');b.className='sz'+(i===3?' on':'');b.textContent='UK '+s;b.onclick=()=>{[...sizes.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')};sizes.appendChild(b)});
 const POS=[[8,26,46],[80,20,30],[72,66,24],[84,56,52],[46,12,22]];
 function buildProps(t){props.innerHTML='';POS.forEach((p,i)=>{const e=document.createElement('i');e.className='p';const s=p[2]*(innerWidth<800?.9:1.4);
