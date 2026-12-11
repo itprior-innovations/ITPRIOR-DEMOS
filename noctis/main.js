@@ -109,8 +109,10 @@
 
   /* ScrollCam shim: same surface the rest of the page expects (tick / progress / resize),
      backed by the shared engine instead of this site's own frame store. */
-  function makeScrub(wrapper, canvas, manifestUrl) {
-    var seq = ScrollCam.seq(canvas, manifestUrl, { zoom: 1.04 });
+  function makeScrub(wrapper, canvas, manifestUrl, opts) {
+    var o = { zoom: 1.04 };
+    if (opts) for (var k in opts) o[k] = opts[k];
+    var seq = ScrollCam.seq(canvas, manifestUrl, o);
     return {
       seq: seq,
       progress: 0,
@@ -162,22 +164,14 @@
   }
 
   if (REDUCED) {
-    // no pinning: draw single static frames
-    finishPreloadSoon();
-    function finishPreloadSoon() {
-      var heroData = loadSet(heroSet, NOCTIS.preloadFirst, finishPreload);
-      var disData = loadSet(disSet, 4, null);
-      setTimeout(function () {
-        var hc = document.getElementById('heroCanvas');
-        var dc = document.getElementById('disCanvas');
-        [hc, dc].forEach(function (c) {
-          var dpr = Math.min(window.devicePixelRatio || 1, NOCTIS.dprCap);
-          c.width = window.innerWidth * dpr; c.height = window.innerHeight * dpr;
-        });
-        var s1 = new Scrub(heroWrapper, hc, heroData); s1.draw(0);
-        var s2 = new Scrub(disWrapper, dc, disData); s2.draw(disData.count - 1);
-      }, 100);
-    }
+    /* Reduced motion shows one still per film and nothing else. It used to load all 574
+       frames to draw two of them, which made this the heaviest path on the page. */
+    heroScrub = makeScrub(heroWrapper, document.getElementById('heroCanvas'), 'assets/frames/hero/manifest.json', { still: 0.34 });
+    var tr = Date.now();
+    var waitR = setInterval(function () {
+      if (heroScrub.seq.drew || Date.now() - tr > 6000) { clearInterval(waitR); finishPreload(); }
+    }, 80);
+    disScrub = makeScrub(disWrapper, document.getElementById('disCanvas'), 'assets/frames/dismantle/manifest.json', { still: 1 });
     buildStatic();
   } else {
     heroScrub = makeScrub(heroWrapper, document.getElementById('heroCanvas'), 'assets/frames/hero/manifest.json');
