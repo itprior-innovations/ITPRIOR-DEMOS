@@ -46,7 +46,7 @@ function render(p){
   f.g.setAttribute('opacity',(fin*(1-fout)).toFixed(3));
   f.g.setAttribute('transform',`translate(${f.x} ${f.y+bob+(1-fin)*260}) rotate(${rot}) scale(${f.s*(.6+.4*fin)})`);});
  // slash
- const sl=seg(p,.68,.74);$('slashes').setAttribute('opacity',Math.sin(sl*Math.PI)*1);
+ const sl=seg(p,.68,.74),cl=$('cutline');$('slashes').setAttribute('opacity',sl>0?1:0);cl.setAttribute('stroke-dashoffset',(1-out(sl))*1000);
  // cubes burst then settle
  cubes.forEach(c=>{const t=seg(p,.74+c.d,.82+c.d);const e=out(t);
   const x=200+(c.tx-200)*e,y=260+(c.ty-260)*e-Math.sin(t*Math.PI)*c.v*.6;
