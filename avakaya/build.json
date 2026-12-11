@@ -1,0 +1,16 @@
+{
+  "assets": {
+    "assets/crate.webp": "sha256:1ad9c2d8bcfb86d00689088bde15e00fe831fe2bf2d0beb26caa687584ea1f4c",
+    "assets/crate_empty.webp": "sha256:2f5f383ddae188b526bcb574d46f2678aaa211380d012ccaedfdd5e4175a70a3",
+    "assets/cubes.webp": "sha256:c3a3459db29571abb1515398b20c308a6e454db6fb9212f64f5f1ed6bfe027e2",
+    "assets/jar.webp": "sha256:c062c8f62026e161320bc25a57bb08d5164adbceada188a0fc272d52c4bff4f9",
+    "assets/mango.webp": "sha256:afd309565b10ade5638e657d584a11182327ee5a4a49a32b3861a76c99ee8afb",
+    "index.html": "sha256:bf69125b4bb1cc154a054e773007828936ef455a64a75acb6bbe3969d8bdec4b",
+    "main.js": "sha256:1d4246c544389120bef093578b77dbe5296b66adc7093d967e7f769c96bfebe6",
+    "styles.css": "sha256:b091685baf23f1df2ef8a8e55dfb507ee0c467c6f297ef33cda559248263d4f5"
+  },
+  "build": 1,
+  "site": "avakaya",
+  "note": "hashes are of the files as committed here; compare against the served bytes",
+  "built_at": "2026-12-11T09:35:32+05:30"
+}
