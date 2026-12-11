@@ -189,6 +189,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes tick { to { transform: translateX(-50%); } }
 @media (max-width: 700px) {
   .ticker { right: 138px; }
+  /* bottom band carries four things at 390: the sound pill, the load/percentage line, the scroll cue and the floating buttons */
+  #heroCanvasLoading { display: none; }
+  .hero-foot { right: 138px; }
+  .hero-foot span { white-space: nowrap; }
+  .hero-foot .chname { display: none; }
+  .hero-foot .hero-line { flex: 1 1 0; min-width: 12px; }
 }
 
 /* ---------- steam stage ---------- */

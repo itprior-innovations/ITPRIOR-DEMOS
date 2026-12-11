@@ -950,12 +950,12 @@
     "assets/video/simmer-p-poster.jpg": "sha256:76fdb71d70cea262ce41221eed2cf118d4373472b52187b9029e566a75196175",
     "assets/video/simmer-p-poster.webp": "sha256:3dc3ec5279e5b889173687ae04e6e79f9f47f009a4b43f43fab9ba5389d01682",
     "assets/video/simmer-p.mp4": "sha256:f278b14adecf0973d4664df62b5f92af456cabd86cde362e39e3d0616dd6d381",
-    "index.html": "sha256:2c94a256af747cebcbc245b524cfe5b1152cab72ab9ff63b7a0c45c113b79427",
+    "index.html": "sha256:5d18f285d776578689febdb6e30468dfc5d77f532319e6eb477aac6be4e4b142",
     "main.js": "sha256:3f72121a20072aa3247895bf8694a2ac39355465d6032ac44be3ee46aa7ef0f8",
-    "styles.css": "sha256:3ea219de2d9d803f63e1a6b02be4f46d59f04f2f5a5e7b852f2e31ad0444bf8d"
+    "styles.css": "sha256:8a6990a211fda609929b0c0d8e5fc7d813d286224cd3702e6d0ef36360bcf731"
   },
-  "build": 1,
+  "build": 2,
   "site": "ramyun",
   "note": "hashes are of the files as committed here; compare against the served bytes",
-  "built_at": "2026-12-11T09:44:09+05:30"
+  "built_at": "2026-12-11T09:47:54+05:30"
 }
