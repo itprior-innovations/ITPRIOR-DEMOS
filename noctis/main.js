@@ -106,6 +106,25 @@
     ctx.drawImage(img, dx, dy, dw, dh);
   };
 
+
+  /* ScrollCam shim: same surface the rest of the page expects (tick / progress / resize),
+     backed by the shared engine instead of this site's own frame store. */
+  function makeScrub(wrapper, canvas, manifestUrl) {
+    var seq = ScrollCam.seq(canvas, manifestUrl, { zoom: 1.04 });
+    return {
+      seq: seq,
+      progress: 0,
+      tick: function () {
+        var scrollable = wrapper.offsetHeight - window.innerHeight;
+        var rect = wrapper.getBoundingClientRect();
+        this.progress = scrollable > 0 ? Math.max(0, Math.min(1, -rect.top / scrollable)) : 0;
+        seq.setProgress(this.progress);
+      },
+      resize: function () { seq.dirty = true; seq.draw(seq.pos); },
+      draw: function (p) { seq.setProgress(p || 0); }
+    };
+  }
+
   /* ---------------- boot ---------------- */
 
   var heroSet = NOCTIS.frameSets.hero;
@@ -161,13 +180,13 @@
     }
     buildStatic();
   } else {
-    var heroData = loadSet(heroSet, NOCTIS.preloadFirst, finishPreload);
-    var disData = null;
-    heroScrub = new Scrub(heroWrapper, document.getElementById('heroCanvas'), heroData);
-    // load dismantle frames after hero reveal starts
+    heroScrub = makeScrub(heroWrapper, document.getElementById('heroCanvas'), 'assets/frames/hero/manifest.json');
+    var t0 = Date.now();
+    var wait = setInterval(function () {
+      if (heroScrub.seq.drew || Date.now() - t0 > 6000) { clearInterval(wait); finishPreload(); }
+    }, 80);
     setTimeout(function () {
-      disData = loadSet(disSet, 1, null);
-      disScrub = new Scrub(disWrapper, document.getElementById('disCanvas'), disData);
+      disScrub = makeScrub(disWrapper, document.getElementById('disCanvas'), 'assets/frames/dismantle/manifest.json');
     }, 1200);
   }
 
