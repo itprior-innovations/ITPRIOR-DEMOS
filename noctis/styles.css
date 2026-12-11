@@ -58,12 +58,18 @@ a{color:inherit;text-decoration:none}
    and the wordmark sits on it instead of on a blank field */
 #preloader{
   position:fixed;inset:0;z-index:200;
-  background:var(--asphalt) url(assets/frames/hero/small/frame_0001.webp) 50% 50%/cover no-repeat;
+  /* the still itself first, then a 96px copy carried in this stylesheet underneath it, so the
+     car is on screen in the first paint even before the photograph lands */
+  background-color:var(--asphalt);
+  background-image:url(assets/frames/hero/small/frame_0001.webp), url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABMNDhEODBMRDxEVFBMXHTAfHRoaHToqLCMwRT1JR0Q9Q0FMVm1dTFFoUkFDX4JgaHF1e3x7SlyGkIV3j214e3b/2wBDARQVFR0ZHTgfHzh2T0NPdnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnb/wAARCAA2AGADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAIBAwQFBv/EACUQAAICAQQCAgIDAAAAAAAAAAABAhEDBBIhMQVBIjITUUJigf/EABYBAQEBAAAAAAAAAAAAAAAAAAEAAv/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDx6fNE0IuZFjdLgWSy+osPsM3cGLHsktoihqChRJcKyYO1yE18RPQJYQ+mSRLoUrg6bFl2THshmSaPYz5CKX7LFC/aEEr4ERjyXxwSlwatP4/LkdKDZJkjBt8Ebop1Zfqoz0+WWOknHuzI5P8AqVMO3GXFkSg48MVSkn/E16WE9TkjjpNy6olGXm0RLpnRz+PyYn8otGOeJrsQzewaLXChZpLoCmNP0WY5xUuVaK4Lhi3TJNePVuHUUdLQ+UyKaTpI4raWNcclmlfzV1/pBZ5abnrskvTfZjpL2zTq3ud8d+jMwagpV2bvDScNfil6T7MKNvjnBZo7+r5JR0td5KUsjScZI5ctRuk7iidZKP5pbFSsytiysc4ymlQuXapNJBg2vNHe6RGqp55OPTfBEkXSIsABGlJ7Uv0Nhk9yoAFJyTbfJVYADSUy3FN3wAEC5G9zsrYAIEXUlQ2Vty5AAT//2Q==);
+  background-position:50% 50%, 50% 50%;
+  background-size:cover, cover;
+  background-repeat:no-repeat, no-repeat;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
   transition:opacity 0.8s var(--ease);
 }
 #preloader.done{opacity:0;pointer-events:none}
-@media(min-width:841px){#preloader{background-image:url(assets/frames/hero/frame_0001.webp)}}
+@media(min-width:841px){#preloader{background-image:url(assets/frames/hero/frame_0001.webp), url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABMNDhEODBMRDxEVFBMXHTAfHRoaHToqLCMwRT1JR0Q9Q0FMVm1dTFFoUkFDX4JgaHF1e3x7SlyGkIV3j214e3b/2wBDARQVFR0ZHTgfHzh2T0NPdnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnb/wAARCAA2AGADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAIBAwQFBv/EACUQAAICAQQCAgIDAAAAAAAAAAABAhEDBBIhMQVBIjITUUJigf/EABYBAQEBAAAAAAAAAAAAAAAAAAEAAv/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDx6fNE0IuZFjdLgWSy+osPsM3cGLHsktoihqChRJcKyYO1yE18RPQJYQ+mSRLoUrg6bFl2THshmSaPYz5CKX7LFC/aEEr4ERjyXxwSlwatP4/LkdKDZJkjBt8Ebop1Zfqoz0+WWOknHuzI5P8AqVMO3GXFkSg48MVSkn/E16WE9TkjjpNy6olGXm0RLpnRz+PyYn8otGOeJrsQzewaLXChZpLoCmNP0WY5xUuVaK4Lhi3TJNePVuHUUdLQ+UyKaTpI4raWNcclmlfzV1/pBZ5abnrskvTfZjpL2zTq3ud8d+jMwagpV2bvDScNfil6T7MKNvjnBZo7+r5JR0td5KUsjScZI5ctRuk7iidZKP5pbFSsytiysc4ymlQuXapNJBg2vNHe6RGqp55OPTfBEkXSIsABGlJ7Uv0Nhk9yoAFJyTbfJVYADSUy3FN3wAEC5G9zsrYAIEXUlQ2Vty5AAT//2Q==)}}
 #preloader::before{content:"";position:absolute;inset:0;background:rgba(7,8,10,.52)}
 #preloader>*{position:relative;z-index:1}
 .pre-word{font-family:var(--display);font-stretch:125%;font-weight:300;letter-spacing:0.02em;font-size:clamp(28px,4vw,44px);text-transform:uppercase}
