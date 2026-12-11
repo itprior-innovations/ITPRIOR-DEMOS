@@ -4,11 +4,11 @@
     "index.html": "sha256:f2060b0f04a8ecc108c98de2b00d3413ca89e7ff134b4947990cba88e23009a6",
     "main.js": "sha256:b844e074b81a7995aaec934c1d4b30e5da9d0a13f33a9c69eacb7a0bdd7f0545",
     "scrollcam.js": "sha256:ac9071f8b41280e75c33ed0e50a605662fbb406398a6469616f64a7cc74ab50d",
-    "styles.css": "sha256:e6fdd4565109d9d18d0a110d887b2ef02af5749bc170f8f9d17749f2a7983fa2",
+    "styles.css": "sha256:49e02a414ab2ebce410f8b2887fceed9ac986908a9069d4be9299b667818a15a",
     "assets/frames/hero/manifest.json": "sha256:df9864961e9558e02432acc0b2d22e36b1b214dd6618464103cfc79980f7181f"
   },
-  "build": 28,
-  "built_at": "2026-12-11T15:31:05+05:30",
+  "build": 29,
+  "built_at": "2026-12-11T15:31:52+05:30",
   "note": "hashes are of the files as committed here; compare against the served bytes",
   "site": "noctis"
 }
